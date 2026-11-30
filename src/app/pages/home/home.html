@@ -19,7 +19,7 @@
         type="text"
         placeholder="Buscar trueques..."
         [(ngModel)]="busqueda"
-        (ngModelChange)="subirRejilla()"
+        (ngModelChange)="subirRejilla(); mostrarFiltros()"
       />
 
     </label>
@@ -255,60 +255,129 @@
           </button>
         </li>
 
-        <!-- las categorias vienen de la base de datos, el dibujo se escoge por el icono -->
-        <li *ngFor="let c of listaCategorias">
+        <li>
           <button
             class="lateral__item"
-            [class.lateral__item--activo]="categoriaSeleccionada === c.id"
+            [class.lateral__item--activo]="categoriaSeleccionada === 'cat1'"
             type="button"
-            (click)="seleccionarCategoria(c.id)"
+            (click)="seleccionarCategoria('cat1')"
           >
             <svg viewBox="0 0 24 24">
-              @switch (c.icono) {
-              @case ('phone') {
-                <rect x="7" y="2" width="10" height="20" rx="2"/>
-                <path d="M11 18h2"/>
-              }
-              @case ('car') {
-                <path d="M5 16h14"/>
-                <path d="m6 16-1-5 2-4h10l2 4-1 5"/>
-                <circle cx="8" cy="17" r="1.6"/>
-                <circle cx="16" cy="17" r="1.6"/>
-              }
-              @case ('shirt') {
-                <path d="M9 3 5 5v5h3v11h8V10h3V5l-4-2a3 3 0 0 1-6 0z"/>
-              }
-              @case ('home') {
-                <path d="M4 11v7h16v-7"/>
-                <path d="M4 13a3 3 0 0 1 3-3h10a3 3 0 0 1 3 3"/>
-                <path d="M6 10V7h12v3"/>
-              }
-              @case ('bike') {
-                <circle cx="6" cy="17" r="3.5"/>
-                <circle cx="18" cy="17" r="3.5"/>
-                <path d="m6 17 4-8h5l3 8"/>
-                <path d="M13 9h4"/>
-              }
-              @case ('gamepad') {
-                <rect x="2" y="7" width="20" height="11" rx="5"/>
-                <path d="M7 11v3M5.5 12.5h3"/>
-                <circle cx="16" cy="12" r="1"/>
-                <circle cx="18.5" cy="14" r="1"/>
-              }
-              @case ('tools') {
-                <path d="m14.7 6.3 3 3-8.4 8.4H6.3v-3z"/>
-                <path d="m13 8 3-3 3 3-3 3"/>
-              }
-              @case ('book') {
-                <path d="M4 5a2 2 0 0 1 2-2h5v18H6a2 2 0 0 1-2-2z"/>
-                <path d="M20 5a2 2 0 0 0-2-2h-5v18h5a2 2 0 0 0 2-2z"/>
-              }
-              @default {
-                <circle cx="12" cy="12" r="8"/>
-              }
-              }
+              <rect x="7" y="2" width="10" height="20" rx="2"/>
+              <path d="M11 18h2"/>
             </svg>
-            {{ c.nombre }}
+            Electrónicos
+          </button>
+        </li>
+
+        <li>
+          <button
+            class="lateral__item"
+            [class.lateral__item--activo]="categoriaSeleccionada === 'cat2'"
+            type="button"
+            (click)="seleccionarCategoria('cat2')"
+          >
+            <svg viewBox="0 0 24 24">
+              <path d="M5 16h14"/>
+              <path d="m6 16-1-5 2-4h10l2 4-1 5"/>
+              <circle cx="8" cy="17" r="1.6"/>
+              <circle cx="16" cy="17" r="1.6"/>
+            </svg>
+            Vehículos
+          </button>
+        </li>
+
+        <li>
+          <button
+            class="lateral__item"
+            [class.lateral__item--activo]="categoriaSeleccionada === 'cat3'"
+            type="button"
+            (click)="seleccionarCategoria('cat3')"
+          >
+            <svg viewBox="0 0 24 24">
+              <path d="M9 3 5 5v5h3v11h8V10h3V5l-4-2a3 3 0 0 1-6 0z"/>
+            </svg>
+            Ropa y accesorios
+          </button>
+        </li>
+
+        <li>
+          <button
+            class="lateral__item"
+            [class.lateral__item--activo]="categoriaSeleccionada === 'cat4'"
+            type="button"
+            (click)="seleccionarCategoria('cat4')"
+          >
+            <svg viewBox="0 0 24 24">
+              <path d="M4 11v7h16v-7"/>
+              <path d="M4 13a3 3 0 0 1 3-3h10a3 3 0 0 1 3 3"/>
+              <path d="M6 10V7h12v3"/>
+            </svg>
+            Hogar y muebles
+          </button>
+        </li>
+
+        <li>
+          <button
+            class="lateral__item"
+            [class.lateral__item--activo]="categoriaSeleccionada === 'cat5'"
+            type="button"
+            (click)="seleccionarCategoria('cat5')"
+          >
+            <svg viewBox="0 0 24 24">
+              <circle cx="6" cy="17" r="3.5"/>
+              <circle cx="18" cy="17" r="3.5"/>
+              <path d="m6 17 4-8h5l3 8"/>
+              <path d="M13 9h4"/>
+            </svg>
+            Deportes
+          </button>
+        </li>
+
+        <li>
+          <button
+            class="lateral__item"
+            [class.lateral__item--activo]="categoriaSeleccionada === 'cat6'"
+            type="button"
+            (click)="seleccionarCategoria('cat6')"
+          >
+            <svg viewBox="0 0 24 24">
+              <rect x="2" y="7" width="20" height="11" rx="5"/>
+              <path d="M7 11v3M5.5 12.5h3"/>
+              <circle cx="16" cy="12" r="1"/>
+              <circle cx="18.5" cy="14" r="1"/>
+            </svg>
+            Videojuegos
+          </button>
+        </li>
+
+        <li>
+          <button
+            class="lateral__item"
+            [class.lateral__item--activo]="categoriaSeleccionada === 'cat7'"
+            type="button"
+            (click)="seleccionarCategoria('cat7')"
+          >
+            <svg viewBox="0 0 24 24">
+              <path d="m14.7 6.3 3 3-8.4 8.4H6.3v-3z"/>
+              <path d="m13 8 3-3 3 3-3 3"/>
+            </svg>
+            Servicios
+          </button>
+        </li>
+
+        <li>
+          <button
+            class="lateral__item"
+            [class.lateral__item--activo]="categoriaSeleccionada === 'cat8'"
+            type="button"
+            (click)="seleccionarCategoria('cat8')"
+          >
+            <svg viewBox="0 0 24 24">
+              <path d="M4 5a2 2 0 0 1 2-2h5v18H6a2 2 0 0 1-2-2z"/>
+              <path d="M20 5a2 2 0 0 0-2-2h-5v18h5a2 2 0 0 0 2-2z"/>
+            </svg>
+            Recursos digitales
           </button>
         </li>
 

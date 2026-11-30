@@ -18,9 +18,6 @@ const TIPO_POR_FILTRO: any = {
   bienes: 'bien_fisico',
   servicios: 'servicio',
   digitales: 'bien_digital',
-    ngOnInit(): void {
-  console.log('HomeComponent cargado');}
-
 };
 
 @Component({
@@ -316,6 +313,23 @@ export class HomeComponent implements OnInit {
     this.municipioSeleccionado = municipio;
     this.ubicacionAbierta = false;
     this.subirRejilla();
+    this.mostrarFiltros();
+  }
+
+  // muestra en la consola (F12) los filtros que estan puestos y cuantas publicaciones quedan
+  mostrarFiltros(): void {
+    let municipio = this.municipioSeleccionado;
+    if (!municipio) {
+      municipio = 'Todo Casanare';
+    }
+
+    console.log('--- filtros ---');
+    console.log('tipo:', this.filtroActivo);
+    console.log('categoria:', this.categoriaSeleccionada);
+    console.log('municipio:', municipio);
+    console.log('busqueda:', this.busqueda);
+    console.log('solo favoritos:', this.mostrarSoloFavoritos);
+    console.log('publicaciones encontradas:', this.truequesFiltrados.length);
   }
 
   // al cambiar un filtro la lista vuelve arriba para ver los resultados desde el inicio
@@ -330,15 +344,6 @@ export class HomeComponent implements OnInit {
     this.filtroActivo = filtro;
     this.subirRejilla();
 
-    // para ver en la consola (F12) que publicaciones deja el filtro
-    if (filtro === 'servicios') {
-      console.log('Filtro de servicios: tipo = servicio');
-      console.log('Publicaciones encontradas:', this.truequesFiltrados.length);
-      for (const t of this.truequesFiltrados) {
-        console.log('-', t.titulo, '| categoria:', t.categoria, '| ciudad:', t.ciudad);
-      }
-    }
-
     // "Todos" limpia todo: tipo, categoria, municipio, busqueda y favoritos,
     // para que de verdad se vean todos los trueques
     if (filtro === 'todos') {
@@ -347,12 +352,15 @@ export class HomeComponent implements OnInit {
       this.mostrarSoloFavoritos = false;
       this.busqueda = '';
     }
+
+    this.mostrarFiltros();
   }
 
   seleccionarCategoria(id: string): void {
     this.categoriaSeleccionada = id;
     this.categoriasAbiertas = false;
     this.subirRejilla();
+    this.mostrarFiltros();
   }
 
   irAInicio(): void {
@@ -360,11 +368,13 @@ export class HomeComponent implements OnInit {
     this.filtroActivo = 'todos';
     this.categoriaSeleccionada = 'todos';
     this.busqueda = '';
+    this.mostrarFiltros();
   }
 
   verSoloFavoritos(): void {
     this.mostrarSoloFavoritos = true;
     this.subirRejilla();
+    this.mostrarFiltros();
   }
 
   alternarFavorito(trueque: PublicacionVista, evento: Event): void {
@@ -379,6 +389,7 @@ export class HomeComponent implements OnInit {
     this.municipioSeleccionado = '';
     this.mostrarSoloFavoritos = false;
     this.subirRejilla();
+    this.mostrarFiltros();
   }
 
   // clase del badge segun el tipo
