@@ -26,10 +26,14 @@ export class PerfilComponent implements OnInit {
   listo = signal(false);
 
   async ngOnInit(): Promise<void> {
+    // si los datos ya estaban de antes se vuelven a pedir para que los contadores y la insignia salgan al dia
+    // si apenas se van a cargar no hace falta pedirlos dos veces
+    const yaEstaban = this.servicio.listo();
     await this.servicio.esperarDatos();
     this.listo.set(true);
-    // se piden otra vez los datos para que los contadores y la insignia salgan al dia
-    await this.servicio.refrescar();
+    if (yaEstaban) {
+      await this.servicio.refrescar();
+    }
   }
 
   // datos del usuario en sesion

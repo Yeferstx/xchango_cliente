@@ -57,9 +57,13 @@ export class VerificarCuentaComponent implements OnInit {
 
   async ngOnInit(): Promise<void> {
     this.avisoRegistro = this.ruta.snapshot.queryParamMap.get('aviso') === 'documento';
+    // si los datos ya estaban de antes se vuelven a pedir por si el moderador ya reviso el documento
+    // si apenas se van a cargar no hace falta pedirlos dos veces
+    const yaEstaban = this.trueques.listo();
     await this.trueques.esperarDatos();
-    // se vuelven a pedir los datos por si el moderador ya reviso el documento
-    await this.trueques.refrescar();
+    if (yaEstaban) {
+      await this.trueques.refrescar();
+    }
     await this.cargarDocumentos();
   }
 
