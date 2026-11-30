@@ -22,9 +22,13 @@ export class DatosCuentaComponent implements OnInit {
     errorEliminar = '';
 
     async ngOnInit(): Promise<void> {
+        // si los datos ya estaban de antes se vuelven a pedir por si el moderador ya verifico la cuenta
+        // si apenas se van a cargar no hace falta pedirlos dos veces
+        const yaEstaban = this.servicio.listo();
         await this.servicio.esperarDatos();
-        // por si el moderador ya verifico la cuenta
-        await this.servicio.refrescar();
+        if (yaEstaban) {
+            await this.servicio.refrescar();
+        }
     }
 
     get usuario(): any {
