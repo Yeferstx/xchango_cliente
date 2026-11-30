@@ -68,6 +68,11 @@ export class formulario_crear_usuarioComponent {
 
   municipios = MUNICIPIOS_CASANARE;
 
+  // casilla de terminos y condiciones, sin marcarla no se crea la cuenta
+  aceptaTerminos = false;
+  // pone en rojo la casilla cuando intenta crear la cuenta sin marcarla
+  faltaAceptar = false;
+
   // la fecha mas reciente que se puede elegir: hoy hace 18 años (aaaa-mm-dd)
   fechaMaxima = (() => {
     const fecha = new Date();
@@ -272,6 +277,12 @@ export class formulario_crear_usuarioComponent {
     const celular = limpiarCelular(this.modelo.telefono);
     if (!celular) {
       this.errorRegistro = MENSAJE_CELULAR;
+      return;
+    }
+
+    if (!this.aceptaTerminos) {
+      this.errorRegistro = "Debes aceptar los Términos y Condiciones para crear tu cuenta.";
+      this.faltaAceptar = true;
       return;
     }
 

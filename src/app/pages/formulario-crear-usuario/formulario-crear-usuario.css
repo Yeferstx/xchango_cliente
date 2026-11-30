@@ -303,28 +303,47 @@ select {
   background-color: var(--color-accent-dark);
 }
 
-.terms-note {
+/* casilla de terminos y condiciones */
+.terminos {
+  margin: 6px 0 14px;
+  padding: 12px 14px;
+
   display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 6px;
-  flex-wrap: wrap;
-  text-align: center;
-  font-size: 12px;
-  color: var(--color-text-muted);
-  margin-top: 14px;
+  align-items: flex-start;
+  gap: 10px;
+
+  border: 1px solid rgba(146, 116, 80, 0.25);
+  border-radius: 12px;
+
+  font-size: 13px;
+  font-weight: 500;
+  line-height: 1.5;
+  letter-spacing: normal;
+  text-transform: none;
+  color: var(--color-text-secondary);
+  cursor: pointer;
 }
 
-.terms-note svg {
-  width: 13px;
-  height: 13px;
+.terminos input {
+  width: 18px;
+  height: 18px;
+  margin-top: 1px;
   flex-shrink: 0;
+
+  accent-color: var(--color-primary);
+  cursor: pointer;
 }
 
-.terms-note a {
-  color: var(--color-accent);
+.terminos a {
+  color: var(--color-accent-dark);
   font-weight: 700;
   text-decoration: underline;
+}
+
+/* si intento crear la cuenta sin marcarla */
+.terminos--error {
+  border-color: #a8453b;
+  background: rgba(168, 69, 59, 0.06);
 }
 
 @media (max-width: 640px) {
