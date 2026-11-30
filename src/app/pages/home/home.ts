@@ -18,6 +18,9 @@ const TIPO_POR_FILTRO: any = {
   bienes: 'bien_fisico',
   servicios: 'servicio',
   digitales: 'bien_digital',
+    ngOnInit(): void {
+  console.log('HomeComponent cargado');}
+
 };
 
 @Component({
@@ -326,6 +329,15 @@ export class HomeComponent implements OnInit {
   seleccionarFiltro(filtro: FiltroTrueque): void {
     this.filtroActivo = filtro;
     this.subirRejilla();
+
+    // para ver en la consola (F12) que publicaciones deja el filtro
+    if (filtro === 'servicios') {
+      console.log('Filtro de servicios: tipo = servicio');
+      console.log('Publicaciones encontradas:', this.truequesFiltrados.length);
+      for (const t of this.truequesFiltrados) {
+        console.log('-', t.titulo, '| categoria:', t.categoria, '| ciudad:', t.ciudad);
+      }
+    }
 
     // "Todos" limpia todo: tipo, categoria, municipio, busqueda y favoritos,
     // para que de verdad se vean todos los trueques
