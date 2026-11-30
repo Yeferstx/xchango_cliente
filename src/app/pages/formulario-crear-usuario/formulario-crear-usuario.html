@@ -473,6 +473,23 @@
         </div>
       </section>
 
+      <!-- terminos y condiciones, hay que aceptarlos para crear la cuenta -->
+      <label class="terminos" [class.terminos--error]="faltaAceptar">
+        <input
+          type="checkbox"
+          name="aceptaTerminos"
+          [(ngModel)]="aceptaTerminos"
+          (ngModelChange)="faltaAceptar = false"
+        />
+        <span>
+          He leído y acepto los
+          <a id="registro-terminos" href="/legal-info?seccion=terminos" (click)="$event.preventDefault(); seccionLegal.set('terminos')">Términos y Condiciones</a>
+          y la
+          <a id="registro-privacidad" href="/legal-info?seccion=privacidad" (click)="$event.preventDefault(); seccionLegal.set('privacidad')">Política de Privacidad</a>
+          de XchanGo.
+        </span>
+      </label>
+
       <p class="error-registro" *ngIf="errorRegistro" style="color:#a8453b;margin:0 0 10px;">{{ errorRegistro }}</p>
       <button type="submit" class="btn-primary">
         <svg
@@ -489,22 +506,6 @@
         </svg>
         Crear Usuario
       </button>
-
-      <p class="terms-note">
-        <svg
-          viewBox="0 0 24 24"
-          fill="none"
-          stroke="currentColor"
-          stroke-width="2"
-          stroke-linecap="round"
-          stroke-linejoin="round"
-        >
-          <rect x="4" y="10" width="16" height="10" rx="2" />
-          <path d="M8 10V7a4 4 0 0 1 8 0v3" />
-        </svg>
-        Al crear una cuenta, aceptas nuestros
-        <a id="registro-terminos" href="/legal-info?seccion=terminos" (click)="$event.preventDefault(); seccionLegal.set('terminos')">Términos y Condiciones</a> y nuestra <a id="registro-privacidad" href="/legal-info?seccion=privacidad" (click)="$event.preventDefault(); seccionLegal.set('privacidad')">Política de Privacidad</a>.
-      </p>
     </form>
   </div>
 </div>
