@@ -3,7 +3,7 @@ import { Component, OnInit, ChangeDetectorRef } from '@angular/core';
 import { IconoComponent } from '../../components/icono/icono';
 import { CommonModule } from '@angular/common';
 import { FormBuilder, FormGroup, ReactiveFormsModule, Validators } from '@angular/forms';
-import { Router, RouterLink } from '@angular/router';
+import { Router } from '@angular/router';
 import { DEPARTAMENTO, MUNICIPIOS_CASANARE } from '../../shared/municipios-casanare';
 import { Categoria } from '../../models/categoria.model';
 import { DatosPublicacion, TruequesService } from '../../services/trueques';
@@ -21,7 +21,7 @@ interface TipoIntercambio {
 @Component({
   selector: 'app-formulario-crear-trueques',
   standalone: true,
-  imports: [IconoComponent, CommonModule, ReactiveFormsModule, RouterLink],
+  imports: [IconoComponent, CommonModule, ReactiveFormsModule],
   templateUrl: './formulario-crear-trueques.html',
   styleUrls: ['./formulario-crear-trueques.css']
 })
@@ -81,7 +81,7 @@ export class formulario_crear_truequesComponent implements OnInit {
   maxDescripcion = 500;
   arrastrandoArchivo = false;
 
-  // si la cuenta no esta verificada solo puede tener 3 publicaciones activas
+  // si la cuenta no esta verificada no puede publicar
   get sinVerificar(): boolean {
     const usuario = this.truequesService.usuarioActual();
     if (usuario && usuario.verificacion === 'verificado') {
@@ -299,6 +299,10 @@ export class formulario_crear_truequesComponent implements OnInit {
   // navegacion / envio
   volver(): void {
     this.router.navigate(['/home']);
+  }
+
+  irAVerificar(): void {
+    this.router.navigate(['/perfil/verificacion']);
   }
 
   // convierte el id del selector visual al tipo que usa el modelo

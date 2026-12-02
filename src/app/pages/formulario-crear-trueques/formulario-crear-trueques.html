@@ -12,7 +12,17 @@
     </div>
   </header>
 
-  <form [formGroup]="form" (ngSubmit)="enviarFormulario()" class="contenedor-principal">
+  <!-- sin cuenta verificada no se puede publicar -->
+  <div class="bloqueo-verificar" *ngIf="sinVerificar">
+    <h2>Primero verifica tu cuenta</h2>
+    <p>
+      Para publicar necesitas tener la cuenta verificada. Así comprobamos que eres mayor de edad
+      y cuidamos a todos en XchanGo.
+    </p>
+    <button type="button" class="bloqueo-verificar__boton" (click)="irAVerificar()">Verificar mi cuenta</button>
+  </div>
+
+  <form *ngIf="!sinVerificar" [formGroup]="form" (ngSubmit)="enviarFormulario()" class="contenedor-principal">
 
     <!-- columna izquierda (formulario) -->
     <div class="columna-formulario">
@@ -198,11 +208,6 @@
           </div>
         </div>
       </section>
-
-      <p class="aviso-verificar" *ngIf="sinVerificar">
-        Tu cuenta aún no está verificada: puedes tener hasta <strong>3 publicaciones activas</strong>.
-        <a routerLink="/perfil/verificacion">Verifica tu cuenta</a> para publicar sin límite.
-      </p>
 
       <p class="mensaje-error" *ngIf="errorGuardado">{{ errorGuardado }}</p>
 

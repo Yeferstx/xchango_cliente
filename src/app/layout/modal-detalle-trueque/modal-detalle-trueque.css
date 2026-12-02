@@ -499,15 +499,28 @@ svg {
 }
 
 /* Reportar la publicación */
+/* reportar: pequeño, centrado debajo del boton de enviar solicitud */
 .modal__reportar {
-  background: none;
+  align-self: center;
+  margin: 4px auto 0;
+  min-height: 36px;
+  padding: 6px 14px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
   border: none;
-  padding: 6px 0;
-  color: var(--color-text-muted);
+  border-radius: 999px;
+  background: none;
+  color: #847a68;
   font-size: 13px;
-  text-decoration: underline;
+  font-weight: 600;
   cursor: pointer;
-  text-align: left;
+}
+
+.modal__reportar:hover {
+  background: rgba(192, 57, 43, 0.08);
+  color: #c0392b;
 }
 
 .modal__reporte {
@@ -763,4 +776,120 @@ svg {
   .detalle-page--modal .modal__info {
     max-height: min(calc(100vh - 140px), 760px);
   }
+}
+
+
+/* ventanita de reportar publicacion */
+.reporte-fondo {
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+  background: rgba(40, 32, 22, 0.35);
+}
+
+.reporte {
+  width: 100%;
+  max-width: 380px;
+  padding: 22px;
+  border-radius: 22px;
+  background: #fffdf8;
+  box-shadow: 0 20px 50px rgba(60, 45, 26, 0.22);
+}
+
+.reporte__titulo {
+  margin: 0 0 4px;
+  font-size: 1.15rem;
+  color: #111;
+}
+
+.reporte__texto {
+  margin: 0 0 14px;
+  font-size: 0.9rem;
+  color: #847a68;
+}
+
+.reporte__motivos {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.reporte__motivo {
+  min-height: 44px;
+  padding: 10px 14px;
+  border: 1px solid rgba(146, 116, 80, 0.2);
+  border-radius: 14px;
+  background: #fff;
+  color: #3d362d;
+  font-size: 0.9rem;
+  text-align: left;
+  cursor: pointer;
+}
+
+.reporte__motivo:hover {
+  border-color: #b8916a;
+}
+
+.reporte__motivo--activo {
+  border-color: #b8916a;
+  background: rgba(184, 145, 106, 0.14);
+  font-weight: 700;
+}
+
+.reporte__error {
+  margin: 10px 0 0;
+  font-size: 0.85rem;
+  color: #c0392b;
+}
+
+.reporte__botones {
+  display: flex;
+  gap: 10px;
+  margin-top: 16px;
+}
+
+.reporte__cancelar,
+.reporte__enviar {
+  flex: 1;
+  min-height: 44px;
+  border-radius: 999px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.reporte__cancelar {
+  border: 1px solid rgba(146, 116, 80, 0.25);
+  background: #fff;
+  color: #3d362d;
+}
+
+.reporte__enviar {
+  border: none;
+  background: #111;
+  color: #fff;
+}
+
+
+/* aviso de verificar la cuenta antes de proponer */
+.modal__verificar {
+  padding: 16px;
+  border-radius: 16px;
+  border: 1px solid rgba(184, 145, 106, 0.45);
+  background: rgba(184, 145, 106, 0.12);
+}
+
+.modal__verificar-titulo {
+  margin: 0 0 4px;
+  font-weight: 800;
+  color: #3d362d;
+}
+
+.modal__verificar-texto {
+  margin: 0 0 12px;
+  font-size: 0.88rem;
+  color: #847a68;
 }

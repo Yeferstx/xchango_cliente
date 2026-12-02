@@ -753,3 +753,36 @@ app-icono {
     inset: -6px;
   }
 }
+
+
+/* aviso cuando la cuenta no esta verificada */
+.bloqueo-verificar {
+  max-width: 520px;
+  margin: 30px auto;
+  padding: 28px;
+  border-radius: 22px;
+  background: #fffdf8;
+  border: 1px solid rgba(146, 116, 80, 0.18);
+  text-align: center;
+}
+
+.bloqueo-verificar h2 {
+  margin: 0 0 8px;
+  font-size: 1.3rem;
+}
+
+.bloqueo-verificar p {
+  margin: 0 0 18px;
+  color: #847a68;
+}
+
+.bloqueo-verificar__boton {
+  min-height: 44px;
+  padding: 0 24px;
+  border: none;
+  border-radius: 999px;
+  background: #111;
+  color: #fff;
+  font-weight: 700;
+  cursor: pointer;
+}

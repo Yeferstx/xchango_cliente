@@ -935,7 +935,7 @@ export class TruequesService {
     }
   }
 
-  // le pone el indicativo de Colombia al numero
+  // crea enlace 
   private armarEnlace(telefono: string, texto: string): string {
     let numero = telefono.replace(/\D/g, '');
     if (!numero.startsWith('57')) {

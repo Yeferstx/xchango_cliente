@@ -138,6 +138,19 @@ export class ModalDetalleTruequeComponent implements OnInit {
   ofrezco = '';
   mensaje = '';
 
+  // con sesion pero sin verificar: no puede mandar solicitudes
+  get sinVerificar(): boolean {
+    const usuario = this.truequesService.usuarioActual();
+    if (usuario && usuario.verificacion !== 'verificado') {
+      return true;
+    }
+    return false;
+  }
+
+  irAVerificar(): void {
+    this.router.navigate(['/perfil/verificacion']);
+  }
+
   get esMia(): boolean {
     const t = this.trueque;
     return !!t && t.usuarioId === this.truequesService.usuarioActualId();
@@ -207,7 +220,7 @@ export class ModalDetalleTruequeComponent implements OnInit {
     return this.truequesService.claseBadge(tipo);
   }
 
-  // abre WhatsApp con el dueño. XchanGo no tiene chat interno
+  // abre WhatsApp con el dueño. 
   async contactarPorWhatsApp(): Promise<void> {
     const t = this.trueque;
     if (!t) {
@@ -218,7 +231,10 @@ export class ModalDetalleTruequeComponent implements OnInit {
       this.router.navigate(['/mis-publicaciones']);
       return;
     }
-    await this.truequesService.abrirWhatsAppPublicacion(t);
+    const problema = await this.truequesService.abrirWhatsAppPublicacion(t);
+    if (problema) {
+      this.mensaje = problema;
+    }
   }
 
 
