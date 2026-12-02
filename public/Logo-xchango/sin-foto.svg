@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="600" height="450" viewBox="0 0 600 450">
+  <!-- imagen que sale cuando una publicacion no tiene fotos -->
+  <rect width="600" height="450" fill="#f1e7d8"/>
+  <circle cx="90" cy="70" r="120" fill="#ead9c2"/>
+  <circle cx="540" cy="420" r="150" fill="#ead9c2"/>
+  <!-- camara -->
+  <g transform="translate(300 200)" fill="none" stroke="#a27d57" stroke-width="10" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M-70 -30 h28 l14 -22 h56 l14 22 h28 a14 14 0 0 1 14 14 v76 a14 14 0 0 1 -14 14 h-140 a14 14 0 0 1 -14 -14 v-76 a14 14 0 0 1 14 -14 z"/>
+    <circle cx="0" cy="20" r="30"/>
+  </g>
+  <text x="300" y="325" text-anchor="middle" font-family="Nunito, Arial, sans-serif" font-size="30" font-weight="800" fill="#8a6440">Sin foto</text>
+  <text x="300" y="360" text-anchor="middle" font-family="Nunito, Arial, sans-serif" font-size="20" font-weight="600" fill="#a89276">El dueño aún no subió imágenes</text>
+</svg>

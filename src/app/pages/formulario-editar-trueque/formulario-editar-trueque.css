@@ -749,3 +749,42 @@ app-icono {
   background: var(--color-error-soft);
   color: var(--color-error);
 }
+
+@media (max-width: 600px) {
+  .pagina {
+    padding: 14px;
+  }
+
+  .encabezado {
+    gap: 10px;
+  }
+
+  .boton-volver {
+    min-height: 44px;
+  }
+
+  .contenedor-principal {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 16px;
+  }
+
+  .seccion {
+    padding: 16px;
+    overflow-wrap: anywhere;
+  }
+}
+
+
+/* la X para quitar una foto es pequeña, se le da area de toque de 44 px */
+@media (max-width: 1024px) {
+  .miniatura button {
+    min-width: 32px;
+    min-height: 32px;
+  }
+
+  .miniatura button::before {
+    content: "";
+    position: absolute;
+    inset: -6px;
+  }
+}

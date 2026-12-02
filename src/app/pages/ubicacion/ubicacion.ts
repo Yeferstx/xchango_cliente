@@ -1,4 +1,5 @@
-import { LogoXchangoComponent } from '../../components/logo-xchango/logo-xchango';
+import { BarraUsuarioComponent } from '../../components/barra-usuario/barra-usuario';
+import { FondoHomeComponent } from '../../components/fondo-home/fondo-home';
 import { Component, OnInit, inject, signal } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
@@ -14,7 +15,7 @@ import { nombreCompleto } from '../../models/usuario.model';
 @Component({
     selector: 'app-ubicacion',
     standalone: true,
-    imports: [LogoXchangoComponent, IconoComponent, CommonModule, FormsModule, RouterLink],
+    imports: [BarraUsuarioComponent, FondoHomeComponent, IconoComponent, CommonModule, FormsModule, RouterLink],
     templateUrl: './ubicacion.html',
     styleUrl: './ubicacion.css'
 })

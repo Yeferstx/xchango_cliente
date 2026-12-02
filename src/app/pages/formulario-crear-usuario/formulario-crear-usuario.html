@@ -1,10 +1,14 @@
-<div class="ac-wrap" *ngIf="paso() === 'correo'">
+<!-- la pagina de inicio desenfocada atras (solo mientras pide el correo) -->
+<app-fondo-login *ngIf="paso() === 'correo'"></app-fondo-login>
+
+<div class="ac-wrap zona-fondo" *ngIf="paso() === 'correo'">
 
   <app-logo-xchango class="ac__marca" tamano="md" enlace="/login"></app-logo-xchango>
 
-  <form class="ac__card" (ngSubmit)="continuarConCorreo()">
+  <form class="ac__card tarjeta-central" (ngSubmit)="continuarConCorreo()">
 
     <a class="enlace-volver" routerLink="/login"><span aria-hidden="true">&#8592;</span> Volver al inicio</a>
+    <span class="ac__etiqueta"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M9.937 15.5A2 2 0 0 0 8.5 14.063l-6.135-1.582a.5.5 0 0 1 0-.962L8.5 9.936A2 2 0 0 0 9.937 8.5l1.582-6.135a.5.5 0 0 1 .963 0L14.063 8.5A2 2 0 0 0 15.5 9.937l6.135 1.581a.5.5 0 0 1 0 .964L15.5 14.063a2 2 0 0 0-1.437 1.437l-1.582 6.135a.5.5 0 0 1-.963 0z"/></svg> Crea tu cuenta gratis</span>
     <h1 class="ac__title">Únete a XchanGo</h1>
     <p class="ac__sub">Primero, dinos tu correo. Te enviaremos un código para verificarlo.</p>
 
@@ -107,9 +111,10 @@
                 id="nombres"
                 name="nombres"
                 type="text"
-                maxlength="100"
+                maxlength="50"
                 placeholder="Ej: Juan"
-                [(ngModel)]="modelo.nombres"
+                [ngModel]="modelo.nombres"
+                (input)="escribirLetras($event, 'nombres')"
                 required
               />
             </div>
@@ -135,9 +140,10 @@
                 id="apellidos"
                 name="apellidos"
                 type="text"
-                maxlength="100"
+                maxlength="50"
                 placeholder="Ej: Pérez"
-                [(ngModel)]="modelo.apellidos"
+                [ngModel]="modelo.apellidos"
+                (input)="escribirLetras($event, 'apellidos')"
                 required
               />
             </div>
@@ -346,8 +352,11 @@
                 id="telefono"
                 name="telefono"
                 type="tel"
-                placeholder="+57 300 123 4567"
-                [(ngModel)]="modelo.telefono"
+                inputmode="numeric"
+                maxlength="10"
+                placeholder="Ej: 3001234567"
+                [ngModel]="modelo.telefono"
+                (input)="escribirCelular($event)"
               />
             </div>
           </div>
@@ -381,8 +390,8 @@
             <label for="numeroDocumento">NÚMERO DE DOCUMENTO</label>
             <div class="field-icon">
               <span class="icon-box"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="5" width="20" height="14" rx="2" /><circle cx="8" cy="12" r="2" /><path d="M14 10h5M14 14h3" /></svg></span>
-              <input id="numeroDocumento" name="numeroDocumento" type="text" maxlength="30"
-                placeholder="Ej: 1118543210" [(ngModel)]="numeroDocumento" />
+              <input id="numeroDocumento" name="numeroDocumento" type="text" inputmode="numeric" maxlength="10"
+                placeholder="Ej: 1118543210" [ngModel]="numeroDocumento" (input)="escribirDocumento($event)" />
             </div>
           </div>
         </div>

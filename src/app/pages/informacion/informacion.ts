@@ -1,6 +1,7 @@
-import { LogoXchangoComponent } from '../../components/logo-xchango/logo-xchango';
+import { BarraUsuarioComponent } from '../../components/barra-usuario/barra-usuario';
+import { revisarNombre, revisarTexto, revisarBarrio, soloLetras, soloNumeros } from '../../shared/validaciones';
+import { FondoHomeComponent } from '../../components/fondo-home/fondo-home';
 import { Component, OnInit, inject } from '@angular/core';
-import { IconoComponent } from '../../components/icono/icono';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { RouterLink } from '@angular/router';
@@ -12,7 +13,7 @@ import { limpiarCelular, MENSAJE_CELULAR } from '../../shared/celular';
 @Component({
     selector: 'app-informacion',
     standalone: true,
-    imports: [LogoXchangoComponent, IconoComponent, CommonModule, FormsModule, RouterLink],
+    imports: [BarraUsuarioComponent, FondoHomeComponent, CommonModule, FormsModule, RouterLink],
     templateUrl: './informacion.html',
     styleUrl: './informacion.css'
 })
@@ -126,12 +127,41 @@ export class InformacionComponent implements OnInit {
         }
     }
 
+    // se limpia lo que escribe en el mismo momento
+    escribirNombre(evento: any): void {
+        const limpio = soloLetras(evento.target.value);
+        evento.target.value = limpio;
+        this.nombreElegido = limpio;
+    }
+
+    escribirApellido(evento: any): void {
+        const limpio = soloLetras(evento.target.value);
+        evento.target.value = limpio;
+        this.apellidoElegido = limpio;
+    }
+
+    escribirCelular(evento: any): void {
+        const limpio = soloNumeros(evento.target.value, 10);
+        evento.target.value = limpio;
+        this.numeroTelefono = limpio;
+    }
+
     async guardarCambios(): Promise<void> {
         this.errorGuardado = '';
         this.guardado = false;
 
-        if (!this.nombreElegido.trim() || !this.apellidoElegido.trim()) {
-            this.errorGuardado = 'El nombre y el apellido no pueden estar vacíos.';
+        let problema = revisarNombre(this.nombreElegido, 'El nombre');
+        if (!problema) {
+            problema = revisarNombre(this.apellidoElegido, 'El apellido');
+        }
+        if (!problema && this.barrio.trim()) {
+            problema = revisarBarrio(this.barrio);
+        }
+        if (!problema && this.direccion.trim()) {
+            problema = revisarTexto(this.direccion, 'La dirección', 5, 150);
+        }
+        if (problema) {
+            this.errorGuardado = problema;
             return;
         }
 

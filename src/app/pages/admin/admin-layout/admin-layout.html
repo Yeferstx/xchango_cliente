@@ -1,6 +1,6 @@
 <div class="shell">
   <div class="shell__lateral" [class.shell__lateral--abierto]="menuAbierto()">
-    <app-sidebar-admin (navegar)="menuAbierto.set(false)" (salir)="cerrarSesion()" />
+    <app-sidebar-admin (navegar)="menuAbierto.set(false)" (salir)="preguntarSalida.set(true)" />
   </div>
 
   @if (menuAbierto()) {
@@ -12,7 +12,7 @@
       [titulo]="titulo()"
       [subtitulo]="subtitulo()"
       (abrirMenu)="menuAbierto.set(true)"
-      (salir)="cerrarSesion()"
+      (salir)="preguntarSalida.set(true)"
     />
 
     <main class="shell__contenido">
@@ -20,3 +20,21 @@
     </main>
   </div>
 </div>
+
+
+<!-- ventana para confirmar que si quiere cerrar sesion -->
+@if (preguntarSalida()) {
+  <div class="salida-fondo" (click)="preguntarSalida.set(false)">
+    <div class="salida" (click)="$event.stopPropagation()">
+      <span class="salida__icono">
+        <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m16 17 5-5-5-5"/><path d="M21 12H9"/><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/></svg>
+      </span>
+      <h3>¿Seguro que quieres cerrar sesión?</h3>
+      <p>Saldrás del panel de administración y tendrás que entrar otra vez con tu correo y contraseña.</p>
+      <div class="salida__botones">
+        <button type="button" class="salida__btn" (click)="preguntarSalida.set(false)">Me quedo</button>
+        <button type="button" class="salida__btn salida__btn--salir" (click)="cerrarSesion()">Sí, cerrar sesión</button>
+      </div>
+    </div>
+  </div>
+}

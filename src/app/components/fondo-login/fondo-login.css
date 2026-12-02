@@ -1,0 +1,84 @@
+/* la pagina de atras queda quieta, borrosa y sin poder darle clic */
+.fondo {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  overflow: hidden;
+  filter: blur(10px) saturate(115%);
+  transform: scale(1.03);
+  pointer-events: none;
+  user-select: none;
+}
+
+/* capa de color encima para que la tarjeta resalte */
+.velo {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  background: rgba(60, 45, 30, 0.18);
+}
+
+/* el logo de la pagina de atras se esconde porque la pantalla de adelante */
+/* ya tiene su propio logo en el mismo lugar (si no se veria doble) */
+/* ::ng-deep deja que este estilo llegue al componente del login */
+:host ::ng-deep .navbar__brand {
+  visibility: hidden;
+}
+
+/* el velo muestra la manito para que se note que se puede tocar */
+.velo {
+  cursor: pointer;
+}
+
+/* pista abajo: sale al entrar y se va sola a los 4 segundos */
+.pista {
+  position: fixed;
+  left: 50%;
+  bottom: 22px;
+  z-index: 5;
+  margin: 0;
+  padding: 9px 16px;
+  border-radius: 999px;
+  background: rgba(17, 17, 17, 0.82);
+  color: #fff;
+  font-size: 13px;
+  font-weight: 700;
+  white-space: nowrap;
+  pointer-events: none;
+  transform: translateX(-50%);
+  animation: pista-salir 4.5s ease forwards;
+}
+
+@keyframes pista-salir {
+  0% {
+    opacity: 0;
+    transform: translate(-50%, 10px);
+  }
+
+  10%,
+  80% {
+    opacity: 1;
+    transform: translate(-50%, 0);
+  }
+
+  100% {
+    opacity: 0;
+    transform: translate(-50%, 10px);
+  }
+}
+
+/* en el celular casi no hay espacio "afuera", entonces no se muestra la pista */
+@media (max-width: 640px) {
+  .pista {
+    display: none;
+  }
+}
+
+
+/* en tableta y celular acostado la pista tapaba formularios y tarjetas,
+   y ahi casi no hay espacio "afuera". Solo se muestra en computador */
+@media (max-width: 1024px) {
+  .pista {
+    display: none;
+  }
+}

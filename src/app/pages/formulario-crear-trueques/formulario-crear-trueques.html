@@ -49,7 +49,7 @@
         <div class="fila-campos">
           <div class="campo">
             <label>Nombre del intercambio <span class="requerido">*</span></label>
-            <input type="text" formControlName="nombre" maxlength="120" placeholder="Ej: Bicicleta montaña">
+            <input type="text" formControlName="nombre" maxlength="60" placeholder="Ej: Bicicleta montaña">
           </div>
 
           <div class="campo">
@@ -171,7 +171,7 @@
           (click)="inputArchivo.click()">
 
           <app-icono nombre="cloud_upload"></app-icono>
-          <strong>Sube fotos de tu intercambio</strong>
+          <strong>Sube fotos de tu intercambio <span class="requerido">*</span></strong>
           <p>Arrastra y suelta archivos aquí o haz clic para seleccionar</p>
           <p class="texto-formatos">Formatos: JPG, PNG (Máx. 5MB cada uno; se achican solas)</p>
 
@@ -185,7 +185,7 @@
         </div>
 
         <div class="pie-carga">
-          <span>Puedes subir hasta {{ maxImagenes }} imágenes</span>
+          <span>Mínimo 1 foto, puedes subir hasta {{ maxImagenes }}</span>
           <span>{{ imagenes.length }}/{{ maxImagenes }}</span>
         </div>
 
@@ -198,6 +198,11 @@
           </div>
         </div>
       </section>
+
+      <p class="aviso-verificar" *ngIf="sinVerificar">
+        Tu cuenta aún no está verificada: puedes tener hasta <strong>3 publicaciones activas</strong>.
+        <a routerLink="/perfil/verificacion">Verifica tu cuenta</a> para publicar sin límite.
+      </p>
 
       <p class="mensaje-error" *ngIf="errorGuardado">{{ errorGuardado }}</p>
 

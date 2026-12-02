@@ -1,67 +1,26 @@
+<!-- el inicio desenfocado atras -->
+<app-fondo-home></app-fondo-home>
+
 <!-- navbar -->
-<header class="navbar">
-    <div class="marca">
-        <app-logo-xchango tamano="md" enlace="/home"></app-logo-xchango>
-    </div>
-
-    <nav class="nav-pill">
-        <a routerLink="/home" class="nav-item">
-            <app-icono nombre="home"></app-icono> Inicio
-        </a>
-        <a routerLink="/mis-trueques" class="nav-item">
-            <app-icono nombre="swap_horiz"></app-icono> Mis trueques
-        </a>
-        <a routerLink="/mis-publicaciones" class="nav-item activo">
-            <app-icono nombre="apps"></app-icono> Mis publicaciones
-        </a>
-    </nav>
-
-    <div class="nav-derecha">
-        <button class="btn-campana" type="button" routerLink="/notificaciones" title="Ver notificaciones">
-            <app-icono nombre="notifications_none"></app-icono>
-            <span class="campana-punto" *ngIf="notificaciones > 0">{{ notificaciones }}</span>
-        </button>
-        <div class="avatar-nav">
-            <img [src]="avatarUrl" [alt]="nombreUsuario" />
-        </div>
-        <app-icono nombre="expand_more"></app-icono>
-    </div>
-</header>
+<!-- barra de arriba, igual en todas las paginas del usuario -->
+    <app-barra-usuario class="barra-comun"></app-barra-usuario>
 
 <!-- contenedor beige -->
-<main class="contenedor">
+<main class="contenedor zona-fondo">
     <div class="panel">
-
-        <!-- Columna izquierda: identidad -->
-        <aside class="columna-identidad">
-            <a class="btn-volver enlace-volver" routerLink="/perfil"><span aria-hidden="true">&#8592;</span> Volver al perfil</a>
-
-            <div class="foto-perfil">
-                <img [src]="avatarUrl" [alt]="nombreUsuario" />
-            </div>
-
-            <h2 class="nombre">{{ nombreUsuario }}</h2>
-
-            <h3 class="subtitulo-calif">Calificaciones y opiniones</h3>
-            <div class="estrellas">
-                <app-icono
-                    *ngFor="let llena of estrellas()"
-                    [class.llena]="llena"
-                    [class.vacia]="!llena"
-                    nombre="star"
-                ></app-icono>
-            </div>
-            <p class="nota-calif" *ngIf="!muestraCalificacion">(Solo será visible públicamente tras recibir 5 calificaciones).</p>
-            <p class="nota-calif" *ngIf="muestraCalificacion">{{ calificacion }} de {{ calificacionMaxima }} ({{ totalCalificaciones }} calificaciones)</p>
-        </aside>
 
         <!-- Tarjeta blanca: contenido -->
         <section class="tarjeta">
 
             <header class="tarjeta-encabezado encabezado-flex">
-                <div>
-                    <h1 class="titulo">Mis publicaciones</h1>
-                    <p class="descripcion">Administra los trueques que has publicado.</p>
+                <div class="encabezado-titulo">
+                    <span class="icono-titulo">
+                        <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="7" height="7" x="3" y="3" rx="1"/><rect width="7" height="7" x="14" y="3" rx="1"/><rect width="7" height="7" x="14" y="14" rx="1"/><rect width="7" height="7" x="3" y="14" rx="1"/></svg>
+                    </span>
+                    <div>
+                        <h1 class="titulo">Mis publicaciones</h1>
+                        <p class="descripcion">Lo que tienes publicado para intercambiar.</p>
+                    </div>
                 </div>
                 <button class="btn-guardar" type="button" routerLink="/publicar">
                     <app-icono nombre="add"></app-icono> Publicar trueque
@@ -95,12 +54,10 @@
 
             <!-- Grilla de publicaciones -->
             <div class="grilla" *ngIf="publicacionesFiltradas().length > 0">
-                <p class="aviso-demo" *ngIf="aviso">{{ aviso }}</p>
-
                 <article class="pub" *ngFor="let p of publicacionesFiltradas()">
 
                     <div class="pub-imagen">
-                        <img [src]="p.imagen" [alt]="p.titulo" />
+                        <img [src]="p.imagen" [alt]="p.titulo" loading="lazy" decoding="async" />
                         <span class="estado" [ngClass]="'estado--' + p.estado">
                             {{ etiquetaEstado(p.estado) }}
                         </span>
@@ -132,13 +89,17 @@
                             <app-icono nombre="edit"></app-icono> Editar
                         </button>
 
-                        <button class="btn-accion" type="button" *ngIf="p.estado !== 'finalizada'"
-                            (click)="alternarPausa(p.id)">
-                            <app-icono [nombre]="p.estado === 'activa' ? 'pause' : 'play_arrow'"></app-icono>
-                            {{ p.estado === 'activa' ? 'Pausar' : 'Activar' }}
+                        <button class="btn-accion" type="button" *ngIf="p.estado === 'activa'"
+                            (click)="abrirVentana(p, 'pausar')">
+                            <app-icono nombre="pause"></app-icono> Pausar
                         </button>
 
-                        <button class="btn-accion btn-accion--peligro" type="button" (click)="eliminar(p.id)">
+                        <button class="btn-accion" type="button" *ngIf="p.estado === 'pausada'"
+                            (click)="abrirVentana(p, 'activar')">
+                            <app-icono nombre="play_arrow"></app-icono> Activar
+                        </button>
+
+                        <button class="btn-accion btn-accion--peligro" type="button" (click)="abrirVentana(p, 'eliminar')">
                             <app-icono nombre="delete_outline"></app-icono> Eliminar
                         </button>
                     </div>
@@ -147,7 +108,20 @@
             </div>
 
             <!-- Estado vacío -->
-            <div class="sin-datos" *ngIf="publicacionesFiltradas().length === 0">
+
+      <!-- tarjetas fantasma mientras cargan los datos (modo esqueleto) -->
+      <div class="esqueleto-lista" *ngIf="cargandoDatos" aria-hidden="true">
+        <div class="esqueleto-tarjeta" *ngFor="let n of [1, 2, 3]">
+          <div class="esqueleto esqueleto--foto"></div>
+          <div class="esqueleto-texto">
+            <div class="esqueleto esqueleto--titulo"></div>
+            <div class="esqueleto esqueleto--linea"></div>
+            <div class="esqueleto esqueleto--caja"></div>
+          </div>
+        </div>
+      </div>
+
+            <div class="sin-datos" *ngIf="!cargandoDatos && publicacionesFiltradas().length === 0">
                 <app-icono nombre="inventory_2"></app-icono>
                 <h3>No hay publicaciones aquí</h3>
                 <p>Cuando publiques un trueque aparecerá en esta sección.</p>
@@ -157,3 +131,43 @@
 
     </div>
 </main>
+
+<!-- ventana para confirmar pausar, activar o eliminar -->
+<div class="ventana-fondo" *ngIf="ventanaAbierta" (click)="cerrarVentana()">
+    <div class="ventana" (click)="$event.stopPropagation()">
+
+        <div class="ventana-icono" [class.ventana-icono--peligro]="accionVentana === 'eliminar'">
+            <app-icono *ngIf="accionVentana === 'eliminar'" nombre="delete_outline"></app-icono>
+            <app-icono *ngIf="accionVentana === 'pausar'" nombre="pause"></app-icono>
+            <app-icono *ngIf="accionVentana === 'activar'" nombre="play_arrow"></app-icono>
+        </div>
+
+        <h3 *ngIf="accionVentana === 'eliminar'">¿Eliminar esta publicación?</h3>
+        <h3 *ngIf="accionVentana === 'pausar'">¿Pausar esta publicación?</h3>
+        <h3 *ngIf="accionVentana === 'activar'">¿Activar esta publicación?</h3>
+
+        <p class="ventana-titulo">"{{ tituloVentana }}"</p>
+
+        <p *ngIf="accionVentana === 'eliminar'">Dejará de estar visible para los demás y no se puede deshacer.</p>
+        <p *ngIf="accionVentana === 'pausar'">Nadie la podrá ver hasta que la vuelvas a activar.</p>
+        <p *ngIf="accionVentana === 'activar'">Volverá a salir en el inicio para que te propongan trueques.</p>
+
+        <div class="ventana-botones">
+            <button class="ventana-btn" type="button" (click)="cerrarVentana()" [disabled]="guardando">Cancelar</button>
+            <button class="ventana-btn ventana-btn--confirmar" type="button"
+                [class.ventana-btn--peligro]="accionVentana === 'eliminar'"
+                (click)="confirmarVentana()" [disabled]="guardando">
+                <span *ngIf="guardando">Guardando...</span>
+                <span *ngIf="!guardando && accionVentana === 'eliminar'">Sí, eliminar</span>
+                <span *ngIf="!guardando && accionVentana === 'pausar'">Sí, pausar</span>
+                <span *ngIf="!guardando && accionVentana === 'activar'">Sí, activar</span>
+            </button>
+        </div>
+
+    </div>
+</div>
+
+<!-- aviso de que ya se hizo -->
+<div class="aviso-listo" *ngIf="aviso">
+    <app-icono nombre="check_circle"></app-icono> {{ aviso }}
+</div>

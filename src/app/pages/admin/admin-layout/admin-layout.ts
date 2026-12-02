@@ -88,8 +88,13 @@ export class AdminLayout implements OnInit {
     this.historial.cargar();
   }
 
+  // true mientras se muestra la ventana de "¿seguro que quieres cerrar sesion?"
+  preguntarSalida = signal(false);
+
   cerrarSesion(): void {
+    this.preguntarSalida.set(false);
     this.auth.logout();
-    this.router.navigate(['/admin/login']);
+    // salio=1 hace que en la otra pagina salga el aviso de "cerraste sesion"
+    this.router.navigate(['/admin/login'], { queryParams: { salio: 1 } });
   }
 }

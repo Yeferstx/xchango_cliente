@@ -1,0 +1,326 @@
+:host {
+  display: block;
+  position: relative;
+  z-index: 50;
+}
+
+.barra {
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: center;
+  gap: 16px;
+  min-height: 64px;
+}
+
+.barra__logo {
+  justify-self: start;
+}
+
+.barra__menu {
+  justify-self: center;
+}
+
+.barra__acciones {
+  justify-self: end;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+/* botones redondos blancos (campana y salir) */
+.barra__boton {
+  position: relative;
+  width: 44px;
+  height: 44px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid rgba(255, 255, 255, 0.85);
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.8);
+  color: #4b453e;
+  cursor: pointer;
+  box-shadow: 0 6px 16px rgba(96, 77, 51, 0.1);
+  transition: transform 0.2s, background 0.2s, color 0.2s;
+}
+
+.barra__boton:hover {
+  background: #fff;
+  color: #111;
+  transform: translateY(-2px);
+}
+
+.barra__boton--activo {
+  background: #111;
+  color: #fff;
+}
+
+.barra__salir:hover {
+  color: #c0392b;
+}
+
+.barra__punto {
+  position: absolute;
+  top: -4px;
+  right: -4px;
+  min-width: 18px;
+  height: 18px;
+  padding: 0 5px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 999px;
+  background: #c0392b;
+  color: #fff;
+  font-size: 11px;
+  font-weight: 800;
+}
+
+/* la foto lleva al perfil */
+.barra__foto {
+  width: 46px;
+  height: 46px;
+  border-radius: 50%;
+  overflow: hidden;
+  border: 3px solid #fff;
+  box-shadow: 0 6px 16px rgba(96, 77, 51, 0.18);
+  transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.barra__foto:hover {
+  transform: scale(1.08);
+  box-shadow: 0 0 0 3px #a27d57;
+}
+
+.barra__foto img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+/* en pantallas medianas solo los iconos del menu */
+@media (max-width: 1100px) {
+  .barra__texto {
+    display: none;
+  }
+}
+
+/* en el celular: logo y acciones arriba, el menu abajo ocupando todo el ancho */
+@media (max-width: 640px) {
+  .barra {
+    grid-template-columns: 1fr auto;
+    gap: 10px;
+  }
+
+  .barra__menu {
+    grid-column: 1 / -1;
+    grid-row: 2;
+    justify-self: stretch;
+    justify-content: space-around;
+  }
+
+  .barra__boton {
+    width: 40px;
+    height: 40px;
+  }
+
+  .barra__foto {
+    width: 40px;
+    height: 40px;
+  }
+}
+
+
+/* boton de salir con texto (antes era solo una flecha y se confundia con volver) */
+.barra__salir {
+  height: 44px;
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 0 16px;
+  border: 1px solid rgba(146, 116, 80, 0.25);
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.8);
+  color: #4b453e;
+  font: inherit;
+  font-size: 14px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: color 0.2s, border-color 0.2s, background 0.2s;
+}
+
+.barra__salir:hover {
+  background: #fbe5e3;
+  border-color: #e7b3ad;
+  color: #b8443a;
+}
+
+/* ventana de confirmar salida, con el fondo desenfocado */
+.salida-fondo {
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  background: rgba(40, 30, 20, 0.35);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+}
+
+.salida {
+  width: 100%;
+  max-width: 380px;
+  padding: 28px 26px 22px;
+  border-radius: 24px;
+  background: #fffdf9;
+  text-align: center;
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.2);
+  animation: salida-entrar 0.22s ease;
+}
+
+.salida__icono {
+  width: 56px;
+  height: 56px;
+  margin: 0 auto 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  background: #fbe5e3;
+  color: #b8443a;
+}
+
+.salida h3 {
+  margin: 0 0 6px;
+  font-family: 'Baloo 2', 'Nunito', sans-serif;
+  font-size: 20px;
+  color: #111;
+}
+
+.salida p {
+  margin: 0;
+  color: #847a68;
+  font-size: 14px;
+}
+
+.salida__botones {
+  display: flex;
+  gap: 10px;
+  margin-top: 20px;
+}
+
+.salida__btn {
+  flex: 1;
+  padding: 12px;
+  border: 1px solid rgba(146, 116, 80, 0.3);
+  border-radius: 999px;
+  background: #fff;
+  color: #111;
+  font: inherit;
+  font-weight: 800;
+  cursor: pointer;
+}
+
+.salida__btn--salir {
+  border-color: #b8443a;
+  background: #b8443a;
+  color: #fff;
+}
+
+@keyframes salida-entrar {
+  from {
+    opacity: 0;
+    transform: translateY(12px) scale(0.98);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@media (max-width: 640px) {
+  .barra__salir {
+    width: 40px;
+    height: 40px;
+    padding: 0;
+    justify-content: center;
+  }
+}
+
+
+/* menu de abajo en el celular */
+/* el mismo estilo del menu de abajo del inicio */
+.abajo {
+  display: none;
+}
+
+@media (max-width: 640px) {
+  /* arriba solo quedan el logo, la campana, la foto y salir */
+  .barra__menu {
+    display: none;
+  }
+
+  .barra {
+    grid-template-columns: 1fr auto;
+    padding-top: env(safe-area-inset-top);
+  }
+
+  .abajo {
+    position: fixed;
+    z-index: 200;
+    left: 12px;
+    right: 12px;
+    /* deja libre la barrita del sistema del iPhone */
+    bottom: calc(12px + env(safe-area-inset-bottom));
+    height: 64px;
+    padding: 6px;
+    display: flex;
+    justify-content: space-around;
+    align-items: center;
+    background: rgba(255, 253, 248, 0.96);
+    border: 1px solid rgba(146, 116, 80, 0.18);
+    border-radius: 22px;
+    box-shadow: 0 12px 30px rgba(60, 45, 26, 0.18);
+  }
+
+  .abajo__item {
+    flex: 1;
+    height: 52px;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 3px;
+    border-radius: 16px;
+    color: #645c52;
+    font-size: 11px;
+    font-weight: 700;
+    text-decoration: none;
+    white-space: nowrap;
+  }
+
+  /* la pagina en la que esta va en beige, igual que en el inicio */
+  .abajo__item--activo {
+    background: rgba(238, 228, 214, 0.92);
+    color: #111;
+  }
+
+  .abajo__mas {
+    width: 26px;
+    height: 26px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+    background: #111;
+    color: #fff;
+    font-size: 18px;
+    font-weight: 700;
+    line-height: 1;
+  }
+}

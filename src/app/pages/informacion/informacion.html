@@ -1,68 +1,27 @@
-<div class="perfil-page">
+<!-- el inicio desenfocado atras -->
+<app-fondo-home></app-fondo-home>
+
+<div class="perfil-page zona-fondo">
 
     <!-- NAVBAR -->
-    <header class="navbar">
-        <div class="navbar__brand">
-            <app-logo-xchango tamano="md" enlace="/home"></app-logo-xchango>
-        </div>
-
-        <nav class=" navbar__pill">
-            <a class="navbar__link" routerLink="/home"><app-icono nombre="home"></app-icono> Inicio</a>
-            <a class="navbar__link" routerLink="/mis-trueques"><app-icono nombre="swap_horiz"></app-icono> Mis trueques</a>
-            <a class="navbar__link" routerLink="/mis-publicaciones"><app-icono nombre="apps"></app-icono> Mis publicaciones</a>
-        </nav>
-
-        <div class="navbar__actions">
-            <button class="navbar__icon-btn" aria-label="Notificaciones" routerLink="/notificaciones">
-                <app-icono nombre="notifications_none"></app-icono>
-            </button>
-            <div class="navbar__avatar" routerLink="/perfil" title="Mi perfil" style="cursor:pointer">
-                <img [src]="avatarUrl" [alt]="nombreUsuario" />
-            </div>
-            <app-icono nombre="expand_more"></app-icono>
-        </div>
-    </header>
+    <!-- barra de arriba, igual en todas las paginas del usuario -->
+    <app-barra-usuario class="barra-comun"></app-barra-usuario>
 
     <!-- CONTENIDO -->
-    <main class="perfil">
+    <main class="perfil zona-fondo">
         <section class="perfil__card perfil__hero">
-
-            <!-- Columna izquierda: igual que en /perfil, con link de vuelta -->
-            <div class="perfil__identity">
-                <a routerLink="/perfil" class="perfil__back" aria-label="Volver al perfil">
-                    <app-icono nombre="arrow_back"></app-icono> Volver
-                </a>
-
-                <div class="perfil__avatar-wrap">
-                    <img class="perfil__avatar" [src]="avatarUrl" [alt]="'Foto de perfil de ' + nombreUsuario" />
-                </div>
-
-                <h1 class="perfil__name">{{ nombreUsuario }}</h1>
-
-                <div class="perfil__rating">
-                    <h2 class="perfil__rating-title">Calificaciones y opiniones</h2>
-                    <div class="perfil__stars"
-                        [attr.aria-label]="calificacion + ' de ' + calificacionMaxima + ' estrellas'">
-                        <app-icono
-                            *ngFor="let llena of estrellas()"
-                            class="perfil__star"
-                            [class.perfil__star--llena]="llena"
-                            nombre="star"
-                        ></app-icono>
-                    </div>
-                    <p class="perfil__rating-note">
-                        (Solo será visible públicamente tras recibir
-                        {{ totalCalificacionesRequeridas }} calificaciones).
-                    </p>
-                </div>
-            </div>
 
             <!-- Columna derecha: formulario de "Tu información" -->
             <div class="info-panel">
 
-                <header class="info-panel__cabeza">
+                <a class="enlace-volver volver-perfil" routerLink="/perfil"><span aria-hidden="true">&#8592;</span> Volver al perfil</a>
+
+                <header class="info-panel__cabeza encabezado-titulo">
+                    <span class="icono-titulo"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 10h2"/><path d="M16 14h2"/><path d="M6.17 15a3 3 0 0 1 5.66 0"/><circle cx="9" cy="11" r="2"/><rect x="2" y="5" width="20" height="14" rx="2"/></svg></span>
+                    <div>
                     <h2 class="info-panel__title">Tu información</h2>
                     <p class="info-panel__sub">Estos datos se ven en tu perfil y sirven para contactarte por WhatsApp.</p>
+                    </div>
                 </header>
 
                 <!-- Foto -->
@@ -82,31 +41,31 @@
 
                     <label class="info-field">
                         <span class="info-field__label">Nombre</span>
-                        <input class="info-field__input" type="text" name="nombreElegido" [(ngModel)]="nombreElegido"
+                        <input class="info-field__input" type="text" name="nombreElegido" maxlength="50" [ngModel]="nombreElegido" (input)="escribirNombre($event)"
                             placeholder="Escribe tu nombre" />
                     </label>
 
                     <label class="info-field">
                         <span class="info-field__label">Apellido</span>
-                        <input class="info-field__input" type="text" name="apellidoElegido" [(ngModel)]="apellidoElegido"
+                        <input class="info-field__input" type="text" name="apellidoElegido" maxlength="50" [ngModel]="apellidoElegido" (input)="escribirApellido($event)"
                             placeholder="Escribe tu apellido" />
                     </label>
 
                     <label class="info-field">
                         <span class="info-field__label">Número de teléfono</span>
-                        <input class="info-field__input" type="tel" name="numeroTelefono" [(ngModel)]="numeroTelefono"
+                        <input class="info-field__input" type="tel" inputmode="numeric" maxlength="10" name="numeroTelefono" [ngModel]="numeroTelefono" (input)="escribirCelular($event)"
                             placeholder="Ej: 3001234567" />
                     </label>
 
                     <label class="info-field">
                         <span class="info-field__label">Barrio</span>
-                        <input class="info-field__input" type="text" name="barrio" [(ngModel)]="barrio"
+                        <input class="info-field__input" type="text" name="barrio" maxlength="80" [(ngModel)]="barrio"
                             placeholder="Ej: El Centro" />
                     </label>
 
                     <label class="info-field info-field--ancho">
                         <span class="info-field__label">Dirección</span>
-                        <input class="info-field__input" type="text" name="direccion" [(ngModel)]="direccion"
+                        <input class="info-field__input" type="text" name="direccion" maxlength="150" [(ngModel)]="direccion"
                             placeholder="Ej: Calle 10 # 5-20" />
                     </label>
 

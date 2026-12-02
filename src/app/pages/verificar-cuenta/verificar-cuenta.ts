@@ -1,3 +1,6 @@
+import { FondoHomeComponent } from '../../components/fondo-home/fondo-home';
+import { BarraUsuarioComponent } from '../../components/barra-usuario/barra-usuario';
+import { soloNumeros } from '../../shared/validaciones';
 import { CommonModule } from '@angular/common';
 import { Component, OnInit, inject } from '@angular/core';
 import { FormsModule } from '@angular/forms';
@@ -9,7 +12,7 @@ import { achicarImagen } from '../../shared/imagenes';
 @Component({
   selector: 'app-verificar-cuenta',
   standalone: true,
-  imports: [CommonModule, FormsModule, RouterLink],
+  imports: [BarraUsuarioComponent, FondoHomeComponent, CommonModule, FormsModule, RouterLink],
   templateUrl: './verificar-cuenta.html',
   styleUrl: './verificar-cuenta.css',
 })
@@ -125,6 +128,13 @@ export class VerificarCuentaComponent implements OnInit {
     }
   }
 
+  // en el numero del documento solo se pueden escribir numeros
+  escribirNumero(evento: any): void {
+    const limpio = soloNumeros(evento.target.value, 10);
+    evento.target.value = limpio;
+    this.numero = limpio;
+  }
+
   async enviar(): Promise<void> {
     this.error = '';
     this.exito = '';
@@ -135,6 +145,10 @@ export class VerificarCuentaComponent implements OnInit {
     }
     if (!this.numero.trim()) {
       this.error = 'Escribe el número del documento.';
+      return;
+    }
+    if (this.numero.length < 6 || this.numero.length > 10) {
+      this.error = 'El número de documento debe tener entre 6 y 10 números.';
       return;
     }
     if (!this.fotoFrente || !this.fotoReverso) {

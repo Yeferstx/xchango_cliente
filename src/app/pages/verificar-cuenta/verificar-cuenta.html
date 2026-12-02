@@ -1,11 +1,21 @@
-<div class="verificar">
-  <a class="verificar__volver" [routerLink]="destinoVolver"><span aria-hidden="true">&#8592;</span> {{ textoVolver }}</a>
+<!-- el inicio desenfocado atras -->
+<app-fondo-home></app-fondo-home>
 
-  <h1 class="verificar__titulo">Verificar mi cuenta</h1>
-  <p class="verificar__texto">
-    Sube tu documento de identidad. Un moderador lo revisa y, si todo está bien, tu cuenta queda
-    verificada.
-  </p>
+<div class="barra-arriba zona-fondo"><app-barra-usuario></app-barra-usuario></div>
+
+<div class="verificar">
+  <a class="verificar__volver enlace-volver" [routerLink]="destinoVolver"><span aria-hidden="true">&#8592;</span> {{ textoVolver }}</a>
+
+  <header class="encabezado-titulo">
+    <span class="icono-titulo"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/><path d="m9 12 2 2 4-4"/></svg></span>
+    <div>
+      <h1 class="verificar__titulo">Verificar mi cuenta</h1>
+      <p class="verificar__texto">
+        Sube tu documento de identidad. Un moderador lo revisa y, si todo está bien, tu cuenta queda
+        verificada.
+      </p>
+    </div>
+  </header>
 
   <p class="verificar__aviso verificar__aviso--error" *ngIf="avisoRegistro && !verificada">
     Tu cuenta ya se creó, pero no pudimos enviar tu documento. Vuelve a intentarlo aquí.
@@ -28,7 +38,7 @@
 
     <label class="verificar__campo">
       <span>Número de documento</span>
-      <input name="numero" type="text" maxlength="30" placeholder="Ej: 1118543210" [(ngModel)]="numero" />
+      <input name="numero" type="text" inputmode="numeric" maxlength="10" placeholder="Ej: 1118543210" [ngModel]="numero" (input)="escribirNumero($event)" />
     </label>
 
     <div class="verificar__fotos">

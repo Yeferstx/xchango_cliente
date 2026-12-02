@@ -5,7 +5,7 @@
 .logo {
   display: flex;
   align-items: center;
-  gap: 8px;
+  gap: 10px;
   text-decoration: none;
 }
 
@@ -19,42 +19,25 @@
   height: auto;
 }
 
-/* las tres medidas salen del login: 42/112 es el del landing */
-.logo--sm .logo__chango {
-  width: 30px;
-  height: 30px;
+/* el logo mide lo mismo en todas las paginas (igual que en el login) */
+/* el chango se mide por el alto para que no se aplaste y las letras por el ancho */
+.logo__chango {
+  width: auto;
+  height: 46px;
 }
 
-.logo--sm .logo__letras {
-  width: 84px;
+.logo__letras {
+  width: 136px;
 }
 
-.logo--md .logo__chango {
-  width: 34px;
-  height: 34px;
-}
-
-.logo--md .logo__letras {
-  width: 95px;
-}
-
-.logo--lg .logo__chango {
-  width: 42px;
-  height: 42px;
-}
-
-.logo--lg .logo__letras {
-  width: 118px;
-}
-
+/* en el celular un poco mas pequeño para que quepa */
 @media (max-width: 600px) {
-  .logo--lg .logo__chango {
-    width: 34px;
-    height: 34px;
+  .logo__chango {
+    height: 38px;
   }
 
-  .logo--lg .logo__letras {
-    width: 95px;
+  .logo__letras {
+    width: 112px;
   }
 }
 
@@ -89,5 +72,37 @@
 @media (max-width: 620px) {
   .logo--compacto-movil .logo__letras {
     display: none;
+  }
+}
+
+/* en pantallas grandes el login se agranda con zoom, */
+/* el logo usa el mismo zoom para que mida igual en todas las paginas */
+@media (min-width: 1700px) and (min-height: 860px) {
+  :host {
+    zoom: 1.1;
+  }
+}
+
+@media (min-width: 1900px) and (min-height: 980px) {
+  :host {
+    zoom: 1.2;
+  }
+}
+
+@media (min-width: 2200px) and (min-height: 1120px) {
+  :host {
+    zoom: 1.35;
+  }
+}
+
+@media (min-width: 2500px) and (min-height: 1300px) {
+  :host {
+    zoom: 1.55;
+  }
+}
+
+@media (min-width: 3200px) and (min-height: 1700px) {
+  :host {
+    zoom: 2;
   }
 }

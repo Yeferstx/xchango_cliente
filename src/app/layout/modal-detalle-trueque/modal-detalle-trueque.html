@@ -1,9 +1,9 @@
-<div class="detalle-page" [class.detalle-page--modal]="esModal" (click)="cerrarPorFondo($event)"
+<div class="detalle-page" [class.detalle-page--modal]="esModal" [class.zona-fondo]="!esModal" (click)="cerrarPorFondo($event)"
      [attr.tabindex]="esModal ? -1 : null"
      [attr.role]="esModal ? 'dialog' : null" [attr.aria-modal]="esModal ? 'true' : null"
      [attr.aria-label]="esModal ? (trueque?.titulo || 'Detalle de la publicación') : null"
      (keydown.escape)="esModal && volver()">
-  <button class="detalle-volver" type="button" *ngIf="!esModal" (click)="volver()">
+  <button class="detalle-volver enlace-volver" type="button" *ngIf="!esModal" (click)="volver()">
     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
       <line x1="19" y1="12" x2="5" y2="12"></line>
       <polyline points="12 19 5 12 12 5"></polyline>
@@ -20,21 +20,14 @@
 
   <div class="modal" *ngIf="trueque as t; else noEncontrado">
     <div class="modal__gallery">
-      <!-- Miniaturas en columna, al lado de la foto grande -->
-      <div class="modal__thumbs" *ngIf="imagenes.length > 1">
-        <button
-          type="button"
-          *ngFor="let img of imagenes; let i = index"
-          class="modal__thumb"
-          [class.modal__thumb--active]="i === imagenActivaIndex"
-          (click)="seleccionarImagen(i)"
-          [attr.aria-label]="'Ver foto ' + (i + 1)"
-        >
-          <img [src]="img" alt="" (error)="manejarErrorImagen($event)" />
-        </button>
-      </div>
-
       <div class="modal__image-wrap">
+        <!-- la misma foto desenfocada atras, para que no queden franjas vacias a los lados -->
+        <img
+          [src]="imagenes[imagenActivaIndex]"
+          alt=""
+          aria-hidden="true"
+          class="modal__image-fondo"
+        />
         <img
           [src]="imagenes[imagenActivaIndex]"
           [alt]="t.titulo"
@@ -72,6 +65,20 @@
         <span class="modal__contador" *ngIf="imagenes.length > 1">
           {{ imagenActivaIndex + 1 }} / {{ imagenes.length }}
         </span>
+      </div>
+
+      <div class="modal__thumbs" *ngIf="imagenes.length > 1">
+        <button
+          type="button"
+          *ngFor="let img of imagenes; let i = index"
+          class="modal__thumb"
+          [class.modal__thumb--active]="i === imagenActivaIndex"
+          (click)="seleccionarImagen(i)"
+          [attr.aria-pressed]="i === imagenActivaIndex"
+          [attr.aria-label]="'Ver foto ' + (i + 1)"
+        >
+          <img [src]="img" alt="" (error)="manejarErrorImagen($event)" />
+        </button>
       </div>
     </div>
 
@@ -127,7 +134,11 @@
       <div class="modal__author">
         <img [src]="t.avatar" alt="" class="modal__avatar" />
         <div>
-          <p class="modal__author-name">{{ t.autor }}</p>
+          <p class="modal__author-name">
+            {{ t.autor }}
+            <span class="verificado" *ngIf="t.autorVerificado"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg> Verificado</span>
+            <span class="sin-verificar" *ngIf="!t.autorVerificado">Sin verificar</span>
+          </p>
           <p class="modal__author-city">{{ t.ciudad }}</p>
         </div>
       </div>

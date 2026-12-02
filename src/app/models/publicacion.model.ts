@@ -70,6 +70,8 @@ export const CLASE_BADGE_TIPO: any = {
 // publicacion con el autor y la categoria ya unidos para las vistas
 export type PublicacionVista = Publicacion & {
   autor: string;
+  // true si el dueño ya tiene su cedula aprobada
+  autorVerificado: boolean;
   avatar: string;
   telefono: string;
   // municipio, o "Entrega digital" si el tipo es bien_digital

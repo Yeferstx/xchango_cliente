@@ -170,3 +170,104 @@
     grid-template-columns: minmax(0, 1fr);
   }
 }
+
+
+/* barra de arriba (la misma de perfil y mis publicaciones) */
+.barra-arriba {
+  position: relative;
+  z-index: 50;
+  padding: 24px 40px 0;
+}
+
+@media (max-width: 640px) {
+  .barra-arriba {
+    padding: 14px 14px 0;
+  }
+}
+
+
+/* ===== IGUAL A MIS TRUEQUES: un solo panel con el icono cafe ===== */
+
+.encabezado-titulo,
+.encabezado-con-icono {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.encabezado-texto {
+  flex: 1;
+  min-width: 0;
+}
+
+.icono-titulo {
+  width: 56px;
+  height: 56px;
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 18px;
+  background: linear-gradient(135deg, #d2b08a, #b8916a);
+  color: #fff;
+  box-shadow: 0 8px 18px rgba(184, 145, 106, 0.3);
+}
+
+.volver-perfil {
+  margin-bottom: 16px;
+}
+
+@media (max-width: 640px) {
+  .icono-titulo {
+    width: 46px;
+    height: 46px;
+  }
+}
+
+/* panel blanco en el centro, como mis trueques */
+.verificar {
+  position: relative;
+  z-index: 1;
+  max-width: 760px;
+  margin: 20px auto 40px;
+  padding: 28px;
+  background: rgba(255, 253, 249, 0.96);
+  border: 1px solid rgba(255, 255, 255, 0.8);
+  border-radius: 30px;
+  box-shadow: 0 30px 70px rgba(60, 45, 30, 0.18);
+}
+
+.encabezado-titulo {
+  margin-bottom: 18px;
+}
+
+.verificar__titulo {
+  margin: 0;
+  font-family: 'Baloo 2', 'Nunito', sans-serif;
+  font-size: 1.9rem;
+  line-height: 1.1;
+}
+
+.verificar__texto {
+  margin: 2px 0 0;
+  color: #847a68;
+}
+
+@media (max-width: 640px) {
+  .verificar {
+    margin: 12px 10px 30px;
+    padding: 18px;
+    border-radius: 24px;
+  }
+}
+
+
+/* sin fondo propio: atras se ve el inicio desenfocado */
+:host {
+  background: transparent !important;
+}
+
+.barra-arriba {
+  position: relative;
+  z-index: 50;
+}

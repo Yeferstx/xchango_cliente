@@ -4,7 +4,7 @@ import { inject } from '@angular/core';
 import { PaginaNoDisponible } from './pages/pagina-no-disponible/pagina-no-disponible';
 import { Login } from './pages/login/login';
 import { HomeComponent } from './pages/home/home';
-import { ModalDetalleTruequeComponent } from './layout/modal-detalle-trueque/modal-detalle-trueque';
+import { DetallePublicacionComponent } from './pages/detalle-publicacion/detalle-publicacion';
 import { PerfilComponent } from './pages/perfil/perfil';
 import { InformacionComponent } from './pages/informacion/informacion';
 import { VerificarCuentaComponent } from './pages/verificar-cuenta/verificar-cuenta';
@@ -61,7 +61,7 @@ export const routes: Routes = [
   // trueques
   {
     path: 'trueque/:id',
-    component: ModalDetalleTruequeComponent
+    component: DetallePublicacionComponent
   },
 
   {

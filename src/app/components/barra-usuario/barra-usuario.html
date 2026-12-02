@@ -1,0 +1,95 @@
+<header class="barra">
+
+  <!-- logo -->
+  <app-logo-xchango class="barra__logo" tamano="md" enlace="/home" [compactoEnMovil]="true"></app-logo-xchango>
+
+  <!-- menu del medio, se marca en el que esta -->
+  <nav class="barra-login barra__menu">
+
+    <a class="barra-login__item" routerLink="/home">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 18v4"/><path d="m17 18 1.956-11.468"/><path d="m3 8 7.82-5.615a2 2 0 0 1 2.36 0L21 8"/><path d="M4 18h16"/><path d="M7 18 5.044 6.532"/><circle cx="12" cy="10" r="2"/></svg>
+      <span class="barra__texto">Inicio</span>
+    </a>
+
+    <a class="barra-login__item" routerLink="/mis-trueques" routerLinkActive="barra-login__item--activo">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m11 17 2 2a1 1 0 1 0 3-3"/><path d="m14 14 2.5 2.5a1 1 0 1 0 3-3l-3.88-3.88a3 3 0 0 0-4.24 0l-.88.88a1 1 0 1 1-3-3l2.81-2.81a5.79 5.79 0 0 1 7.06-.87l.47.28a2 2 0 0 0 1.42.25L21 4"/><path d="m21 3 1 11h-2"/><path d="M3 3 2 14l6.5 6.5a1 1 0 1 0 3-3"/><path d="M3 4h8"/></svg>
+      <span class="barra__texto">Mis trueques</span>
+    </a>
+
+    <a class="barra-login__item" routerLink="/mis-publicaciones" routerLinkActive="barra-login__item--activo">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="7" height="7" x="3" y="3" rx="1"/><rect width="7" height="7" x="14" y="3" rx="1"/><rect width="7" height="7" x="14" y="14" rx="1"/><rect width="7" height="7" x="3" y="14" rx="1"/></svg>
+      <span class="barra__texto">Mis publicaciones</span>
+    </a>
+
+    <a class="barra-login__item" routerLink="/perfil" routerLinkActive="barra-login__item--activo">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="5"/><path d="M20 21a8 8 0 0 0-16 0"/></svg>
+      <span class="barra__texto">Mi perfil</span>
+    </a>
+
+  </nav>
+
+  <!-- en el celular el menu va abajo, igual que en el inicio -->
+  <nav class="abajo" aria-label="Menú principal">
+    <a class="abajo__item" routerLink="/home">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 18v4"/><path d="m17 18 1.956-11.468"/><path d="m3 8 7.82-5.615a2 2 0 0 1 2.36 0L21 8"/><path d="M4 18h16"/><path d="M7 18 5.044 6.532"/><circle cx="12" cy="10" r="2"/></svg>
+      Inicio
+    </a>
+    <a class="abajo__item" routerLink="/mis-trueques" routerLinkActive="abajo__item--activo">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m11 17 2 2a1 1 0 1 0 3-3"/><path d="m14 14 2.5 2.5a1 1 0 1 0 3-3l-3.88-3.88a3 3 0 0 0-4.24 0l-.88.88a1 1 0 1 1-3-3l2.81-2.81a5.79 5.79 0 0 1 7.06-.87l.47.28a2 2 0 0 0 1.42.25L21 4"/><path d="m21 3 1 11h-2"/><path d="M3 3 2 14l6.5 6.5a1 1 0 1 0 3-3"/><path d="M3 4h8"/></svg>
+      Mis trueques
+    </a>
+    <a class="abajo__item" routerLink="/trueque">
+      <span class="abajo__mas">+</span>
+      Publicar
+    </a>
+    <a class="abajo__item" routerLink="/favoritos">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/></svg>
+      Favoritos
+    </a>
+    <a class="abajo__item" routerLink="/perfil" routerLinkActive="abajo__item--activo">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="5"/><path d="M20 21a8 8 0 0 0-16 0"/></svg>
+      Perfil
+    </a>
+  </nav>
+
+  <!-- derecha: notificaciones, foto y salir -->
+  <div class="barra__acciones">
+
+    <a class="barra__boton" routerLink="/notificaciones" routerLinkActive="barra__boton--activo" title="Notificaciones">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10.268 21a2 2 0 0 0 3.464 0"/><path d="M3.262 15.326A1 1 0 0 0 4 17h16a1 1 0 0 0 .74-1.673C19.41 13.956 18 12.499 18 8A6 6 0 0 0 6 8c0 4.499-1.411 5.956-2.738 7.326"/></svg>
+      @if (notificaciones > 0) {
+        <span class="barra__punto">{{ notificaciones }}</span>
+      }
+    </a>
+
+    <!-- la foto lleva directo al perfil -->
+    <a class="barra__foto" routerLink="/perfil" title="Mi perfil">
+      <img [src]="avatarUrl" alt="Mi perfil" />
+    </a>
+
+    <!-- salir: con texto y pregunta antes, para que no se confunda con "volver" -->
+    <button class="barra__salir" type="button" (click)="preguntarSalida = true">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m16 17 5-5-5-5"/><path d="M21 12H9"/><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/></svg>
+      <span class="barra__texto">Salir</span>
+    </button>
+
+  </div>
+
+</header>
+
+<!-- ventana para confirmar que si quiere cerrar sesion -->
+@if (preguntarSalida) {
+  <div class="salida-fondo" (click)="preguntarSalida = false">
+    <div class="salida" (click)="$event.stopPropagation()">
+      <span class="salida__icono">
+        <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m16 17 5-5-5-5"/><path d="M21 12H9"/><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/></svg>
+      </span>
+      <h3>¿Quieres cerrar sesión?</h3>
+      <p>Para volver a entrar te pediremos el código que llega a tu correo.</p>
+      <div class="salida__botones">
+        <button type="button" class="salida__btn" (click)="preguntarSalida = false">Me quedo</button>
+        <button type="button" class="salida__btn salida__btn--salir" (click)="cerrarSesion()">Sí, cerrar sesión</button>
+      </div>
+    </div>
+  </div>
+}

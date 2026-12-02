@@ -36,9 +36,11 @@ export interface Trueque {
 // trueque resuelto contra usuarios.json y publicaciones.json
 export interface TruequeVista extends Trueque {
   solicitanteNombre: string;
+  solicitanteVerificado: boolean;
   solicitanteAvatar: string;
   solicitanteTelefono: string;
   propietarioNombre: string;
+  propietarioVerificado: boolean;
   propietarioAvatar: string;
   propietarioTelefono: string;
   publicacionTitulo: string;

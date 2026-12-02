@@ -131,7 +131,7 @@ export class ModalDetalleTruequeComponent implements OnInit {
 
   manejarErrorImagen(evento: Event): void {
     const img: any = evento.target;
-    img.src = 'https://placehold.co/600x450/ece2c9/1f1b16?text=Sin+imagen';
+    img.src = '/Logo-xchango/sin-foto.svg';
   }
 
   // texto que el usuario ofrece a cambio (HU42)
@@ -208,19 +208,19 @@ export class ModalDetalleTruequeComponent implements OnInit {
   }
 
   // abre WhatsApp con el dueño. XchanGo no tiene chat interno
-  contactarPorWhatsApp(): void {
+  async contactarPorWhatsApp(): Promise<void> {
     const t = this.trueque;
     if (!t) {
       return;
     }
-    const enlace = this.truequesService.enlaceWhatsApp(t);
-    if (enlace) {
-      window.open(enlace, '_blank');
-    } else {
+    if (t.usuarioId === this.truequesService.usuarioActualId()) {
       // es tu propia publicacion: no tiene sentido escribirte a ti mismo
       this.router.navigate(['/mis-publicaciones']);
+      return;
     }
+    await this.truequesService.abrirWhatsAppPublicacion(t);
   }
+
 
   get imagenes(): string[] {
     if (!this.trueque) {
