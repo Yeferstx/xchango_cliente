@@ -495,7 +495,7 @@
 
       </div>
 
-      <!-- conteo + limpiar -->
+      <!-- conteo (para limpiar ya esta el boton de al lado del orden) -->
 
       <div class="resultados-info">
 
@@ -503,14 +503,6 @@
           {{ truequesFiltrados.length }}
           {{ truequesFiltrados.length === 1 ? 'publicación encontrada' : 'publicaciones encontradas' }}
         </span>
-
-        <button
-          class="resultados-info__limpiar"
-          type="button"
-          (click)="limpiarFiltros()"
-        >
-          Limpiar filtros
-        </button>
 
       </div>
 

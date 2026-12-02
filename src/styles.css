@@ -726,17 +726,12 @@ body.xg-auth-landing {
   .panel__link,
   .resultados-info__limpiar,
   .nt__mark,
-  .modal__reportar,
   .mt__link {
     display: inline-block;
     padding-top: 12px;
     padding-bottom: 12px;
     margin-top: -12px;
     margin-bottom: -12px;
-  }
-
-  .modal__reportar {
-    min-height: 44px;
   }
 
   .logo {
@@ -747,4 +742,34 @@ body.xg-auth-landing {
     min-width: 40px;
     min-height: 44px;
   }
+}
+
+/* boton de "seleccionar archivo" con el estilo de la pagina y no el gris del navegador */
+input[type="file"] {
+  width: 100%;
+  max-width: 100%;
+  padding: 6px;
+  border: 1px dashed rgba(146, 116, 80, 0.35);
+  border-radius: 14px;
+  background: #fff;
+  color: #847a68;
+  font-size: 13px;
+  cursor: pointer;
+}
+
+input[type="file"]::file-selector-button {
+  margin-right: 10px;
+  padding: 8px 14px;
+  border: none;
+  border-radius: 999px;
+  background: rgba(184, 145, 106, 0.18);
+  color: #3d362d;
+  font-family: inherit;
+  font-size: 13px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+input[type="file"]::file-selector-button:hover {
+  background: rgba(184, 145, 106, 0.3);
 }
