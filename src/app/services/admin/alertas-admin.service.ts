@@ -10,7 +10,6 @@ export class AlertasAdminService {
   private listaAlertas = signal<Alerta[]>([]);
   private estaCargando = signal(false);
   private mensajeError = signal('');
-  private cargado = false;
 
   alertas = this.listaAlertas.asReadonly();
   cargando = this.estaCargando.asReadonly();
@@ -28,10 +27,12 @@ export class AlertasAdminService {
   });
 
   cargar(): void {
-    if (this.cargado) {
+    // se vuelve a pedir cada vez que se entra a una pantalla del panel,
+    // asi sale lo nuevo que hicieron los usuarios en el inicio.
+    // si ya lo esta pidiendo no se repite
+    if (this.estaCargando()) {
       return;
     }
-    this.cargado = true;
     this.estaCargando.set(true);
     this.mensajeError.set('');
 
@@ -41,7 +42,6 @@ export class AlertasAdminService {
         this.estaCargando.set(false);
       },
       error: () => {
-        this.cargado = false;
         this.mensajeError.set('No se pudieron cargar las alertas.');
         this.estaCargando.set(false);
       },
@@ -60,7 +60,6 @@ export class AlertasAdminService {
   }
 
   private recargar(): void {
-    this.cargado = false;
     this.cargar();
   }
 

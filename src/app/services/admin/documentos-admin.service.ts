@@ -17,7 +17,6 @@ export class DocumentosAdminService {
   private listaAdmins = signal<AdminUsuario[]>([]);
   private estaCargando = signal(false);
   private mensajeError = signal('');
-  private yaCargo = false;
 
   cargando = this.estaCargando.asReadonly();
   error = this.mensajeError.asReadonly();
@@ -60,10 +59,12 @@ export class DocumentosAdminService {
   rechazados = computed(() => this.documentos().filter((d) => d.estado === 'rechazado'));
 
   cargar(): void {
-    if (this.yaCargo) {
+    // se vuelve a pedir cada vez que se entra a una pantalla del panel,
+    // asi sale lo nuevo que hicieron los usuarios en el inicio.
+    // si ya lo esta pidiendo no se repite
+    if (this.estaCargando()) {
       return;
     }
-    this.yaCargo = true;
     this.estaCargando.set(true);
 
     forkJoin({
@@ -78,7 +79,6 @@ export class DocumentosAdminService {
         this.estaCargando.set(false);
       },
       error: () => {
-        this.yaCargo = false;
         this.mensajeError.set('No se pudieron cargar los documentos.');
         this.estaCargando.set(false);
       },
@@ -116,7 +116,6 @@ export class DocumentosAdminService {
 
     this.http.patch(API_URL + '/admin/documentos/' + id, { estado: estado, observacion: observacion }).subscribe({
       error: () => {
-        this.yaCargo = false;
         this.cargar();
       },
     });

@@ -17,7 +17,6 @@ export class HistorialAdminService {
   private listaAdmins = signal<AdminUsuario[]>([]);
   private estaCargando = signal(false);
   private mensajeError = signal('');
-  private cargado = false;
 
   cargando = this.estaCargando.asReadonly();
   error = this.mensajeError.asReadonly();
@@ -49,10 +48,12 @@ export class HistorialAdminService {
   });
 
   cargar(): void {
-    if (this.cargado) {
+    // se vuelve a pedir cada vez que se entra a una pantalla del panel,
+    // asi sale lo nuevo que hicieron los usuarios en el inicio.
+    // si ya lo esta pidiendo no se repite
+    if (this.estaCargando()) {
       return;
     }
-    this.cargado = true;
     this.estaCargando.set(true);
     this.mensajeError.set('');
 
@@ -68,7 +69,6 @@ export class HistorialAdminService {
         this.estaCargando.set(false);
       },
       error: () => {
-        this.cargado = false;
         this.mensajeError.set('No se pudo cargar el historial.');
         this.estaCargando.set(false);
       },
@@ -133,7 +133,6 @@ export class HistorialAdminService {
         this.listaAcciones.set(nuevaLista);
       },
       error: () => {
-        this.cargado = false;
         this.cargar();
       },
     });

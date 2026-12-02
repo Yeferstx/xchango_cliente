@@ -16,7 +16,6 @@ export class MetricasAdminService {
   private datos = signal<MetricasData | null>(null);
   private estaCargando = signal(false);
   private mensajeError = signal('');
-  private cargado = false;
   private temporizador: any = null;
 
   cargando = this.estaCargando.asReadonly();
@@ -34,10 +33,12 @@ export class MetricasAdminService {
   comparativas = signal<any>({});
 
   cargar(): void {
-    if (this.cargado) {
+    // se vuelve a pedir cada vez que se entra a una pantalla del panel,
+    // asi sale lo nuevo que hicieron los usuarios en el inicio.
+    // si ya lo esta pidiendo no se repite
+    if (this.estaCargando()) {
       return;
     }
-    this.cargado = true;
     this.estaCargando.set(true);
 
     this.http.get(API_URL + '/admin/metricas').subscribe({
@@ -46,7 +47,6 @@ export class MetricasAdminService {
         this.estaCargando.set(false);
       },
       error: () => {
-        this.cargado = false;
         this.mensajeError.set('No se pudieron cargar las métricas.');
         this.estaCargando.set(false);
       },
