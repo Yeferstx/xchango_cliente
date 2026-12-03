@@ -830,6 +830,36 @@ svg {
   cursor: pointer;
 }
 
+.reporte__motivo {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.reporte__gravedad {
+  padding: 3px 10px;
+  border-radius: 999px;
+  font-size: 0.75rem;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.reporte__gravedad--alta {
+  background: #fde2e1;
+  color: #b42318;
+}
+
+.reporte__gravedad--media {
+  background: #fff1d6;
+  color: #9a6700;
+}
+
+.reporte__gravedad--baja {
+  background: #e3f4e8;
+  color: #1e7a3c;
+}
+
 .reporte__motivo:hover {
   border-color: #b8916a;
 }

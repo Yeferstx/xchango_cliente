@@ -182,6 +182,17 @@ export class ModalDetalleTruequeComponent implements OnInit {
   ];
   reportando = false;
   motivoReporte = '';
+
+  // la misma gravedad que le pone el MID a cada motivo
+  gravedadMotivo(motivo: string): string {
+    if (motivo === 'Posible estafa' || motivo === 'Artículo prohibido' || motivo === 'Contenido inapropiado') {
+      return 'alta';
+    }
+    if (motivo === 'Publicación engañosa') {
+      return 'media';
+    }
+    return 'baja';
+  }
   mensajeReporte = '';
 
   abrirReporte(): void {
@@ -205,7 +216,7 @@ export class ModalDetalleTruequeComponent implements OnInit {
       return;
     }
 
-    this.mensajeReporte = 'Gracias, recibimos tu reporte. Un administrador lo va a revisar.';
+    this.mensajeReporte = 'Gracias, recibimos tu reporte con gravedad ' + this.gravedadMotivo(this.motivoReporte) + '. Un administrador lo va a revisar.';
     this.reportando = false;
     this.motivoReporte = '';
   }

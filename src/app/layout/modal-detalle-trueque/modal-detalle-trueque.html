@@ -191,6 +191,9 @@
                   (click)="motivoReporte = motivo"
                 >
                   {{ motivo }}
+                  <span [class]="'reporte__gravedad reporte__gravedad--' + gravedadMotivo(motivo)">
+                    Gravedad {{ gravedadMotivo(motivo) }}
+                  </span>
                 </button>
               </div>
 
