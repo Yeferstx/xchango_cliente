@@ -1,3 +1,5 @@
+import { BarraUsuarioComponent } from '../../components/barra-usuario/barra-usuario';
+import { FondoHomeComponent } from '../../components/fondo-home/fondo-home';
 import { Component, OnInit, computed, inject, signal } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { ActivatedRoute, RouterLink } from '@angular/router';
@@ -12,12 +14,18 @@ type Pestana = 'recibidos' | 'enviados';
 @Component({
   selector: 'app-mis-trueques',
   standalone: true,
-  imports: [CommonModule, RouterLink],
+  imports: [BarraUsuarioComponent, FondoHomeComponent, CommonModule, RouterLink],
   templateUrl: './mis_trueques.html',
   styleUrl: './mis_trueques.css',
 })
 export class MisTruequesComponent implements OnInit {
   private srv = inject(TruequesService);
+
+  // true mientras llegan los datos del servidor (se muestran las tarjetas fantasma)
+  get cargandoDatos(): boolean {
+    return !this.srv.listo();
+  }
+
 
   private route = inject(ActivatedRoute);
   private parametros = this.route.snapshot.queryParamMap;
@@ -74,8 +82,21 @@ export class MisTruequesComponent implements OnInit {
     this.pestana.set(p);
   }
 
-  aceptar(t: TruequeVista): void {
-    this.srv.aceptarTrueque(t.id);
+  async aceptar(t: TruequeVista): Promise<void> {
+    const problema = await this.srv.aceptarTrueque(t.id);
+    if (problema) {
+      this.aviso.set(problema);
+    }
+  }
+
+  // si el trueque aceptado no se va a dar, se cancela y la publicacion queda libre
+  async cancelar(t: TruequeVista): Promise<void> {
+    const problema = await this.srv.cancelarTrueque(t.id);
+    if (problema) {
+      this.aviso.set(problema);
+    } else {
+      this.aviso.set('Trueque cancelado.');
+    }
   }
 
   rechazar(t: TruequeVista): void {
@@ -106,8 +127,21 @@ export class MisTruequesComponent implements OnInit {
     return t.confirmadoPropietario;
   }
 
-  contactar(t: TruequeVista): void {
-    this.srv.abrirWhatsApp(this.srv.enlaceWhatsAppTrueque(t));
+  async contactar(t: TruequeVista): Promise<void> {
+    const problema = await this.srv.abrirWhatsAppTrueque(t);
+    if (problema) {
+      this.aviso.set(problema);
+    }
+  }
+
+  // foto de la publicacion del trueque (la primera imagen)
+  imagenDe(t: TruequeVista): string {
+    for (const p of this.srv.todas()) {
+      if (p.id === t.publicacionId) {
+        return p.imagen;
+      }
+    }
+    return '/Logo-xchango/logo.png';
   }
 
   claseEstado(estado: string): string {

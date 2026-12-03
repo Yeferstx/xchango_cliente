@@ -1,79 +1,20 @@
+<!-- el inicio desenfocado atras -->
+<app-fondo-home></app-fondo-home>
+
 <!-- navbar -->
 
-<header class="navbar">
-
-    <div class="marca">
-        <app-logo-xchango tamano="md" enlace="/home"></app-logo-xchango>
-    </div>
-
-    <nav class="nav-pill">
-        <a routerLink="/home" class="nav-item">
-            <app-icono nombre="home"></app-icono>
-            Inicio
-        </a>
-        <a routerLink="/mis-trueques" class="nav-item">
-            <app-icono nombre="swap_horiz"></app-icono>
-            Mis trueques
-        </a>
-        <a routerLink="/mis-publicaciones" class="nav-item">
-            <app-icono nombre="apps"></app-icono>
-            Mis publicaciones
-        </a>
-    </nav>
-
-    <div class="nav-derecha">
-
-        <button class="btn-campana" type="button" routerLink="/notificaciones" title="Ver notificaciones">
-            <app-icono nombre="notifications_none"></app-icono>
-        </button>
-
-        <div class="avatar-nav" routerLink="/perfil" title="Mi perfil" style="cursor:pointer">
-            <img [src]="avatarUrl" [alt]="nombreUsuario" />
-        </div>
-
-        <app-icono nombre="expand_more"></app-icono>
-
-    </div>
-
-</header>
+<!-- barra de arriba, igual en todas las paginas del usuario -->
+    <app-barra-usuario class="barra-comun"></app-barra-usuario>
 
 <!-- contenedor -->
 
-<main class="contenedor">
+<main class="contenedor zona-fondo">
 
     <div class="panel">
 
         <!-- columna izquierda -->
 
-        <aside class="columna-identidad">
 
-            <a class="btn-volver enlace-volver" routerLink="/perfil"><span aria-hidden="true">&#8592;</span> Volver al perfil</a>
-
-            <div class="foto-perfil">
-
-                <img [src]="avatarUrl" [alt]="'Foto de ' + nombreUsuario" />
-
-            </div>
-
-            <h2 class="nombre">
-                {{ nombreUsuario }}
-            </h2>
-
-            <h3 class="subtitulo-calif">
-                Calificaciones y opiniones
-            </h3>
-
-            <div class="estrellas">
-                <app-icono *ngFor="let n of [1, 2, 3, 4, 5]" nombre="star"
-                    [style.opacity]="n <= calificacion ? 1 : 0.3"></app-icono>
-            </div>
-
-            <p class="nota-calif">
-                Solo será visible públicamente tras recibir
-                5 calificaciones.
-            </p>
-
-        </aside>
 
         <!-- contenido -->
 
@@ -81,9 +22,13 @@
 
             <!-- ENCABEZADO -->
 
-            <header class="tarjeta-encabezado">
+            <a class="enlace-volver volver-perfil" routerLink="/perfil"><span aria-hidden="true">&#8592;</span> Volver al perfil</a>
 
-                <div>
+            <header class="tarjeta-encabezado encabezado-con-icono">
+
+                <span class="icono-titulo"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0"/><circle cx="12" cy="10" r="3"/></svg></span>
+
+                <div class="encabezado-texto">
 
                     <span class="titulo-etiqueta">
                         PERFIL · UBICACIÓN

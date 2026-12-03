@@ -3,7 +3,7 @@ import { CommonModule } from '@angular/common';
 import { MUNICIPIOS_CASANARE } from '../../shared/municipios-casanare';
 import { AvisoUbicacion } from '../../models/aviso-ubicacion.model';
 import { ModalDetalleTruequeComponent } from '../../layout/modal-detalle-trueque/modal-detalle-trueque';
-import { Component, OnInit, HostListener, signal } from '@angular/core';
+import { Component, OnInit, HostListener, Input, signal } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { ActivatedRoute, Router, RouterLink } from '@angular/router';
 import { Categoria } from '../../models/categoria.model';
@@ -137,18 +137,12 @@ export class HomeComponent implements OnInit {
     return 'Invitado';
   }
 
-  // MINI MENU DE PERFIL Y NOTIFICACIONES (header)
+  // MINI MENU DE NOTIFICACIONES (header)
+  // la foto de perfil ya no abre menu, lleva directo a /perfil
 
-  menuPerfilAbierto = signal(false);
   notificacionesAbiertas = signal(false);
 
-  abrirMenuPerfil(): void {
-    this.notificacionesAbiertas.set(false);
-    this.menuPerfilAbierto.update((v) => !v);
-  }
-
   abrirNotificaciones(): void {
-    this.menuPerfilAbierto.set(false);
     this.notificacionesAbiertas.update((v) => !v);
   }
 
@@ -160,7 +154,6 @@ export class HomeComponent implements OnInit {
   // cierra los menus del header y el de ubicacion al hacer clic en cualquier otro lugar
   @HostListener('document:click')
   cerrarMenusHeader(): void {
-    this.menuPerfilAbierto.set(false);
     this.notificacionesAbiertas.set(false);
     this.cerrarUbicacion();
   }
@@ -186,7 +179,16 @@ export class HomeComponent implements OnInit {
     private router: Router,
   ) {}
 
+  // true cuando el inicio se usa solo como fondo desenfocado de otra pagina
+  // (en ese caso no lee la url ni escribe los filtros en la consola)
+  @Input() deFondo = false;
+
   ngOnInit(): void {
+    if (this.deFondo) {
+      this.truequesService.cargar();
+      return;
+    }
+
     this.route.queryParamMap.subscribe((params) => {
       this.seleccionarFiltro('todos');
       this.busqueda = params.get('buscar') || '';
@@ -201,9 +203,18 @@ export class HomeComponent implements OnInit {
     this.truequesService.cargar();
   }
 
+  // el logo lleva al login si no hay sesion, y al inicio si ya entro
+  get enlaceLogo(): string {
+    if (this.truequesService.usuarioActualId()) {
+      return '/home';
+    }
+    return '/login';
+  }
+
   // catalogo visible, ya resuelto contra usuarios y categorias
+  // solo las activas: las pausadas y las que ya se truequearon (finalizadas) no salen
   get trueques(): PublicacionVista[] {
-    return this.truequesService.publicaciones();
+    return this.truequesService.publicaciones().filter((p) => p.estado === 'activa');
   }
 
   // true mientras se cargan los JSON
@@ -226,11 +237,9 @@ export class HomeComponent implements OnInit {
     if (evento) {
       evento.stopPropagation();
     }
-    const enlace = this.truequesService.enlaceWhatsApp(publicacion);
-    if (enlace) {
-      window.open(enlace, '_blank');
-    }
+    this.truequesService.abrirWhatsAppPublicacion(publicacion);
   }
+
 
   // combina busqueda + tab (Bienes/Servicios/Digitales) + categoria del sidebar + solo-favoritos
   get truequesFiltrados(): PublicacionVista[] {
@@ -404,7 +413,7 @@ export class HomeComponent implements OnInit {
 
   manejarErrorImagen(evento: Event): void {
     const img: any = evento.target;
-    img.src = 'https://placehold.co/600x450/ece2c9/1f1b16?text=Sin+imagen';
+    img.src = '/Logo-xchango/sin-foto.svg';
   }
 
   // publicacion abierta en el modal (null = ninguna)

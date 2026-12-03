@@ -1,3 +1,5 @@
+import { FondoHomeComponent } from '../../components/fondo-home/fondo-home';
+import { BarraUsuarioComponent } from '../../components/barra-usuario/barra-usuario';
 import { Component, OnInit, inject } from '@angular/core';
 import { IconoComponent } from '../../components/icono/icono';
 import { CommonModule } from '@angular/common';
@@ -11,7 +13,7 @@ import { TruequeVista } from '../../models/trueque.model';
 @Component({
   selector: 'app-notificaciones',
   standalone: true,
-  imports: [IconoComponent, CommonModule, RouterLink],
+  imports: [BarraUsuarioComponent, FondoHomeComponent, IconoComponent, CommonModule, RouterLink],
   templateUrl: './notificaciones.html',
   styleUrl: './notificaciones.css',
 })

@@ -1,3 +1,4 @@
+import { soloNumeros, soloLetras } from '../../../shared/validaciones';
 import { Component, OnInit, inject } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormBuilder, FormGroup, ReactiveFormsModule, Validators } from '@angular/forms';
@@ -59,9 +60,9 @@ export class FormularioCrearUsuarioAdminComponent implements OnInit {
     this.adminsSrv.cargar();
 
     this.form = this.fb.group({
-      nombreCompleto: ['', Validators.required],
+      nombreCompleto: ['', [Validators.required, Validators.minLength(3), Validators.maxLength(80)]],
       correo: ['', [Validators.required, Validators.email]],
-      telefono: [''],
+      telefono: ['', [Validators.minLength(10), Validators.maxLength(10)]],
       nombreUsuario: ['', Validators.required],
       contrasena: ['', [Validators.required, Validators.minLength(8)]],
       confirmarContrasena: ['', Validators.required],
@@ -98,6 +99,19 @@ export class FormularioCrearUsuarioAdminComponent implements OnInit {
   }
 
   // si el campo esta vacio se muestra un ejemplo en la vista previa
+  // en el celular solo numeros y en el nombre solo letras
+  escribirCelular(evento: any): void {
+    const limpio = soloNumeros(evento.target.value, 10);
+    evento.target.value = limpio;
+    this.form.patchValue({ telefono: limpio });
+  }
+
+  escribirNombre(evento: any): void {
+    const limpio = soloLetras(evento.target.value);
+    evento.target.value = limpio;
+    this.form.patchValue({ nombreCompleto: limpio });
+  }
+
   get nombreCompletoVistaPrevia(): string {
     if (this.form.value.nombreCompleto) {
       return this.form.value.nombreCompleto;

@@ -67,7 +67,7 @@
         <div class="fila-campos">
           <div class="campo">
             <label>Nombre del intercambio <span class="requerido">*</span></label>
-            <input type="text" formControlName="nombre" maxlength="120" placeholder="Ej: Bicicleta montaña" />
+            <input type="text" formControlName="nombre" maxlength="60" placeholder="Ej: Bicicleta montaña" />
           </div>
 
           <div class="campo">
@@ -208,7 +208,7 @@
           (click)="inputArchivo.click()"
         >
           <app-icono nombre="cloud_upload"></app-icono>
-          <strong>Sube fotos de tu intercambio</strong>
+          <strong>Sube fotos de tu intercambio <span class="requerido">*</span></strong>
           <p>Arrastra y suelta archivos aquí o haz clic para seleccionar</p>
           <p class="texto-formatos">Formatos: JPG, PNG (Máx. 5MB cada uno)</p>
 

@@ -70,15 +70,15 @@ svg {
 .modal {
   position: relative;
   z-index: 1;
+  width: 100%;
 
   display: grid;
   grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
   gap: 28px;
 
-  /* la galeria crece hasta el alto de la columna de datos */
-  align-items: stretch;
+  align-items: start;
 
-  max-width: 1080px;
+  max-width: 1180px;
   margin: 0 auto;
   padding: 24px;
 
@@ -93,78 +93,46 @@ svg {
 
 .modal__gallery {
   display: flex;
+  flex-direction: column;
   gap: 12px;
-  align-items: stretch;
-
-  /* Alto mínimo para que la foto se vea grande aunque haya pocos datos */
-  min-height: 440px;
+  min-width: 0;
 }
 
 .modal__image-wrap {
-  flex: 1;
-  min-width: 0;
-
   position: relative;
+  aspect-ratio: 4 / 3;
+  max-height: min(48vh, 460px);
   border-radius: 20px;
   overflow: hidden;
-
-  /* Sin proporción fija: ocupa todo el alto disponible de la columna */
   background: var(--xg-crema);
 }
 
 .modal__image {
+  position: absolute;
+  inset: 0;
   width: 100%;
   height: 100%;
-  object-fit: cover;
+  object-fit: contain;
   display: block;
 }
 
 .modal__thumbs {
-  flex: 0 0 92px;
   display: flex;
-  flex-direction: column;
-  gap: 10px;
-
-  overflow-y: auto;
+  gap: 8px;
+  overflow-x: auto;
+  padding: 4px;
 }
 
 .modal__thumb {
-  /* cuadradas y de tamaño fijo */
-  flex: 0 0 92px;
-  aspect-ratio: 1 / 1;
-  width: 100%;
-  min-height: 0;
+  flex: 0 0 clamp(58px, 10vw, 80px);
+  min-width: 0;
+  aspect-ratio: 1;
   padding: 0;
-
   border: 2px solid transparent;
-  border-radius: 14px;
+  border-radius: 12px;
   overflow: hidden;
   background: var(--xg-crema);
   cursor: pointer;
-
-  transition: border-color 0.16s ease, transform 0.16s ease;
-}
-
-.modal__thumb img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  display: block;
-}
-
-.modal__thumb:hover {
-  transform: translateY(-2px);
-}
-
-.modal__thumb img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  display: block;
-}
-
-.modal__thumb:hover {
-  transform: translateY(-2px);
 }
 
 .modal__thumb img {
@@ -201,7 +169,7 @@ svg {
 .modal__title {
   margin: 0;
   font-family: 'Baloo 2', 'Nunito', sans-serif;
-  font-size: 1.3rem;
+  font-size: clamp(1.35rem, 2.3vw, 1.8rem);
   font-weight: 700;
 }
 
@@ -247,7 +215,8 @@ svg {
   margin: 0;
   font-size: 0.85rem;
   color: var(--ink-soft);
-  line-height: 1.5;
+  line-height: 1.6;
+  overflow-wrap: anywhere;
 }
 
 .modal__author {
@@ -294,16 +263,19 @@ svg {
 }
 
 @media (max-width: 720px) {
-  .modal {
-    grid-template-columns: 1fr;
+  .detalle-page {
+    padding-inline: 12px;
   }
 
-  .modal__gallery {
-    padding: 16px;
+  .modal {
+    padding: 12px;
+    border-radius: 20px;
   }
 
   .modal__image-wrap {
-    min-height: 220px;
+    aspect-ratio: 1;
+    max-height: 42vh;
+    border-radius: 14px;
   }
 }
 /* Acciones de trueque (agregado por la migración) */
@@ -394,19 +366,6 @@ svg {
     gap: 20px;
   }
 
-  .modal__gallery {
-    grid-template-columns: 1fr;
-  }
-
-  .modal__thumbs {
-    order: 2;
-    flex-direction: row;
-    overflow-x: auto;
-  }
-
-  .modal__thumb {
-    flex-shrink: 0;
-  }
 }
 
 /* Etiqueta de tipo: mismo chip claro de las tarjetas del home */
@@ -452,7 +411,7 @@ svg {
   z-index: 200;
 
   display: grid;
-  place-items: center;
+  place-items: start center;
   padding: 28px 20px;
   overflow-y: auto;
 
@@ -466,9 +425,6 @@ svg {
 
 
 .detalle-page--modal .modal {
-  max-height: calc(100vh - 56px);
-  overflow-y: auto;
-
   /* Sombra fuerte para que se despegue del fondo oscuro */
   box-shadow:
     0 40px 100px rgba(0, 0, 0, 0.32),
@@ -538,24 +494,402 @@ svg {
   }
 
   .detalle-page--modal {
-    padding: 14px 12px;
+    padding: 64px 12px 20px;
   }
 }
 
 /* Reportar la publicación */
+/* reportar: pequeño, centrado debajo del boton de enviar solicitud */
 .modal__reportar {
-  background: none;
+  align-self: center;
+  margin: 4px auto 0;
+  min-height: 36px;
+  padding: 6px 14px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
   border: none;
-  padding: 6px 0;
-  color: var(--color-text-muted);
+  border-radius: 999px;
+  background: none;
+  color: #847a68;
   font-size: 13px;
-  text-decoration: underline;
+  font-weight: 600;
   cursor: pointer;
-  text-align: left;
+}
+
+.modal__reportar:hover {
+  background: rgba(192, 57, 43, 0.08);
+  color: #c0392b;
 }
 
 .modal__reporte {
   display: flex;
   flex-direction: column;
   gap: 8px;
+}
+
+
+/* etiqueta de cuenta verificada o sin verificar junto al nombre del dueño */
+.verificado,
+.sin-verificar {
+  margin-left: 6px;
+  padding: 2px 8px;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  border-radius: 999px;
+  font-size: 11px;
+  font-weight: 800;
+  vertical-align: middle;
+}
+
+.verificado {
+  background: #e2f3e8;
+  color: #23804a;
+}
+
+.sin-verificar {
+  background: rgba(162, 125, 87, 0.12);
+  color: #847a68;
+}
+
+/* me gusta en el detalle: mismo saltico y aro que en el inicio */
+.modal__fav {
+  position: relative;
+  transition: transform 0.18s;
+}
+
+.modal__fav:hover {
+  transform: scale(1.08);
+  color: #e5484d;
+}
+
+.modal__fav--active {
+  color: #e5484d;
+  border-color: rgba(229, 72, 77, 0.35);
+  background: #fff;
+}
+
+.modal__fav--active svg {
+  animation: corazon-salto 0.45s ease;
+}
+
+.modal__fav--active::after {
+  content: "";
+  position: absolute;
+  inset: -2px;
+  border-radius: 50%;
+  border: 2px solid #e5484d;
+  opacity: 0;
+  pointer-events: none;
+  animation: corazon-aro 0.5s ease-out;
+}
+
+@keyframes corazon-salto {
+  0% { transform: scale(1); }
+  30% { transform: scale(1.45); }
+  55% { transform: scale(0.85); }
+  80% { transform: scale(1.1); }
+  100% { transform: scale(1); }
+}
+
+@keyframes corazon-aro {
+  from { transform: scale(0.8); opacity: 0.9; }
+  to { transform: scale(1.6); opacity: 0; }
+}
+
+
+/* como pagina ya no lleva fondo crema: atras se ve el inicio desenfocado */
+.detalle-page {
+  background: transparent;
+}
+
+.detalle-page:not(.detalle-page--modal) .modal {
+  box-shadow: 0 30px 70px rgba(60, 45, 30, 0.18);
+}
+
+
+/* ===== GALERIA SIN ESPACIOS FEOS ===== */
+
+/* foto desenfocada de fondo: llena los lados cuando la foto es vertical */
+.modal__image-fondo {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  filter: blur(22px) brightness(0.9);
+  transform: scale(1.2);
+}
+
+.modal__image {
+  z-index: 1;
+  filter: drop-shadow(0 10px 24px rgba(0, 0, 0, 0.18));
+}
+
+.modal__flecha,
+.modal__contador {
+  z-index: 2;
+}
+
+/* en computador la foto ocupa todo el alto de la columna (sin hueco abajo) */
+@media (min-width: 901px) {
+  .modal__gallery {
+    height: 100%;
+  }
+
+  .modal__image-wrap {
+    flex: 1;
+    min-height: 380px;
+    max-height: none;
+    aspect-ratio: auto;
+  }
+}
+
+/* miniaturas un poco mas bonitas */
+.modal__thumb {
+  border-radius: 12px;
+  overflow: hidden;
+  transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.modal__thumb:hover {
+  transform: translateY(-2px);
+}
+
+.modal__thumb--active {
+  box-shadow: 0 0 0 3px #a27d57;
+}
+
+/* ===== EL DETALLE QUEDA QUIETO (sin scroll de toda la pagina) ===== */
+/* la tarjeta cabe en la pantalla; si el texto es largo, solo baja la columna de la derecha */
+@media (min-width: 901px) {
+  .detalle-page:not(.detalle-page--modal) {
+    height: 100vh;
+    box-sizing: border-box;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    padding-top: 16px;
+    padding-bottom: 20px;
+  }
+
+  .detalle-page:not(.detalle-page--modal) .modal {
+    flex: 1;
+    min-height: 0;
+    max-height: 100%;
+    box-sizing: border-box;
+  }
+
+  /* la foto se acomoda al alto que quede, grande o pequeña */
+  .detalle-page:not(.detalle-page--modal) .modal__gallery {
+    min-height: 0;
+  }
+
+  .detalle-page:not(.detalle-page--modal) .modal__image-wrap {
+    min-height: 0;
+  }
+
+  /* solo esta columna baja por dentro cuando el texto no cabe */
+  .detalle-page:not(.detalle-page--modal) .modal__info {
+    min-height: 0;
+    overflow-y: auto;
+    padding-right: 6px;
+    scrollbar-width: thin;
+    scrollbar-color: rgba(162, 127, 89, 0.35) transparent;
+  }
+}
+
+@media (min-width: 901px) {
+  /* la fila de la tarjeta mide lo que mide la tarjeta (no crece con el texto) */
+  .detalle-page:not(.detalle-page--modal) .modal {
+    grid-template-rows: minmax(0, 1fr);
+    overflow: hidden;
+  }
+}
+
+@media (min-width: 901px) {
+  /* alto maximo de la columna de texto: la pantalla menos el boton de volver y los margenes */
+  .detalle-page:not(.detalle-page--modal) .modal__info {
+    max-height: calc(100vh - 150px);
+  }
+}
+
+/* ===== MINIATURAS AL LADO IZQUIERDO (en computador) ===== */
+/* las otras fotos van en una columna a la izquierda de la foto grande, mas comodo */
+@media (min-width: 901px) {
+  .modal__gallery {
+    flex-direction: row;
+    align-items: stretch;
+  }
+
+  .modal__thumbs {
+    order: -1;
+    flex-direction: column;
+    flex-shrink: 0;
+    width: 84px;
+    overflow-x: hidden;
+    overflow-y: auto;
+    padding: 4px;
+    scrollbar-width: none;
+  }
+
+  .modal__thumb {
+    flex: 0 0 auto;
+    width: 72px;
+    height: 72px;
+  }
+
+  .modal__image-wrap {
+    min-width: 0;
+  }
+}
+
+/* ===== LA VENTANA ENCIMA DEL INICIO TAMBIEN QUEDA QUIETA ===== */
+/* (cuando se abre una publicacion desde una tarjeta del inicio) */
+@media (min-width: 901px) {
+  .detalle-page--modal .modal {
+    overflow: hidden;
+    grid-template-rows: minmax(0, 1fr);
+    height: calc(100vh - 80px);
+    max-height: 820px;
+  }
+
+  .detalle-page--modal .modal__gallery,
+  .detalle-page--modal .modal__image-wrap {
+    min-height: 0;
+  }
+
+  /* solo la columna del texto baja por dentro si no cabe */
+  .detalle-page--modal .modal__info {
+    min-height: 0;
+    overflow-y: auto;
+    padding-right: 6px;
+    scrollbar-width: thin;
+    scrollbar-color: rgba(162, 127, 89, 0.35) transparent;
+  }
+}
+
+@media (min-width: 901px) {
+  /* alto maximo de la columna de texto dentro de la ventana */
+  .detalle-page--modal .modal__info {
+    max-height: min(calc(100vh - 140px), 760px);
+  }
+}
+
+
+/* ventanita de reportar publicacion */
+.reporte-fondo {
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+  background: rgba(40, 32, 22, 0.35);
+}
+
+.reporte {
+  width: 100%;
+  max-width: 380px;
+  padding: 22px;
+  border-radius: 22px;
+  background: #fffdf8;
+  box-shadow: 0 20px 50px rgba(60, 45, 26, 0.22);
+}
+
+.reporte__titulo {
+  margin: 0 0 4px;
+  font-size: 1.15rem;
+  color: #111;
+}
+
+.reporte__texto {
+  margin: 0 0 14px;
+  font-size: 0.9rem;
+  color: #847a68;
+}
+
+.reporte__motivos {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.reporte__motivo {
+  min-height: 44px;
+  padding: 10px 14px;
+  border: 1px solid rgba(146, 116, 80, 0.2);
+  border-radius: 14px;
+  background: #fff;
+  color: #3d362d;
+  font-size: 0.9rem;
+  text-align: left;
+  cursor: pointer;
+}
+
+.reporte__motivo:hover {
+  border-color: #b8916a;
+}
+
+.reporte__motivo--activo {
+  border-color: #b8916a;
+  background: rgba(184, 145, 106, 0.14);
+  font-weight: 700;
+}
+
+.reporte__error {
+  margin: 10px 0 0;
+  font-size: 0.85rem;
+  color: #c0392b;
+}
+
+.reporte__botones {
+  display: flex;
+  gap: 10px;
+  margin-top: 16px;
+}
+
+.reporte__cancelar,
+.reporte__enviar {
+  flex: 1;
+  min-height: 44px;
+  border-radius: 999px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.reporte__cancelar {
+  border: 1px solid rgba(146, 116, 80, 0.25);
+  background: #fff;
+  color: #3d362d;
+}
+
+.reporte__enviar {
+  border: none;
+  background: #111;
+  color: #fff;
+}
+
+
+/* aviso de verificar la cuenta antes de proponer */
+.modal__verificar {
+  padding: 16px;
+  border-radius: 16px;
+  border: 1px solid rgba(184, 145, 106, 0.45);
+  background: rgba(184, 145, 106, 0.12);
+}
+
+.modal__verificar-titulo {
+  margin: 0 0 4px;
+  font-weight: 800;
+  color: #3d362d;
+}
+
+.modal__verificar-texto {
+  margin: 0 0 12px;
+  font-size: 0.88rem;
+  color: #847a68;
 }

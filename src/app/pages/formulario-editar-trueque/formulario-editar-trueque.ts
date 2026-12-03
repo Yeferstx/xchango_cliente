@@ -1,3 +1,4 @@
+import { revisarTexto, revisarBarrio } from '../../shared/validaciones';
 import { Component, OnInit, ChangeDetectorRef } from '@angular/core';
 import { IconoComponent } from '../../components/icono/icono';
 import { CommonModule } from '@angular/common';
@@ -123,7 +124,7 @@ export class FormularioEditarTruequeComponent implements OnInit {
 
     this.form = this.fb.group({
       tipoIntercambio: ['fisico', Validators.required],
-      nombre: ['', [Validators.required, Validators.maxLength(120)]],
+      nombre: ['', [Validators.required, Validators.maxLength(60)]],
       categoria: ['', Validators.required],
       descripcion: ['', [Validators.required, Validators.maxLength(this.maxDescripcion)]],
       ofreces: ['', Validators.maxLength(200)],
@@ -414,6 +415,31 @@ export class FormularioEditarTruequeComponent implements OnInit {
 
     const v = this.form.getRawValue();
     const tipo = this.tipoReal();
+
+    // revisa que lo escrito tenga sentido (no letras al azar, ni palabras larguisimas)
+    let malEscrito = revisarTexto(v.nombre, 'El nombre del intercambio', 5, 60);
+    if (!malEscrito) {
+      malEscrito = revisarTexto(v.descripcion, 'La descripción', 15, this.maxDescripcion);
+    }
+    if (!malEscrito) {
+      malEscrito = revisarTexto(v.buscas, 'Qué buscas a cambio', 3, 200);
+    }
+    if (!malEscrito && v.ofreces) {
+      malEscrito = revisarTexto(v.ofreces, 'Qué ofreces', 3, 200);
+    }
+    if (!malEscrito && tipo === 'bien_fisico') {
+      malEscrito = revisarBarrio(v.barrio);
+    }
+    if (malEscrito) {
+      this.errorGuardado = malEscrito;
+      return;
+    }
+
+    // la publicacion debe quedar con por lo menos una foto
+    if (this.imagenesVistaPrevia.length === 0) {
+      this.errorGuardado = 'La publicación debe tener por lo menos una foto.';
+      return;
+    }
 
     // si no escribio que ofrece se usa el nombre
     let ofreces = v.ofreces;

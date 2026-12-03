@@ -1,4 +1,5 @@
-import { LogoXchangoComponent } from '../../components/logo-xchango/logo-xchango';
+import { BarraUsuarioComponent } from '../../components/barra-usuario/barra-usuario';
+import { FondoHomeComponent } from '../../components/fondo-home/fondo-home';
 import { Component, OnInit, inject } from '@angular/core';
 import { IconoComponent } from '../../components/icono/icono';
 import { CommonModule } from '@angular/common';
@@ -9,7 +10,7 @@ import { nombreCompleto } from '../../models/usuario.model';
 @Component({
     selector: 'app-datos-cuenta',
     standalone: true,
-    imports: [LogoXchangoComponent, IconoComponent, CommonModule, RouterLink],
+    imports: [BarraUsuarioComponent, FondoHomeComponent, IconoComponent, CommonModule, RouterLink],
     templateUrl: './datos_cuenta.html',
     styleUrl: './datos_cuenta.css'
 })

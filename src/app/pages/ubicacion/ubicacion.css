@@ -1579,3 +1579,316 @@ select.entrada {
     box-shadow: var(--xg-sombra-suave);
     white-space: nowrap;
 }
+
+
+/* ===== MISMO ESTILO DE TARJETAS QUE EN MIS TRUEQUES ===== */
+/* atras se ve el inicio desenfocado, el panel es blanco con sombra */
+/* y las tarjetas de adentro son blancas con borde suave */
+
+:host {
+  background: transparent !important;
+}
+
+.navbar,
+.contenedor,
+.perfil-page {
+  position: relative;
+  z-index: 1;
+  background: transparent;
+}
+
+.panel,
+.info-panel {
+  background: rgba(255, 253, 249, 0.96);
+  border: 1px solid rgba(255, 255, 255, 0.8);
+  border-radius: 30px;
+  box-shadow: 0 30px 70px rgba(60, 45, 30, 0.18);
+  animation: panel-entrar 0.35s ease;
+}
+
+/* columna de la izquierda con la foto */
+.columna-identidad {
+  padding: 22px 18px;
+  border-radius: 24px;
+  background: linear-gradient(180deg, rgba(162, 125, 87, 0.14), rgba(162, 125, 87, 0.03));
+}
+
+.foto-perfil img {
+  border: 4px solid #fff;
+  box-shadow: 0 10px 24px rgba(96, 77, 51, 0.18);
+}
+
+/* tarjeta blanca de la derecha */
+.tarjeta {
+  background: #fff;
+  border: 1px solid rgba(146, 116, 80, 0.14);
+  border-radius: 24px;
+  box-shadow: 0 4px 14px rgba(96, 77, 51, 0.06);
+}
+
+.titulo {
+  font-family: "Baloo 2", "Nunito", sans-serif;
+  font-weight: 800;
+  color: #111;
+}
+
+/* iconos en cuadrito cafe, igual que en mis trueques */
+.icono-caja {
+  background: linear-gradient(135deg, #d2b08a, #b8916a);
+  color: #fff;
+  border-radius: 14px;
+  box-shadow: 0 6px 14px rgba(184, 145, 106, 0.28);
+}
+
+.icono-caja app-icono {
+  color: #fff;
+}
+
+.grupo {
+  background: #fff;
+  border: 1px solid rgba(146, 116, 80, 0.14);
+  border-radius: 20px;
+}
+
+.fila {
+  transition: background 0.2s;
+}
+
+.fila:hover {
+  background: rgba(162, 125, 87, 0.06);
+}
+
+/* cuadritos de resumen */
+.resumen-item {
+  background: #fff;
+  border: 1px solid rgba(146, 116, 80, 0.14);
+  border-radius: 18px;
+  box-shadow: 0 4px 12px rgba(96, 77, 51, 0.05);
+  transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.resumen-item:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 12px 24px rgba(96, 77, 51, 0.1);
+}
+
+.resumen-valor {
+  color: #a27d57;
+}
+
+/* filtros como las pestañas de mis trueques */
+.filtros {
+  display: inline-flex;
+  flex-wrap: wrap;
+  gap: 4px;
+  padding: 5px;
+  background: rgba(162, 125, 87, 0.1);
+  border-radius: 999px;
+}
+
+.filtro {
+  border: 0;
+  background: transparent;
+  color: #847a68;
+  font-weight: 800;
+}
+
+.filtro:hover {
+  color: #111;
+  background: transparent;
+}
+
+.filtro.activo {
+  background: #111;
+  color: #fff;
+  box-shadow: 0 6px 14px rgba(17, 17, 17, 0.2);
+}
+
+.filtro.activo .filtro-contador {
+  background: #a27d57;
+  color: #fff;
+}
+
+/* tarjetas de publicaciones */
+.pub {
+  background: #fff;
+  border: 1px solid rgba(146, 116, 80, 0.14);
+  border-radius: 22px;
+  box-shadow: 0 4px 14px rgba(96, 77, 51, 0.06);
+  transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.pub:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 14px 30px rgba(96, 77, 51, 0.12);
+}
+
+.pub-imagen img {
+  transition: transform 0.3s;
+}
+
+.pub:hover .pub-imagen img {
+  transform: scale(1.05);
+}
+
+/* botones negros redondos */
+.btn-guardar {
+  background: #111;
+  border-radius: 999px;
+  transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.btn-guardar:hover {
+  background: #111;
+  transform: translateY(-2px);
+  box-shadow: 0 10px 20px rgba(17, 17, 17, 0.2);
+}
+
+@keyframes panel-entrar {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@media (max-width: 640px) {
+  .navbar {
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+}
+
+
+/* barra de arriba comun */
+.barra-comun {
+  margin-bottom: clamp(12px, 3vh, 28px);
+}
+
+/* la barra comun con su espacio a los lados (aqui la pagina no tiene relleno) */
+.barra-comun {
+  display: block;
+  padding: 24px 40px 0;
+}
+
+@media (max-width: 640px) {
+  .barra-comun {
+    padding: 14px 14px 0;
+  }
+}
+
+/* estrellas del mismo color que en mi perfil */
+.estrellas .llena {
+  color: #e0a63a;
+}
+
+.estrellas .vacia {
+  color: #d9cdb9;
+}
+
+/* EN EL CELULAR la columna de la foto es mas pequeña */
+/* para que se vea de una vez lo importante de la pagina */
+@media (max-width: 640px) {
+  .columna-identidad {
+    padding: 14px;
+  }
+
+  .foto-perfil {
+    width: 90px;
+    height: 90px;
+    margin-bottom: 10px;
+  }
+
+  .nota-calif {
+    display: none;
+  }
+
+  .contenedor {
+    padding-left: 12px;
+    padding-right: 12px;
+  }
+
+  .panel {
+    padding: 14px;
+    gap: 14px;
+  }
+}
+
+
+/* ===== IGUAL A MIS TRUEQUES: un solo panel con el icono cafe ===== */
+
+.encabezado-titulo,
+.encabezado-con-icono {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.encabezado-texto {
+  flex: 1;
+  min-width: 0;
+}
+
+.icono-titulo {
+  width: 56px;
+  height: 56px;
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 18px;
+  background: linear-gradient(135deg, #d2b08a, #b8916a);
+  color: #fff;
+  box-shadow: 0 8px 18px rgba(184, 145, 106, 0.3);
+}
+
+.volver-perfil {
+  margin-bottom: 16px;
+}
+
+@media (max-width: 640px) {
+  .icono-titulo {
+    width: 46px;
+    height: 46px;
+  }
+}
+
+/* el panel queda solo en el centro (ya no va la columna de la foto) */
+.panel {
+  display: block;
+  max-width: 900px;
+  margin: 0 auto;
+  padding: 28px;
+}
+
+.tarjeta {
+  background: transparent;
+  border: 0;
+  box-shadow: none;
+  padding: 0;
+}
+
+.titulo {
+  margin: 0;
+  font-size: 1.9rem;
+  line-height: 1.1;
+}
+
+.descripcion {
+  margin: 2px 0 0;
+  color: #847a68;
+}
+
+@media (max-width: 640px) {
+  .panel {
+    padding: 18px;
+  }
+
+  .titulo {
+    font-size: 1.5rem;
+  }
+}

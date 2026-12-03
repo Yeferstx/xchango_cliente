@@ -1,4 +1,5 @@
-import { LogoXchangoComponent } from '../../components/logo-xchango/logo-xchango';
+import { BarraUsuarioComponent } from '../../components/barra-usuario/barra-usuario';
+import { FondoHomeComponent } from '../../components/fondo-home/fondo-home';
 import { Component, OnInit, HostListener, inject, signal } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { Router, RouterLink } from '@angular/router';
@@ -10,7 +11,7 @@ import { nombreCompleto } from '../../models/usuario.model';
 @Component({
   selector: 'app-perfil',
   standalone: true,
-  imports: [LogoXchangoComponent, IconoComponent, CommonModule, RouterLink],
+  imports: [BarraUsuarioComponent, FondoHomeComponent, IconoComponent, CommonModule, RouterLink],
   templateUrl: './perfil.html',
   styleUrl: './perfil.css',
 })
@@ -122,7 +123,16 @@ export class PerfilComponent implements OnInit {
   }
 
   // true cuando ya tiene las calificaciones suficientes para mostrarlas
-  get muestraCalificacion(): boolean {
+  // cuanto se llena la barrita de calificaciones (de 0 a 100)
+  get porcentajeCalificaciones(): number {
+    let porcentaje = (this.totalCalificaciones * 100) / this.totalCalificacionesRequeridas;
+    if (porcentaje > 100) {
+      porcentaje = 100;
+    }
+    return porcentaje;
+  }
+
+    get muestraCalificacion(): boolean {
     return this.totalCalificaciones >= this.totalCalificacionesRequeridas;
   }
 

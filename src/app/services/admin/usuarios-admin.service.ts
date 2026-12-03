@@ -19,7 +19,6 @@ export class UsuariosAdminService {
   private listaUsuarios = signal<UsuarioPlataforma[]>([]);
   private estaCargando = signal(false);
   private mensajeError = signal('');
-  private cargado = false;
 
   usuarios = this.listaUsuarios.asReadonly();
   cargando = this.estaCargando.asReadonly();
@@ -39,10 +38,12 @@ export class UsuariosAdminService {
 
   // carga una sola vez, se llama desde el ngOnInit del componente
   cargar(): void {
-    if (this.cargado) {
+    // se vuelve a pedir cada vez que se entra a una pantalla del panel,
+    // asi sale lo nuevo que hicieron los usuarios en el inicio.
+    // si ya lo esta pidiendo no se repite
+    if (this.estaCargando()) {
       return;
     }
-    this.cargado = true;
     this.estaCargando.set(true);
     this.mensajeError.set('');
 
@@ -53,7 +54,6 @@ export class UsuariosAdminService {
       },
       error: () => {
         // se deja volver a intentar
-        this.cargado = false;
         this.mensajeError.set('No se pudieron cargar los usuarios.');
         this.estaCargando.set(false);
       },
@@ -61,7 +61,6 @@ export class UsuariosAdminService {
   }
 
   private recargar(): void {
-    this.cargado = false;
     this.cargar();
   }
 

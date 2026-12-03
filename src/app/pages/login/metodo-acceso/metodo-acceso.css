@@ -369,3 +369,159 @@
   }
 
 }
+/* ESPACIOS PAREJOS DENTRO DE LA TARJETA */
+
+.ma-logo {
+  margin-bottom: 16px;
+}
+
+.ma-titulo {
+  margin: 0;
+}
+
+.ma-subtitulo {
+  margin: 6px 0 0;
+}
+
+.ma-metodos {
+  margin-top: 22px;
+}
+
+/* etiqueta de arriba, color marroncito */
+.ma-etiqueta {
+  align-self: center;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 14px;
+  margin-bottom: 14px;
+  border-radius: 999px;
+  background: rgba(162, 125, 87, 0.16);
+  color: #a27d57;
+  font-size: 0.74rem;
+  font-weight: 800;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+}
+
+/* lista de como funciona */
+.ma-pasos {
+  list-style: none;
+  margin: 20px 0 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.ma-paso {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 12px;
+  border: 1px solid rgba(146, 116, 80, 0.16);
+  border-radius: 16px;
+  background: rgba(255, 255, 255, 0.7);
+  text-align: left;
+  animation: paso-entrar 0.4s ease backwards;
+  transition: transform 0.2s, border-color 0.2s, box-shadow 0.2s;
+}
+
+/* cada paso aparece un poquito despues del anterior */
+.ma-paso:nth-child(2) {
+  animation-delay: 0.08s;
+}
+
+.ma-paso:nth-child(3) {
+  animation-delay: 0.16s;
+}
+
+.ma-paso:hover {
+  transform: translateX(4px);
+  border-color: rgba(162, 125, 87, 0.45);
+  box-shadow: 0 6px 14px rgba(96, 77, 51, 0.08);
+}
+
+.ma-paso__icono {
+  width: 38px;
+  height: 38px;
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 12px;
+  background: linear-gradient(135deg, #d2b08a, #b8916a);
+  color: #fff;
+  box-shadow: 0 4px 10px rgba(184, 145, 106, 0.3);
+  transition: transform 0.25s;
+}
+
+.ma-paso:hover .ma-paso__icono {
+  transform: rotate(-8deg) scale(1.08);
+}
+
+.ma-paso__texto {
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+}
+
+.ma-paso__texto strong {
+  color: #111;
+  font-size: 13.5px;
+  font-weight: 800;
+}
+
+.ma-paso__texto small {
+  color: #847a68;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+@keyframes paso-entrar {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.ma-cambio-modo {
+  margin-top: 18px;
+}
+
+/* boton redondo igual al de las otras tarjetas */
+.ma-metodo {
+  border-radius: 999px;
+}
+
+/* el enlace de crear cuenta / iniciar sesion en marron */
+.ma-cambio-modo__accion {
+  color: #b8916a;
+}
+
+.ma-cambio-modo__accion:hover {
+  color: #a27d57;
+}
+
+/* los pasos un poco mas bajitos para que la ventana mida lo mismo que las otras */
+.ma-paso {
+  padding: 8px 12px;
+}
+
+.ma-pasos {
+  margin-top: 18px;
+}
+
+.ma-logo {
+  margin-bottom: 8px;
+}
+
+/* el titulo (Iniciar sesion / Crear una cuenta) en cafe, como la palabra "quieres." del inicio */
+.ma-titulo {
+  color: #b8916a;
+}

@@ -1,9 +1,9 @@
 <aside class="sidebar">
 	<div class="sidebar__marca">
-		<app-logo-xchango tamano="md"></app-logo-xchango>
-		<small>ADMIN</small>
+		<app-logo-xchango tamano="md" enlace="/admin/dashboard"></app-logo-xchango>
+		<small>Panel de administración</small>
 	</div>
-	<p class="sidebar__seccion">Panel de control</p>
+	<p class="sidebar__seccion">Menú</p>
 	<nav class="sidebar__nav">
 		<a routerLink="/admin/dashboard" routerLinkActive="sidebar__link--activo" (click)="navegar.emit()"><app-icon name="dashboard" [size]="18" /> Dashboard</a>
 		<a routerLink="/admin/reportes" routerLinkActive="sidebar__link--activo" (click)="navegar.emit()"><app-icon name="chart" [size]="18" /> Reportes</a>

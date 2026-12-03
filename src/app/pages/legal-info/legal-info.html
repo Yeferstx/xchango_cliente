@@ -1,3 +1,13 @@
+<!-- atras se ve desenfocada la pagina de donde vino (perfil = inicio, si no = login) -->
+<!-- (cuando se abre dentro de crear cuenta no va fondo, para no perder lo que escribio) -->
+@if (!seccionInicial()) {
+  @if (volverAlPerfil) {
+    <app-fondo-home></app-fondo-home>
+  } @else {
+    <app-fondo-login></app-fondo-login>
+  }
+}
+
 <div class="legal-page">
   @if (seccionInicial()) {
     <button type="button" class="enlace-volver" (click)="volverAlFormulario.emit()"><span aria-hidden="true">&#8592;</span> Volver al registro</button>

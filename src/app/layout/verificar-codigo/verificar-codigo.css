@@ -136,3 +136,23 @@
 }
 
 .vc-volver:hover { color: var(--oscuro-texto, var(--color-text)); }
+
+@media (max-width: 600px), (max-height: 650px) {
+  .vc-overlay {
+    overflow: auto;
+    padding: max(12px, env(safe-area-inset-top)) 12px max(12px, env(safe-area-inset-bottom));
+  }
+
+  .vc-modal {
+    flex: 0 1 380px;
+    min-width: 0;
+    max-height: 100%;
+    overflow: auto;
+    padding: 24px 18px;
+    overflow-wrap: anywhere;
+  }
+
+  .vc-input {
+    min-width: 0;
+  }
+}

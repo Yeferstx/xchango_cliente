@@ -179,3 +179,61 @@
   .ad__marca { left: 18px; top: 18px; }
   .ad__tarjeta { padding: 28px 22px 24px; border-radius: 24px; }
 }
+
+/* FONDO DESENFOCADO: atras se ve la pagina de inicio borrosa */
+:host {
+  background: transparent !important;
+}
+
+.ad {
+  position: relative;
+  z-index: 1;
+  background: transparent !important;
+}
+
+.ad__tarjeta {
+  box-shadow: 0 30px 70px rgba(60, 45, 30, 0.22);
+  animation: tarjeta-entrar 0.35s ease;
+}
+
+@keyframes tarjeta-entrar {
+  from {
+    opacity: 0;
+    transform: translateY(18px) scale(0.98);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+/* el logo va en el mismo lugar y del mismo tamaño que en el login */
+.ad__marca {
+  top: 30px;
+  left: 34px;
+  z-index: 2;
+}
+
+/* la tarjeta queda en el centro, a la misma altura que entrar y crear cuenta */
+.ad {
+  padding: 24px;
+}
+
+/* etiqueta de arriba en color marroncito (igual en todas las tarjetas) */
+.ac__etiqueta,
+.ad__etiqueta {
+  padding: 6px 14px;
+  background: rgba(162, 125, 87, 0.16);
+  color: #a27d57;
+}
+
+/* el enlace de abajo en marron, igual que en las otras tarjetas */
+.ad__pie a {
+  color: #a27d57;
+  font-weight: 800;
+}
+
+.ad__pie a:hover {
+  color: #a27d57;
+}

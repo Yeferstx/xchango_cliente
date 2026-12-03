@@ -1,6 +1,6 @@
-import { LogoXchangoComponent } from '../../components/logo-xchango/logo-xchango';
 import {
   Component,
+  HostListener,
   OnDestroy,
   OnInit,
   computed,
@@ -8,15 +8,18 @@ import {
 } from '@angular/core';
 
 import { inject } from '@angular/core';
-import { Router } from '@angular/router';
+import { ActivatedRoute, Router } from '@angular/router';
 import { RouterLink } from '@angular/router';
 import { FormsModule } from '@angular/forms';
 import { MetodoAcceso, ModoAuth } from './metodo-acceso/metodo-acceso';
+import { TruequesService } from '../../services/trueques';
+import { PublicacionVista } from '../../models/publicacion.model';
 
 export interface Producto {
   imagen: string;
   nombre: string;
   ubicacion: string;
+  fotoVertical?: boolean;
 }
 
 @Component({
@@ -24,104 +27,74 @@ export interface Producto {
   templateUrl: './login.html',
   styleUrl: './login.css',
   standalone: true,
-  imports: [LogoXchangoComponent, MetodoAcceso, RouterLink, FormsModule],
+  imports: [MetodoAcceso, RouterLink, FormsModule],
 })
 export class Login implements OnInit, OnDestroy {
 
   // productos destacados
 
   productos: Producto[] = [
-
     {
-      imagen: 'https://images.unsplash.com/photo-1516035069371-29a1b244cc32?w=300&h=220&fit=crop',
-      nombre: 'Canon EOS 200D',
+      imagen: 'https://upload.wikimedia.org/wikipedia/commons/thumb/4/4f/Bajaj_Pulsar_200_ns_grey_and_red.jpg/500px-Bajaj_Pulsar_200_ns_grey_and_red.jpg',
+      nombre: 'Bajaj Pulsar NS 200',
+      ubicacion: 'Maní',
+      fotoVertical: true
+    },
+    {
+      imagen: 'https://images.unsplash.com/photo-1516035069371-29a1b244cc32?auto=format&w=800&q=82',
+      nombre: 'Cámara réflex Canon',
       ubicacion: 'Yopal'
     },
-
     {
-      imagen: 'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTtPnCA_0TO68aqvqwfOV-sHfTd_Ejn832DODwDfBBQ5MTNboRLkpWWl3HU&s=10',
-      nombre: 'Smartwatch',
-      ubicacion: 'Mani'
-    },
-
-    {
-      imagen: 'https://http2.mlstatic.com/D_NQ_NP_694714-CBT109951411899_042026-O.webp',
-      nombre: 'Tenis deportivos',
+      imagen: 'https://images.unsplash.com/photo-1591342095434-162c707eb0ba?auto=format&w=800&q=82',
+      nombre: 'Guitarra acústica',
       ubicacion: 'Yopal'
     },
-
     {
-      imagen: 'https://images.unsplash.com/photo-1505740420928-5e560c06d30e?w=300&h=220&fit=crop',
+      imagen: 'https://images.unsplash.com/photo-1505740420928-5e560c06d30e?auto=format&w=800&q=82',
       nombre: 'Audífonos inalámbricos',
-      ubicacion: 'Yopal'
-    },
-
-    {
-      imagen: 'https://images.unsplash.com/photo-1517336714731-489689fd1ca8?w=300&h=220&fit=crop',
-      nombre: 'MacBook Air M1',
-      ubicacion: 'Monterrey'
-    },
-
-    {
-      imagen: 'https://images.unsplash.com/photo-1485965120184-e220f721d03e?w=300&h=220&fit=crop',
-      nombre: 'Bicicleta GW',
-      ubicacion: 'Mani'
-    },
-
-    {
-      imagen: 'https://images.unsplash.com/photo-1606813907291-d86efa9b94db?w=300&h=220&fit=crop',
-      nombre: 'PlayStation 5',
       ubicacion: 'Aguazul'
     },
-
     {
-      imagen: 'https://images.unsplash.com/photo-1546435770-a3e426bf472b?w=300&h=220&fit=crop',
-      nombre: 'Audífonos Sony',
+      imagen: 'https://images.unsplash.com/photo-1517336714731-489689fd1ca8?auto=format&w=800&q=82',
+      nombre: 'Portátil Apple MacBook',
       ubicacion: 'Yopal'
     },
-
     {
-      imagen: 'https://silloneschile.cl/wp-content/uploads/2023/08/silloneschile.cl-sofa-de-cuero.webp',
-      nombre: 'Sillon Clasico',
-      ubicacion: 'Monterrey'
+      imagen: 'https://images.unsplash.com/photo-1485965120184-e220f721d03e?auto=format&w=800&q=82',
+      nombre: 'Bicicleta urbana',
+      ubicacion: 'Maní'
     },
-
     {
-      imagen: 'https://images.unsplash.com/photo-1572635196237-14b3f281503f?w=300&h=220&fit=crop',
+      imagen: 'https://images.unsplash.com/photo-1551028719-00167b16eac5?auto=format&w=800&q=82',
+      nombre: 'Chaqueta de cuero negra',
+      ubicacion: 'Yopal'
+    },
+    {
+      imagen: 'https://images.unsplash.com/photo-1493663284031-b7e3aefcae8e?auto=format&w=800&q=82',
+      nombre: 'Sofá de tela',
+      ubicacion: 'Yopal'
+    },
+    {
+      imagen: 'https://images.unsplash.com/photo-1606813907291-d86efa9b94db?auto=format&w=800&q=82',
+      nombre: 'PlayStation 5',
+      ubicacion: 'Villanueva'
+    },
+    {
+      imagen: 'https://images.unsplash.com/photo-1572635196237-14b3f281503f?auto=format&w=800&q=82',
       nombre: 'Gafas de sol',
       ubicacion: 'Aguazul'
     },
-
     {
-      imagen: 'https://images.unsplash.com/photo-1542272604-787c3835535d?w=300&h=220&fit=crop',
+      imagen: 'https://images.unsplash.com/photo-1542272604-787c3835535d?auto=format&w=800&q=82',
       nombre: 'Jean clásico',
-      ubicacion: 'Villanueva'
-    },
-
-    {
-      imagen: 'https://images.unsplash.com/photo-1551028719-00167b16eac5?w=300&h=220&fit=crop',
-      nombre: 'Chaqueta',
-      ubicacion: 'Aguazul'
-    },
-
-    {
-      imagen: 'https://images.unsplash.com/photo-1526170375885-4d8ecf77b99f?w=300&h=220&fit=crop',
-      nombre: 'Cámara digital',
       ubicacion: 'Yopal'
     },
-
     {
-      imagen: 'https://images.unsplash.com/photo-1593642532744-d377ab507dc8?w=300&h=220&fit=crop',
-      nombre: 'Laptop Lenovo',
-      ubicacion: 'Monterrey'
-    },
-
-    {
-      imagen: 'https://images.unsplash.com/photo-1523381210434-271e8be1f52b?w=300&h=220&fit=crop',
-      nombre: 'Camiseta deportiva',
+      imagen: 'https://images.unsplash.com/photo-1523381210434-271e8be1f52b?auto=format&w=800&q=82',
+      nombre: 'Camisetas casuales',
       ubicacion: 'Yopal'
     }
-
   ];
 
   // configuracion
@@ -160,6 +133,66 @@ export class Login implements OnInit, OnDestroy {
 
   terminoBusqueda = '';
 
+  redesSocialesAbiertas = signal(false);
+
+  // abre o cierra el menu de redes sociales
+  abrirRedesSociales(): void {
+    if (this.redesSocialesAbiertas()) {
+      this.redesSocialesAbiertas.set(false);
+    } else {
+      this.redesSocialesAbiertas.set(true);
+    }
+  }
+
+  // si se da clic en cualquier otra parte se cierra el menu
+  @HostListener('document:click')
+  cerrarRedesSociales(): void {
+    this.redesSocialesAbiertas.set(false);
+  }
+
+  private servicio = inject(TruequesService);
+
+  // true si llega de cerrar sesion (?salio=1), para mostrar el aviso rapido
+  salio = inject(ActivatedRoute).snapshot.queryParamMap.get('salio') === '1';
+
+  // cada vez que escribe en el buscador se piden las publicaciones (solo la primera vez)
+  escribirBusqueda(): void {
+    this.servicio.cargar();
+  }
+
+  // publicaciones que coinciden con lo que escribio, maximo 4
+  get resultadosBusqueda(): PublicacionVista[] {
+    const termino = this.terminoBusqueda.trim().toLowerCase();
+    const resultado: PublicacionVista[] = [];
+    if (!termino) {
+      return resultado;
+    }
+    for (const p of this.servicio.publicaciones()) {
+      if (p.estado !== 'activa') {
+        continue;
+      }
+      const titulo = p.titulo.toLowerCase();
+      const ciudad = p.ciudad.toLowerCase();
+      if (titulo.includes(termino) || ciudad.includes(termino)) {
+        resultado.push(p);
+      }
+      if (resultado.length === 4) {
+        break;
+      }
+    }
+    return resultado;
+  }
+
+  // true mientras llegan las publicaciones
+  get buscando(): boolean {
+    return this.servicio.cargando();
+  }
+
+  // abre la publicacion que eligio en los resultados
+  verPublicacion(id: string): void {
+    this.router.navigate(['/trueque', id]);
+  }
+
   explorarComoInvitado(): void {
     this.router.navigate(['/home']);
   }
@@ -167,7 +200,11 @@ export class Login implements OnInit, OnDestroy {
   // el buscador del hero tambien funciona sin haber iniciado sesion
   buscarComoInvitado(): void {
     const termino = this.terminoBusqueda.trim();
-    this.router.navigate(['/home'], termino ? { queryParams: { buscar: termino } } : {});
+    if (termino) {
+      this.router.navigate(['/home'], { queryParams: { buscar: termino } });
+    } else {
+      this.router.navigate(['/home']);
+    }
   }
 
   // productos visibles
@@ -192,6 +229,16 @@ export class Login implements OnInit, OnDestroy {
 
     return resultado;
 
+  });
+
+  // punto del carrusel que se pinta (son 4 puntos)
+  puntoActivo = computed(() => {
+    const productosPorPunto = Math.ceil(this.productos.length / 4);
+    let punto = Math.floor(this.inicio() / productosPorPunto);
+    if (punto > 3) {
+      punto = 3;
+    }
+    return punto;
   });
 
   // ciclo de vida

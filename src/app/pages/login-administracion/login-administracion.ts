@@ -1,3 +1,4 @@
+import { FondoLoginComponent } from '../../components/fondo-login/fondo-login';
 import { LogoXchangoComponent } from '../../components/logo-xchango/logo-xchango';
 import { Component, inject, signal } from '@angular/core';
 import { FormsModule } from '@angular/forms';
@@ -8,7 +9,7 @@ import { AdminsAdminService } from '../../services/admin/admins-admin.service';
 @Component({
   selector: 'app-login-administracion',
   standalone: true,
-  imports: [LogoXchangoComponent, FormsModule, Icon, RouterLink],
+  imports: [FondoLoginComponent, LogoXchangoComponent, FormsModule, Icon, RouterLink],
   templateUrl: './login-administracion.html',
   styleUrl: './login-administracion.css',
 })
@@ -16,6 +17,9 @@ export class LoginAdministracion {
   private auth = inject(AdminsAdminService);
   private route = inject(ActivatedRoute);
   private router = inject(Router);
+
+  // true si llega de cerrar sesion (?salio=1), para mostrar el aviso rapido
+  salio = this.route.snapshot.queryParamMap.get('salio') === '1';
 
   email = signal('');
   password = signal('');

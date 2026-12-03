@@ -1,4 +1,5 @@
-import { LogoXchangoComponent } from '../../components/logo-xchango/logo-xchango';
+import { BarraUsuarioComponent } from '../../components/barra-usuario/barra-usuario';
+import { FondoHomeComponent } from '../../components/fondo-home/fondo-home';
 import { Component, OnInit, computed, inject, signal } from '@angular/core';
 import { IconoComponent } from '../../components/icono/icono';
 import { CommonModule } from '@angular/common';
@@ -10,7 +11,7 @@ import { PublicacionVista } from '../../models/publicacion.model';
 @Component({
     selector: 'app-mis-publicaciones',
     standalone: true,
-    imports: [LogoXchangoComponent, IconoComponent, CommonModule, RouterLink],
+    imports: [BarraUsuarioComponent, FondoHomeComponent, IconoComponent, CommonModule, RouterLink],
     templateUrl: './mis_publicaciones.html',
     styleUrl: './mis_publicaciones.css'
 })
@@ -26,6 +27,12 @@ export class MisPublicacionesComponent implements OnInit {
     ] as const;
 
     private srv = inject(TruequesService);
+
+    // true mientras llegan los datos del servidor (se muestran las tarjetas fantasma)
+    get cargandoDatos(): boolean {
+      return !this.srv.listo();
+    }
+
 
     // mismos datos que en /perfil, para la tarjeta de la izquierda
     get nombreUsuario(): string {
@@ -125,14 +132,57 @@ export class MisPublicacionesComponent implements OnInit {
         return estado;
     }
 
-    alternarPausa(id: string): void {
-        this.srv.alternarEstadoPublicacion(id);
+    // ventana para confirmar pausar, activar o eliminar
+    // accion puede ser 'pausar', 'activar' o 'eliminar'
+    ventanaAbierta = false;
+    accionVentana = '';
+    idVentana = '';
+    tituloVentana = '';
+    guardando = false;
+
+    abrirVentana(p: PublicacionVista, accion: string): void {
+        this.accionVentana = accion;
+        this.idVentana = p.id;
+        this.tituloVentana = p.titulo;
+        this.ventanaAbierta = true;
     }
 
-    eliminar(id: string): void {
-        if (confirm('¿Eliminar esta publicación? Dejará de estar visible para los demás.')) {
-            this.srv.eliminarPublicacion(id);
+    cerrarVentana(): void {
+        if (this.guardando) {
+            return;
         }
+        this.ventanaAbierta = false;
+    }
+
+    async confirmarVentana(): Promise<void> {
+        this.guardando = true;
+
+        if (this.accionVentana === 'eliminar') {
+            const eliminada = await this.srv.eliminarPublicacion(this.idVentana);
+            if (eliminada) {
+                this.mostrarAviso('Publicación eliminada.');
+            } else {
+                this.mostrarAviso('No se pudo eliminar, intenta de nuevo.');
+            }
+        } else {
+            await this.srv.alternarEstadoPublicacion(this.idVentana);
+            if (this.accionVentana === 'pausar') {
+                this.mostrarAviso('Publicación pausada. Ya no la ven los demás.');
+            } else {
+                this.mostrarAviso('Publicación activada. Ya la pueden ver los demás.');
+            }
+        }
+
+        this.guardando = false;
+        this.ventanaAbierta = false;
+    }
+
+    // mensaje pequeño abajo que se quita solo a los 3 segundos
+    mostrarAviso(texto: string): void {
+        this.aviso = texto;
+        setTimeout(() => {
+            this.aviso = '';
+        }, 3000);
     }
 
     // total de solicitudes de trueque recibidas por mis publicaciones

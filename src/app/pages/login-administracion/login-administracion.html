@@ -1,7 +1,15 @@
-<div class="ad">
+<!-- aviso rapido cuando acaba de cerrar sesion -->
+@if (salio) {
+  <p class="aviso-salida">Cerraste sesión del panel. ¡Hasta pronto!</p>
+}
+
+<!-- la pagina de inicio desenfocada atras -->
+<app-fondo-login></app-fondo-login>
+
+<div class="ad zona-fondo">
   <app-logo-xchango class="ad__marca" tamano="md" enlace="/login"></app-logo-xchango>
 
-  <form class="ad__tarjeta" (ngSubmit)="enviar()">
+  <form class="ad__tarjeta tarjeta-central" (ngSubmit)="enviar()">
     <span class="ad__etiqueta">
       <app-icon name="lock" [size]="13" />
       Acceso para el equipo

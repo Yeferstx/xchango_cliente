@@ -28,7 +28,9 @@
               <input
                 type="text"
                 formControlName="nombreCompleto"
+                maxlength="80"
                 placeholder="Ej: Juan Pérez Gómez"
+                (input)="escribirNombre($event)"
               />
             </div>
           </div>
@@ -45,7 +47,7 @@
             <label>Teléfono (opcional)</label>
             <div class="input-con-icono">
               <app-icono nombre="call"></app-icono>
-              <input type="tel" formControlName="telefono" placeholder="Ej: 300 123 4567" />
+              <input type="tel" inputmode="numeric" maxlength="10" formControlName="telefono" placeholder="Ej: 3001234567" (input)="escribirCelular($event)" />
             </div>
           </div>
         </div>

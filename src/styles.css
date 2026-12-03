@@ -308,22 +308,468 @@ body.xg-auth-landing {
   }
 }
 
+/* BOTONES DE VOLVER */
+/* todos los botones de volver se ven igual en toda la pagina */
+/* se usa !important porque cada pagina tenia su propio estilo */
+
 .enlace-volver {
-  display: inline-flex;
+  display: inline-flex !important;
+  align-items: center !important;
+  gap: 10px !important;
+  width: fit-content !important;
+  padding: 6px 18px 6px 6px !important;
+  border: 1px solid rgba(146, 116, 80, 0.3) !important;
+  border-radius: 999px !important;
+  background: #ffffff !important;
+  color: #111 !important;
+  font-family: inherit;
+  font-size: 0.9rem !important;
+  font-weight: 700 !important;
+  text-decoration: none !important;
+  cursor: pointer;
+  box-shadow: 0 2px 8px rgba(60, 40, 20, 0.06) !important;
+  transition: background 0.2s, box-shadow 0.2s, transform 0.1s;
+}
+
+/* la flecha va dentro de un circulo oscuro */
+.enlace-volver > span:first-child,
+.enlace-volver > app-icono:first-child,
+.enlace-volver > svg:first-child {
+  display: inline-flex !important;
   align-items: center;
-  gap: 0.5rem;
-  width: fit-content;
-  color: inherit;
-  text-decoration: none;
+  justify-content: center;
+  width: 32px !important;
+  height: 32px !important;
+  min-width: 32px;
+  padding: 7px;
+  box-sizing: border-box;
+  border-radius: 50%;
+  background: #111;
+  color: #ffffff;
+  font-size: 16px;
+  line-height: 1;
+  box-shadow: 0 4px 10px rgba(17, 17, 17, 0.2);
+  transition: background 0.3s, transform 0.3s;
 }
 
-.enlace-volver:focus-visible {
-  outline: 2px solid currentColor;
-  outline-offset: 3px;
+/* al pasar el mouse el boton sube un poquito y se pone dorado */
+.enlace-volver:hover {
+  background: rgba(255, 252, 247, 0.95) !important;
+  border-color: #a27d57 !important;
+  box-shadow: 0 8px 20px rgba(139, 107, 74, 0.2) !important;
+  transform: translateY(-2px);
 }
 
-/* en el menu negro del panel admin el logo va en blanco para que se vea */
-.sidebar__marca .logo__chango,
-.sidebar__marca .logo__letras {
-  filter: brightness(0) invert(0.96);
+/* y la flecha se mueve para atras y para adelante, como diciendo "por aqui" */
+.enlace-volver:hover > span:first-child,
+.enlace-volver:hover > app-icono:first-child,
+.enlace-volver:hover > svg:first-child {
+  background: #a27d57;
+  animation: flecha-volver 0.8s ease-in-out infinite;
+}
+
+.enlace-volver:active {
+  transform: scale(0.95);
+}
+
+@keyframes flecha-volver {
+  0%,
+  100% {
+    transform: translateX(0);
+  }
+
+  50% {
+    transform: translateX(-4px);
+  }
+}
+
+/* TARJETAS DEL CENTRO */
+/* entrar, crear cuenta, acceso de administracion, codigo PIN y la ventana de iniciar sesion */
+/* todas miden lo mismo para que se vean iguales y no quede tanto espacio vacio */
+/* se usa !important porque cada pagina tenia su propio tamaño */
+
+.tarjeta-central {
+  width: 100% !important;
+  max-width: 440px !important;
+  min-height: 500px;
+  padding: 34px 32px 28px !important;
+  border-radius: 28px !important;
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+/* en pantallas grandes se agrandan igual que el login (que usa zoom) */
+/* la ventana de iniciar sesion ya esta dentro del login, por eso no lleva zoom */
+@media (min-width: 1700px) and (min-height: 860px) {
+  .tarjeta-central:not(.tarjeta-central--sin-zoom) {
+    zoom: 1.1;
+  }
+}
+
+@media (min-width: 1900px) and (min-height: 980px) {
+  .tarjeta-central:not(.tarjeta-central--sin-zoom) {
+    zoom: 1.2;
+  }
+}
+
+@media (min-width: 2200px) and (min-height: 1120px) {
+  .tarjeta-central:not(.tarjeta-central--sin-zoom) {
+    zoom: 1.35;
+  }
+}
+
+@media (min-width: 2500px) and (min-height: 1300px) {
+  .tarjeta-central:not(.tarjeta-central--sin-zoom) {
+    zoom: 1.55;
+  }
+}
+
+@media (min-width: 3200px) and (min-height: 1700px) {
+  .tarjeta-central:not(.tarjeta-central--sin-zoom) {
+    zoom: 2;
+  }
+}
+
+/* en el celular un poco menos de relleno */
+@media (max-width: 480px) {
+  .tarjeta-central {
+    padding: 32px 22px 26px !important;
+  }
+}
+
+/* BARRA DE ARRIBA CON EL ESTILO DEL LOGIN */
+/* (vidrio blanco con borde y botones redondeados) */
+/* la usan perfil, informacion, datos de la cuenta, ubicacion y mis publicaciones */
+/* se usa !important porque cada pagina tenia su propio estilo de barra */
+
+.barra-login {
+  display: flex !important;
+  align-items: center !important;
+  gap: 4px !important;
+  padding: 6px !important;
+  background: rgba(255, 255, 255, 0.55) !important;
+  border: 1px solid rgba(255, 255, 255, 0.85) !important;
+  border-radius: 999px !important;
+  box-shadow:
+    0 14px 35px rgba(96, 77, 51, 0.08),
+    0 0 0 8px rgba(255, 255, 255, 0.1),
+    inset 0 2px 5px rgba(255, 255, 255, 0.65) !important;
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+}
+
+.barra-login__item {
+  min-height: 40px !important;
+  padding: 0 16px !important;
+  display: flex !important;
+  align-items: center !important;
+  gap: 7px !important;
+  border-radius: 999px !important;
+  background: transparent !important;
+  color: #645c52 !important;
+  font-size: 14px !important;
+  font-weight: 700 !important;
+  text-decoration: none !important;
+  white-space: nowrap;
+  box-shadow: none !important;
+  transition: background 0.2s ease, color 0.2s ease, transform 0.2s ease;
+}
+
+.barra-login__item svg {
+  color: #847a68;
+  flex-shrink: 0;
+}
+
+.barra-login__item:hover {
+  background: rgba(255, 255, 255, 0.8) !important;
+  color: #111 !important;
+  transform: translateY(-1px);
+}
+
+.barra-login__item--activo {
+  background: rgba(238, 228, 214, 0.92) !important;
+  color: #111 !important;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.65) !important;
+}
+
+.barra-login__item--activo svg {
+  color: #111;
+}
+
+/* Navegaci?n y campos en pantallas t?ctiles */
+@media (max-width: 640px) {
+  .barra-login {
+    width: 100%;
+    max-width: 100%;
+    min-width: 0;
+    flex: 1 1 100%;
+    order: 2;
+    gap: 3px !important;
+    border-radius: 18px !important;
+  }
+
+  .barra-login__item {
+    flex: 1 1 0;
+    min-width: 0;
+    min-height: 44px !important;
+    justify-content: center;
+    flex-direction: column;
+    gap: 3px !important;
+    padding: 5px 3px !important;
+    font-size: 11px !important;
+    line-height: 1.15;
+    text-align: center;
+    white-space: normal;
+  }
+}
+
+@media (max-width: 768px) and (pointer: coarse) {
+  input:not([type="checkbox"], [type="radio"], [type="range"], [type="color"]),
+  select,
+  textarea {
+    font-size: max(16px, 1em);
+  }
+}
+
+
+/* estrellas rellenas en las calificaciones (el svg esta dentro de app-icono) */
+.perfil__star--llena svg,
+.estrellas .llena svg {
+  fill: currentColor;
+}
+
+
+/* AVISO RAPIDO DE "CERRASTE SESION" */
+/* sale arriba en el centro y se va solo a los 3 segundos */
+.aviso-salida {
+  position: fixed;
+  top: 100px;
+  left: 50%;
+  z-index: 2000;
+  margin: 0;
+  /* !important porque el login borra los rellenos de todo lo que tiene adentro */
+  padding: 12px 22px !important;
+  border-radius: 999px;
+  background: #111;
+  color: #fff;
+  font-size: 14px;
+  font-weight: 700;
+  white-space: nowrap;
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.2);
+  pointer-events: none;
+  transform: translateX(-50%);
+  animation: aviso-salida 3.2s ease forwards;
+}
+
+@keyframes aviso-salida {
+  0% {
+    opacity: 0;
+    transform: translate(-50%, -16px);
+  }
+
+  10%,
+  80% {
+    opacity: 1;
+    transform: translate(-50%, 0);
+  }
+
+  100% {
+    opacity: 0;
+    transform: translate(-50%, -16px);
+  }
+}
+
+
+/* BARRA DE ARRIBA QUIETA */
+/* en las paginas del usuario, al bajar solo se mueve el contenido: la barra se queda arriba */
+.barra-comun,
+.barra-arriba {
+  position: sticky !important;
+  top: 0;
+  z-index: 60 !important;
+  /* sin fondo propio: se veia como una franja clara arriba */
+  background: transparent !important;
+}
+
+
+/* MODO ESQUELETO: tarjetas fantasma mientras cargan los datos */
+/* cuadros grises con un brillo que pasa de izquierda a derecha */
+.esqueleto-lista {
+  display: grid;
+  gap: 14px;
+}
+
+.esqueleto-tarjeta {
+  display: flex;
+  gap: 18px;
+  padding: 16px;
+  border: 1px solid rgba(146, 116, 80, 0.14);
+  border-radius: 22px;
+  background: #fff;
+}
+
+.esqueleto-texto {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.esqueleto {
+  border-radius: 10px;
+  background: linear-gradient(90deg, #efe6d9 0%, #f8f2ea 40%, #efe6d9 80%);
+  background-size: 300% 100%;
+  animation: esqueleto-brillo 1.3s ease-in-out infinite;
+}
+
+.esqueleto--foto {
+  width: 120px;
+  height: 120px;
+  flex-shrink: 0;
+  border-radius: 16px;
+}
+
+.esqueleto--titulo {
+  width: 55%;
+  height: 18px;
+}
+
+.esqueleto--linea {
+  width: 35%;
+  height: 13px;
+}
+
+.esqueleto--caja {
+  height: 48px;
+  border-radius: 14px;
+}
+
+@keyframes esqueleto-brillo {
+  0% {
+    background-position: 100% 0;
+  }
+
+  100% {
+    background-position: -100% 0;
+  }
+}
+
+@media (max-width: 640px) {
+  .esqueleto-tarjeta {
+    flex-direction: column;
+  }
+
+  .esqueleto--foto {
+    width: 100%;
+    height: 150px;
+  }
+}
+
+/* BRILLO DEL ESQUELETO MAS NOTORIO */
+/* una franja de luz blanca que cruza cada cuadro de izquierda a derecha */
+.esqueleto,
+.fantasma {
+  position: relative;
+  overflow: hidden;
+  background: #ece3d6 !important;
+  animation: none !important;
+}
+
+.esqueleto::after,
+.fantasma::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 0;
+  width: 60%;
+  background: linear-gradient(90deg, rgba(255, 255, 255, 0) 0%, rgba(255, 255, 255, 0.85) 50%, rgba(255, 255, 255, 0) 100%);
+  transform: translateX(-120%);
+  animation: luz-pasando 1.2s ease-in-out infinite;
+}
+
+@keyframes luz-pasando {
+  0% {
+    transform: translateX(-120%);
+  }
+
+  100% {
+    transform: translateX(260%);
+  }
+}
+
+
+/* en el celular las paginas del usuario dejan espacio abajo
+   para que el menu de abajo no tape el ultimo contenido */
+@media (max-width: 640px) {
+  body:has(app-barra-usuario) {
+    padding-bottom: calc(96px + env(safe-area-inset-bottom));
+  }
+}
+
+/* la barra de arriba no queda debajo de la Dynamic Island del iPhone */
+@media (max-width: 640px) {
+  .barra-arriba,
+  .barra-comun {
+    padding-top: max(14px, env(safe-area-inset-top)) !important;
+  }
+}
+
+/* areas de toque de 44 px en el celular sin cambiar como se ven */
+/* los enlaces de texto pequeños ganan relleno invisible (padding + margin negativo) */
+@media (max-width: 1024px) {
+  .ac__foot a,
+  .ad__pie a,
+  .see-all,
+  .panel__link,
+  .resultados-info__limpiar,
+  .nt__mark,
+  .mt__link {
+    display: inline-block;
+    padding-top: 12px;
+    padding-bottom: 12px;
+    margin-top: -12px;
+    margin-bottom: -12px;
+  }
+
+  .logo {
+    min-height: 44px;
+  }
+
+  .mt__star {
+    min-width: 40px;
+    min-height: 44px;
+  }
+}
+
+/* boton de "seleccionar archivo" con el estilo de la pagina y no el gris del navegador */
+input[type="file"] {
+  width: 100%;
+  max-width: 100%;
+  padding: 6px;
+  border: 1px dashed rgba(146, 116, 80, 0.35);
+  border-radius: 14px;
+  background: #fff;
+  color: #847a68;
+  font-size: 13px;
+  cursor: pointer;
+}
+
+input[type="file"]::file-selector-button {
+  margin-right: 10px;
+  padding: 8px 14px;
+  border: none;
+  border-radius: 999px;
+  background: rgba(184, 145, 106, 0.18);
+  color: #3d362d;
+  font-family: inherit;
+  font-size: 13px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+input[type="file"]::file-selector-button:hover {
+  background: rgba(184, 145, 106, 0.3);
 }

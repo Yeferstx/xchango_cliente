@@ -74,3 +74,19 @@
 .doc__visor img { max-width: min(92vw, 1100px); max-height: 80vh; object-fit: contain; background: #fff; border-radius: 10px; }
 .doc__visor-cerrar { border: none; border-radius: 999px; padding: 9px 22px; font: inherit; font-weight: 700;
   cursor: pointer; background: #fff; color: var(--color-text); }
+
+
+/* ===== MISMO DISEÑO DEL RESTO DE XCHANGO ===== */
+/* tarjetas blancas con borde suave, esquinas redondas y sombra */
+.panel, .tarjeta, .documento {
+  background: #fffdf9;
+  border: 1px solid rgba(146, 116, 80, 0.18);
+  border-radius: 18px;
+  box-shadow: none;
+}
+
+/* titulos con la letra redonda de xchango */
+h2,
+h3 {
+  font-family: 'Baloo 2', 'Nunito', sans-serif;
+}

@@ -186,3 +186,25 @@
 }
 
 .vacio { padding: 34px 0; text-align: center; color: var(--admin-muted); font-size: 13.5px; }
+
+@media (max-width: 600px) {
+  .grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+
+/* ===== MISMO DISEÑO DEL RESTO DE XCHANGO ===== */
+/* tarjetas blancas con borde suave, esquinas redondas y sombra */
+.panel, .estado {
+  background: #fffdf9;
+  border: 1px solid rgba(146, 116, 80, 0.18);
+  border-radius: 18px;
+  box-shadow: none;
+}
+
+/* titulos con la letra redonda de xchango */
+h2,
+h3 {
+  font-family: 'Baloo 2', 'Nunito', sans-serif;
+}

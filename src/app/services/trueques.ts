@@ -18,7 +18,7 @@ import { AvisoUbicacion } from '../models/aviso-ubicacion.model';
 
 const CLAVE_SESION = 'xchango_sesion';
 
-const IMAGEN_RESPALDO = 'https://placehold.co/600x450/ece2c9/1f1b16?text=Sin+imagen';
+const IMAGEN_RESPALDO = '/Logo-xchango/sin-foto.svg';
 
 const AVATAR_DEFECTO = '/Logo-xchango/avatar-defecto.png';
 
@@ -169,6 +169,19 @@ export class TruequesService {
     this.listaTrueques.set(privados.trueques);
     this.listaNotificaciones.set(privados.notificaciones);
     this.favoritos.set(privados.favoritos);
+
+    // la lista de usuarios ahora es publica (sin correo, telefono, direccion...)
+    // mis propios datos completos se piden a /auth/perfil y se ponen en mi lugar de la lista
+    const yo: any = await firstValueFrom(this.http.get(API_URL + '/auth/perfil'));
+    const nuevaLista: Usuario[] = [];
+    for (const u of this.listaUsuarios()) {
+      if (u.id === yo.id) {
+        nuevaLista.push(yo);
+      } else {
+        nuevaLista.push(u);
+      }
+    }
+    this.listaUsuarios.set(nuevaLista);
   }
 
   private leerSesion(): string | null {
@@ -370,10 +383,14 @@ export class TruequesService {
       }
 
       vista.autor = 'Usuario desconocido';
+      vista.autorVerificado = false;
       vista.avatar = AVATAR_DEFECTO;
       vista.telefono = '';
       if (autor) {
         vista.autor = nombreCompleto(autor);
+        if (autor.verificacion === 'verificado') {
+          vista.autorVerificado = true;
+        }
         if (autor.avatar) {
           vista.avatar = autor.avatar;
         }
@@ -589,6 +606,10 @@ export class TruequesService {
       const propietario = this.buscarUsuario(t.propietarioId);
 
       vista.solicitanteNombre = 'Usuario desconocido';
+      vista.solicitanteVerificado = false;
+      if (solicitante && solicitante.verificacion === 'verificado') {
+        vista.solicitanteVerificado = true;
+      }
       vista.solicitanteAvatar = AVATAR_DEFECTO;
       vista.solicitanteTelefono = '';
       if (solicitante) {
@@ -602,6 +623,10 @@ export class TruequesService {
       }
 
       vista.propietarioNombre = 'Usuario desconocido';
+      vista.propietarioVerificado = false;
+      if (propietario && propietario.verificacion === 'verificado') {
+        vista.propietarioVerificado = true;
+      }
       vista.propietarioAvatar = AVATAR_DEFECTO;
       vista.propietarioTelefono = '';
       if (propietario) {
@@ -672,8 +697,45 @@ export class TruequesService {
     }
   }
 
-  async aceptarTrueque(truequeId: string): Promise<void> {
-    await this.accionTrueque(truequeId, 'aceptar', {});
+  // devuelve null si se acepto, o el mensaje del MID (ej: ya hay otra aceptada)
+  async aceptarTrueque(truequeId: string): Promise<string | null> {
+    try {
+      const actualizado: any = await firstValueFrom(
+        this.http.patch(API_URL + '/trueques/' + truequeId + '/aceptar', {}),
+      );
+      this.cambiarTrueque(truequeId, actualizado);
+      return null;
+    } catch (e) {
+      this.refrescar();
+      return mensajeDeError(e);
+    }
+  }
+
+  // cancelar un trueque aceptado que no se va a dar (deja libre la publicacion)
+  async cancelarTrueque(truequeId: string): Promise<string | null> {
+    try {
+      const actualizado: any = await firstValueFrom(
+        this.http.patch(API_URL + '/trueques/' + truequeId + '/cancelar', {}),
+      );
+      this.cambiarTrueque(truequeId, actualizado);
+      this.refrescar();
+      return null;
+    } catch (e) {
+      return mensajeDeError(e);
+    }
+  }
+
+  // cambia un trueque de la lista por el que mando el MID
+  private cambiarTrueque(truequeId: string, actualizado: Trueque): void {
+    const nuevaLista: Trueque[] = [];
+    for (const t of this.listaTrueques()) {
+      if (t.id === truequeId) {
+        nuevaLista.push(actualizado);
+      } else {
+        nuevaLista.push(t);
+      }
+    }
+    this.listaTrueques.set(nuevaLista);
   }
 
   async rechazarTrueque(truequeId: string): Promise<void> {
@@ -807,12 +869,16 @@ export class TruequesService {
 
   // whatsapp: XchanGo no tiene chat interno
 
-  enlaceWhatsApp(publicacion: PublicacionVista): string | null {
-    if (!publicacion.telefono) {
-      return null;
-    }
+  // el telefono ya no viene en la lista de usuarios.
+  // Al dar clic se pide al MID (con sesion) y solo si corresponde:
+  //  - publicacion activa que no es mia: /publicaciones/:id/contacto
+  //  - trueque aceptado o completado donde participo: /trueques/:id/contacto
+  // la ventana se abre antes de pedir el numero, porque el navegador bloquea
+  // las ventanas que se abren despues de esperar una respuesta
+
+  async abrirWhatsAppPublicacion(publicacion: PublicacionVista): Promise<string | null> {
     if (publicacion.usuarioId === this.usuarioActualId()) {
-      return null;
+      return 'Esta publicación es tuya.';
     }
 
     let yo = 'un usuario de XchanGo';
@@ -826,36 +892,50 @@ export class TruequesService {
       'Vi tu publicación "' + publicacion.titulo + '" en XchanGo y quiero proponerte un trueque. ' +
       'Tú buscas: ' + publicacion.buscas + '. ¿Lo hablamos?';
 
-    return this.armarEnlace(publicacion.telefono, texto);
+    return this.abrirConContacto('/publicaciones/' + publicacion.id + '/contacto', texto);
   }
 
-  enlaceWhatsAppTrueque(t: TruequeVista): string | null {
+  async abrirWhatsAppTrueque(t: TruequeVista): Promise<string | null> {
     // si yo soy el dueño le escribo al que pidio, si no al dueño
-    let telefono = t.propietarioTelefono;
     let destino = t.propietarioNombre;
     if (t.propietarioId === this.usuarioActualId()) {
-      telefono = t.solicitanteTelefono;
       destino = t.solicitanteNombre;
-    }
-
-    if (!telefono) {
-      return null;
     }
 
     const texto =
       'Hola ' + destino + ', te escribo desde XchanGo por el trueque de "' +
       t.publicacionTitulo + '". Ofrezco: ' + t.ofrece + '.';
 
-    return this.armarEnlace(telefono, texto);
+    return this.abrirConContacto('/trueques/' + t.id + '/contacto', texto);
   }
 
-  abrirWhatsApp(enlace: string | null): void {
-    if (enlace) {
-      window.open(enlace, '_blank');
+  // devuelve null si abrio WhatsApp, o el mensaje de error
+  private async abrirConContacto(ruta: string, texto: string): Promise<string | null> {
+    const ventana = window.open('', '_blank');
+    try {
+      const contacto: any = await firstValueFrom(this.http.get(API_URL + ruta));
+      if (!contacto.telefono) {
+        if (ventana) {
+          ventana.close();
+        }
+        return 'Esta persona no tiene un celular registrado.';
+      }
+      const enlace = this.armarEnlace(contacto.telefono, texto);
+      if (ventana) {
+        ventana.location.href = enlace;
+      } else {
+        window.location.href = enlace;
+      }
+      return null;
+    } catch (e) {
+      if (ventana) {
+        ventana.close();
+      }
+      return mensajeDeError(e);
     }
   }
 
-  // le pone el indicativo de Colombia al numero
+  // crea enlace 
   private armarEnlace(telefono: string, texto: string): string {
     let numero = telefono.replace(/\D/g, '');
     if (!numero.startsWith('57')) {

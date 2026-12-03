@@ -1,3 +1,5 @@
+import { FondoLoginComponent } from '../../components/fondo-login/fondo-login';
+import { FondoHomeComponent } from '../../components/fondo-home/fondo-home';
 import { Component, computed, inject, input, output, OnInit, signal } from '@angular/core';
 import { ActivatedRoute, RouterLink } from '@angular/router';
 import { CommonModule } from '@angular/common';
@@ -22,7 +24,7 @@ interface SeccionLegal {
 @Component({
   selector: 'app-legal-info',
   standalone: true,
-  imports: [CommonModule, RouterLink],
+  imports: [FondoLoginComponent, FondoHomeComponent, CommonModule, RouterLink],
   templateUrl: './legal-info.html',
   styleUrls: ['./legal-info.css'],
 })

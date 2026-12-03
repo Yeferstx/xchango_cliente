@@ -184,3 +184,19 @@
   .grid-charts--secundaria,
   .grid-inferior { grid-template-columns: 1fr; }
 }
+
+
+/* ===== MISMO DISEÑO DEL RESTO DE XCHANGO ===== */
+/* tarjetas blancas con borde suave, esquinas redondas y sombra */
+.panel {
+  background: #fffdf9;
+  border: 1px solid rgba(146, 116, 80, 0.18);
+  border-radius: 18px;
+  box-shadow: none;
+}
+
+/* titulos con la letra redonda de xchango */
+h2,
+h3 {
+  font-family: 'Baloo 2', 'Nunito', sans-serif;
+}

@@ -3,20 +3,20 @@
   --admin-bg: var(--color-background);
   --admin-surface: var(--color-surface);
   --admin-surface-2: var(--color-surface-raised);
-  --admin-border: var(--color-border-solid);
+  --admin-border: rgba(146, 116, 80, 0.16);
   --admin-border-fuerte: var(--color-border-strong);
   --admin-text: var(--color-text);
   --admin-text-2: var(--color-text-secondary);
   --admin-muted: var(--color-text-muted);
-  --admin-accent: var(--color-accent-dark);
+  --admin-accent: #a27d57;
   --admin-accent-claro: var(--color-accent);
   --admin-accent-soft: var(--xg-crema-fuerte);
   --admin-dark: var(--color-text);
   --admin-ok: var(--color-ok);
   --admin-warn: var(--color-warn);
   --admin-danger: var(--color-error);
-  --admin-radius: 10px;
-  --admin-radius-chico: 6px;
+  --admin-radius: 18px;
+  --admin-radius-chico: 12px;
   --admin-sombra: none;
   --admin-fuente-titulo: 'Baloo 2', 'Nunito', sans-serif;
   --admin-fuente-num: 'Nunito', 'Segoe UI', Roboto, sans-serif;
@@ -78,4 +78,132 @@
   }
 
   .shell__contenido { padding: 18px 16px 34px; }
+}
+
+@media (max-width: 900px) {
+  .shell {
+    grid-template-columns: minmax(0, 1fr);
+    min-height: 100dvh;
+  }
+
+  .shell__lateral {
+    max-width: calc(100% - 44px);
+    height: 100dvh;
+    overflow-y: auto;
+  }
+
+  .shell__contenido {
+    min-width: 0;
+  }
+}
+
+@media (max-width: 480px) {
+  .shell__contenido {
+    padding-inline: 12px;
+  }
+}
+
+/* fondo crema liso, como el resto de xchango */
+:host {
+  background: #f4ede2;
+}
+
+/* las 2 columnas (menu + contenido) solo en computador.
+   antes esta regla tambien se aplicaba en celular y el contenido quedaba
+   apretado en una columna de 250 px */
+@media (min-width: 901px) {
+  .shell {
+    grid-template-columns: 250px 1fr;
+  }
+
+  .shell__contenido {
+    padding: 0 28px 32px;
+  }
+}
+
+
+/* ventana de confirmar salida, con el fondo desenfocado (igual a la del usuario) */
+.salida-fondo {
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  background: rgba(40, 30, 20, 0.35);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+}
+
+.salida {
+  width: 100%;
+  max-width: 390px;
+  padding: 28px 26px 22px;
+  border-radius: 24px;
+  background: #fffdf9;
+  text-align: center;
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.2);
+  animation: salida-entrar 0.22s ease;
+}
+
+.salida__icono {
+  width: 56px;
+  height: 56px;
+  margin: 0 auto 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  background: #fbe5e3;
+  color: #b8443a;
+}
+
+.salida h3 {
+  margin: 0 0 6px;
+  font-family: 'Baloo 2', 'Nunito', sans-serif;
+  font-size: 20px;
+  color: #111;
+}
+
+.salida p {
+  margin: 0;
+  color: #847a68;
+  font-size: 14px;
+}
+
+.salida__botones {
+  display: flex;
+  gap: 10px;
+  margin-top: 20px;
+}
+
+.salida__btn {
+  flex: 1;
+  padding: 12px;
+  border: 1px solid rgba(146, 116, 80, 0.3);
+  border-radius: 999px;
+  background: #fff;
+  color: #111;
+  font: inherit;
+  font-weight: 800;
+  cursor: pointer;
+}
+
+.salida__btn--salir {
+  border-color: #b8443a;
+  background: #b8443a;
+  color: #fff;
+}
+
+@keyframes salida-entrar {
+  from {
+    opacity: 0;
+    transform: translateY(12px) scale(0.98);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
 }

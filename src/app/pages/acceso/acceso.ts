@@ -1,3 +1,4 @@
+import { FondoLoginComponent } from '../../components/fondo-login/fondo-login';
 import { LogoXchangoComponent } from '../../components/logo-xchango/logo-xchango';
 import { Component, OnInit, inject, signal } from '@angular/core';
 import { CommonModule } from '@angular/common';
@@ -13,7 +14,7 @@ import { VerificarCodigoComponent } from '../../layout/verificar-codigo/verifica
 @Component({
   selector: 'app-acceso',
   standalone: true,
-  imports: [LogoXchangoComponent, CommonModule, FormsModule, RouterLink, VerificarCodigoComponent],
+  imports: [FondoLoginComponent, LogoXchangoComponent, CommonModule, FormsModule, RouterLink, VerificarCodigoComponent],
   templateUrl: './acceso.html',
   styleUrl: './acceso.css',
 })

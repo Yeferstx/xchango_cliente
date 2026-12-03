@@ -131,12 +131,25 @@ export class ModalDetalleTruequeComponent implements OnInit {
 
   manejarErrorImagen(evento: Event): void {
     const img: any = evento.target;
-    img.src = 'https://placehold.co/600x450/ece2c9/1f1b16?text=Sin+imagen';
+    img.src = '/Logo-xchango/sin-foto.svg';
   }
 
   // texto que el usuario ofrece a cambio (HU42)
   ofrezco = '';
   mensaje = '';
+
+  // con sesion pero sin verificar: no puede mandar solicitudes
+  get sinVerificar(): boolean {
+    const usuario = this.truequesService.usuarioActual();
+    if (usuario && usuario.verificacion !== 'verificado') {
+      return true;
+    }
+    return false;
+  }
+
+  irAVerificar(): void {
+    this.router.navigate(['/perfil/verificacion']);
+  }
 
   get esMia(): boolean {
     const t = this.trueque;
@@ -207,20 +220,23 @@ export class ModalDetalleTruequeComponent implements OnInit {
     return this.truequesService.claseBadge(tipo);
   }
 
-  // abre WhatsApp con el dueño. XchanGo no tiene chat interno
-  contactarPorWhatsApp(): void {
+  // abre WhatsApp con el dueño. 
+  async contactarPorWhatsApp(): Promise<void> {
     const t = this.trueque;
     if (!t) {
       return;
     }
-    const enlace = this.truequesService.enlaceWhatsApp(t);
-    if (enlace) {
-      window.open(enlace, '_blank');
-    } else {
+    if (t.usuarioId === this.truequesService.usuarioActualId()) {
       // es tu propia publicacion: no tiene sentido escribirte a ti mismo
       this.router.navigate(['/mis-publicaciones']);
+      return;
+    }
+    const problema = await this.truequesService.abrirWhatsAppPublicacion(t);
+    if (problema) {
+      this.mensaje = problema;
     }
   }
+
 
   get imagenes(): string[] {
     if (!this.trueque) {

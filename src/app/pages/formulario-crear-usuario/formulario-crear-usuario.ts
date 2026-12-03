@@ -1,3 +1,5 @@
+import { revisarNombre, revisarTexto, revisarBarrio, soloLetras, soloNumeros } from '../../shared/validaciones';
+import { FondoLoginComponent } from '../../components/fondo-login/fondo-login';
 import { LegalInfo } from '../legal-info/legal-info';
 import { LogoXchangoComponent } from '../../components/logo-xchango/logo-xchango';
 import { limpiarCelular, MENSAJE_CELULAR } from '../../shared/celular';
@@ -27,7 +29,7 @@ interface RegistroUsuario {
 @Component({
   selector: "formulario-crear-usuario",
   standalone: true,
-  imports: [LegalInfo, LogoXchangoComponent, CommonModule, FormsModule, VerificarCodigoComponent, RouterLink],
+  imports: [FondoLoginComponent, LegalInfo, LogoXchangoComponent, CommonModule, FormsModule, VerificarCodigoComponent, RouterLink],
   templateUrl: "./formulario-crear-usuario.html",
   styleUrls: ["./formulario-crear-usuario.css"],
 })
@@ -63,7 +65,7 @@ export class formulario_crear_usuarioComponent {
     ciudad: "Yopal",
     barrio: "",
     email: "",
-    telefono: "+57 ",
+    telefono: "",
   };
 
   municipios = MUNICIPIOS_CASANARE;
@@ -232,6 +234,32 @@ export class formulario_crear_usuarioComponent {
   }
 
   // paso 3: formulario completo, ya se registra de verdad
+
+  // ESCRIBIR SOLO LO QUE VA EN CADA CAMPO
+  // se limpia lo que escribe en el mismo momento (no deja poner letras en el celular, etc)
+
+  escribirLetras(evento: any, campo: string): void {
+    const limpio = soloLetras(evento.target.value);
+    evento.target.value = limpio;
+    if (campo === 'nombres') {
+      this.modelo.nombres = limpio;
+    } else {
+      this.modelo.apellidos = limpio;
+    }
+  }
+
+  escribirCelular(evento: any): void {
+    const limpio = soloNumeros(evento.target.value, 10);
+    evento.target.value = limpio;
+    this.modelo.telefono = limpio;
+  }
+
+  escribirDocumento(evento: any): void {
+    const limpio = soloNumeros(evento.target.value, 10);
+    evento.target.value = limpio;
+    this.numeroDocumento = limpio;
+  }
+
   async enviarFormulario(): Promise<void> {
     this.errorRegistro = "";
 
@@ -240,12 +268,12 @@ export class formulario_crear_usuarioComponent {
     const direccion = this.modelo.direccion.trim();
     const barrio = this.modelo.barrio.trim();
 
-    if (!nombre) {
-      this.errorRegistro = "Escribe tu nombre.";
-      return;
+    let problema = revisarNombre(nombre, "El nombre");
+    if (!problema) {
+      problema = revisarNombre(apellido, "El apellido");
     }
-    if (!apellido) {
-      this.errorRegistro = "Escribe tu apellido.";
+    if (problema) {
+      this.errorRegistro = problema;
       return;
     }
     if (!this.modelo.fechaNacimiento) {
@@ -256,12 +284,19 @@ export class formulario_crear_usuarioComponent {
       this.errorRegistro = "Debes ser mayor de 18 años para registrarte.";
       return;
     }
-    if (!direccion) {
-      this.errorRegistro = "Escribe tu dirección.";
+    problema = revisarTexto(direccion, "La dirección", 5, 150);
+    if (!problema) {
+      problema = revisarBarrio(barrio);
+    }
+    if (problema) {
+      this.errorRegistro = problema;
       return;
     }
-    if (!barrio) {
-      this.errorRegistro = "Escribe tu barrio.";
+
+    // la cedula tiene entre 6 y 10 numeros
+    const largoDocumento = this.numeroDocumento.trim().length;
+    if (largoDocumento > 0 && (largoDocumento < 6 || largoDocumento > 10)) {
+      this.errorRegistro = "El número de documento debe tener entre 6 y 10 números.";
       return;
     }
 
