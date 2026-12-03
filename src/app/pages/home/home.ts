@@ -94,7 +94,7 @@ export class HomeComponent implements OnInit {
     },
     {
       titulo: 'Comunidad activa',
-      descripcion: 'Miles de personas intercambiando cada día.',
+      descripcion: 'Personas de Casanare intercambiando lo que ya no usan.',
       icono: 'users',
     },
     {
@@ -103,8 +103,8 @@ export class HomeComponent implements OnInit {
       icono: 'bolt',
     },
     {
-      titulo: 'Atención 24/7',
-      descripcion: 'Estamos para ayudarte en todo momento.',
+      titulo: 'Reportes y moderación',
+      descripcion: 'Si algo no está bien, lo reportas y un moderador lo revisa.',
       icono: 'chat',
     },
   ];
