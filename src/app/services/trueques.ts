@@ -304,6 +304,15 @@ export class TruequesService {
     }
   }
 
+  // se llama cada 30 segundos desde app.ts
+  // si la cuenta fue suspendida el MID responde error y el interceptor cierra la sesion
+  revisarCuenta(): void {
+    if (!this.usuarioActualId()) {
+      return;
+    }
+    this.http.get(API_URL + '/auth/perfil').subscribe({ error: () => {} });
+  }
+
   cerrarSesion(): void {
     borrarToken();
     this.usuarioActualId.set(null);

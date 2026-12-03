@@ -26,6 +26,21 @@ export class AuthPinService {
     return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(correo.trim());
   }
 
+  // el usuario suspendido le explica a un moderador, devuelve null si salio bien
+  async enviarApelacion(correo: string, explicacion: string): Promise<string | null> {
+    try {
+      await firstValueFrom(
+        this.http.post(API_URL + '/auth/apelacion', {
+          correo: correo.trim().toLowerCase(),
+          explicacion: explicacion.trim(),
+        }),
+      );
+      return null;
+    } catch (e) {
+      return mensajeDeError(e);
+    }
+  }
+
   // devuelve null si salio bien, o el mensaje de error
   async enviarPin(correo: string, modo: string = ''): Promise<string | null> {
     const limpio = correo.trim().toLowerCase();
