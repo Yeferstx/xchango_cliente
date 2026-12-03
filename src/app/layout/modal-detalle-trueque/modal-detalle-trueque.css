@@ -794,6 +794,9 @@ svg {
 .reporte {
   width: 100%;
   max-width: 380px;
+  /* si la pantalla es bajita se puede bajar dentro de la ventanita */
+  max-height: 100%;
+  overflow-y: auto;
   padding: 22px;
   border-radius: 22px;
   background: #fffdf8;
@@ -868,6 +871,34 @@ svg {
   border-color: #b8916a;
   background: rgba(184, 145, 106, 0.14);
   font-weight: 700;
+}
+
+.reporte__explicacion {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin-top: 12px;
+  font-size: 0.85rem;
+  color: #3d362d;
+}
+
+.reporte__explicacion textarea {
+  width: 100%;
+  padding: 10px 12px;
+  border: 1px solid rgba(146, 116, 80, 0.3);
+  border-radius: 12px;
+  font: inherit;
+  resize: none;
+}
+
+.reporte__explicacion textarea:focus {
+  outline: none;
+  border-color: #b8916a;
+}
+
+.reporte__explicacion small {
+  align-self: flex-end;
+  color: #847a68;
 }
 
 .reporte__error {

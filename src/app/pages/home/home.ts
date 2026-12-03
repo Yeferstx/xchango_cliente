@@ -3,7 +3,7 @@ import { CommonModule } from '@angular/common';
 import { MUNICIPIOS_CASANARE } from '../../shared/municipios-casanare';
 import { AvisoUbicacion } from '../../models/aviso-ubicacion.model';
 import { ModalDetalleTruequeComponent } from '../../layout/modal-detalle-trueque/modal-detalle-trueque';
-import { Component, OnInit, HostListener, Input, signal } from '@angular/core';
+import { Component, OnInit, OnDestroy, HostListener, Input, signal } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { ActivatedRoute, Router, RouterLink } from '@angular/router';
 import { Categoria } from '../../models/categoria.model';
@@ -27,7 +27,7 @@ const TIPO_POR_FILTRO: any = {
   templateUrl: './home.html',
   styleUrl: './home.css',
 })
-export class HomeComponent implements OnInit {
+export class HomeComponent implements OnInit, OnDestroy {
   busqueda = '';
   filtroActivo: FiltroTrueque = 'bienes';
   categoriaSeleccionada = 'todos';
@@ -428,5 +428,13 @@ export class HomeComponent implements OnInit {
   cerrarDetalle(): void {
     this.detalleAbierto = null;
     document.body.style.overflow = '';
+  }
+
+  // si se va a otra pantalla con el detalle abierto (ej. verificar cuenta)
+  // se vuelve a dejar bajar, si no la otra pantalla queda sin scroll
+  ngOnDestroy(): void {
+    if (this.detalleAbierto) {
+      document.body.style.overflow = '';
+    }
   }
 }

@@ -182,6 +182,8 @@ export class ModalDetalleTruequeComponent implements OnInit {
   ];
   reportando = false;
   motivoReporte = '';
+  // lo que escribe si elige 'Otro motivo'
+  explicacionReporte = '';
 
   // la misma gravedad que le pone el MID a cada motivo
   gravedadMotivo(motivo: string): string {
@@ -210,7 +212,18 @@ export class ModalDetalleTruequeComponent implements OnInit {
       return;
     }
 
-    const error = await this.truequesService.reportarPublicacion(t.id, this.motivoReporte);
+    // si es otro motivo tiene que explicar el porque
+    let motivo = this.motivoReporte;
+    if (this.motivoReporte === 'Otro motivo') {
+      const explicacion = this.explicacionReporte.trim();
+      if (explicacion.length < 5) {
+        this.mensajeReporte = 'Explica por qué reportas la publicación.';
+        return;
+      }
+      motivo = 'Otro motivo: ' + explicacion;
+    }
+
+    const error = await this.truequesService.reportarPublicacion(t.id, motivo);
     if (error) {
       this.mensajeReporte = error;
       return;
@@ -219,6 +232,7 @@ export class ModalDetalleTruequeComponent implements OnInit {
     this.mensajeReporte = 'Gracias, recibimos tu reporte con gravedad ' + this.gravedadMotivo(this.motivoReporte) + '. Un administrador lo va a revisar.';
     this.reportando = false;
     this.motivoReporte = '';
+    this.explicacionReporte = '';
   }
 
   irAEditar(): void {

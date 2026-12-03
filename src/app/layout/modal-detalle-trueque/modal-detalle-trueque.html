@@ -197,6 +197,18 @@
                 </button>
               </div>
 
+              <!-- si elige otro motivo explica el porque -->
+              <label class="reporte__explicacion" *ngIf="motivoReporte === 'Otro motivo'">
+                <span>¿Por qué la reportas?</span>
+                <textarea
+                  rows="3"
+                  maxlength="100"
+                  placeholder="Cuéntanos qué problema tiene la publicación"
+                  [(ngModel)]="explicacionReporte"
+                ></textarea>
+                <small>{{ explicacionReporte.length }}/100</small>
+              </label>
+
               <p class="reporte__error" *ngIf="mensajeReporte">{{ mensajeReporte }}</p>
 
               <div class="reporte__botones">
