@@ -321,3 +321,11 @@
     min-height: 44px;
   }
 }
+
+/* el que propuso dice si el trueque salio bien o mal */
+.mt__respuesta { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+.mt__problema { display: flex; flex-direction: column; gap: 6px; width: 100%; }
+.mt__problema textarea { width: 100%; padding: 10px 12px; border: 1px solid #ded1b3; border-radius: 12px; font: inherit; resize: none; }
+.mt__problema textarea:focus { outline: none; border-color: #a27d57; }
+.mt__problema small { align-self: flex-end; color: #847a68; }
+.mt__error { margin: 0; color: #c0392b; font-size: .85rem; }

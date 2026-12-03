@@ -734,6 +734,19 @@ export class TruequesService {
     }
   }
 
+  // el que propuso avisa que algo salio mal, le llega a los moderadores
+  async reportarProblemaTrueque(truequeId: string, detalle: string): Promise<string | null> {
+    try {
+      const actualizado: any = await firstValueFrom(
+        this.http.patch(API_URL + '/trueques/' + truequeId + '/problema', { detalle: detalle.trim() }),
+      );
+      this.cambiarTrueque(truequeId, actualizado);
+      return null;
+    } catch (e) {
+      return mensajeDeError(e);
+    }
+  }
+
   // cambia un trueque de la lista por el que mando el MID
   private cambiarTrueque(truequeId: string, actualizado: Trueque): void {
     const nuevaLista: Trueque[] = [];
@@ -751,7 +764,7 @@ export class TruequesService {
     await this.accionTrueque(truequeId, 'rechazar', {});
   }
 
-  // cada parte confirma, cuando confirman las dos queda completado
+  // el dueño finaliza el trueque, y el que propuso dice que todo salio bien
   async confirmarTrueque(truequeId: string): Promise<void> {
     const actualizado = await this.accionTrueque(truequeId, 'confirmar', {});
 
