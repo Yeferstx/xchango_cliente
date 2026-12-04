@@ -76,6 +76,7 @@ export class LegalInfo implements OnInit {
           lista: [
             'Solo pueden registrarse personas mayores de 18 años.',
             'Los datos del registro (nombre, correo, teléfono de WhatsApp, municipio y fecha de nacimiento) deben ser reales y estar actualizados.',
+            'Al publicar aceptas que las personas con sesión iniciada te escriban por WhatsApp al número de tu perfil para proponerte un trueque.',
             'Para entrar no se usa contraseña: XchanGo envía un código PIN a tu correo. No compartas ese código con nadie; quien lo tenga puede entrar a tu cuenta.',
             'Cada persona puede tener una sola cuenta y es responsable de lo que se haga con ella.',
           ],
@@ -184,7 +185,7 @@ export class LegalInfo implements OnInit {
           lista: [
             'Para que puedas entrar con el PIN y usar tu cuenta.',
             'Para mostrar tus publicaciones y tu perfil público (nombre, municipio, foto y calificaciones). Tu correo, dirección y fecha de nacimiento no se muestran.',
-            'Tu número de WhatsApp solo se usa para que la otra persona te escriba cuando hay un trueque.',
+            'Tu número de WhatsApp no aparece escrito en la página, pero cuando publicas algo cualquier persona con sesión iniciada puede escribirte por WhatsApp desde tu publicación con el botón de contacto. Si un trueque es aceptado, las dos personas también pueden escribirse desde "Mis trueques". Si no quieres que te escriban, pausa o elimina tus publicaciones.',
             'Tu documento solo lo ven los moderadores para verificar la cuenta.',
             'Para revisar reportes y mantener la seguridad de la comunidad.',
           ],
