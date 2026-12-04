@@ -1,6 +1,7 @@
 import { BarraUsuarioComponent } from '../../components/barra-usuario/barra-usuario';
 import { FondoHomeComponent } from '../../components/fondo-home/fondo-home';
 import { Component, OnInit, computed, inject, signal } from '@angular/core';
+import { FormsModule } from '@angular/forms';
 import { CommonModule } from '@angular/common';
 import { ActivatedRoute, RouterLink } from '@angular/router';
 
@@ -14,7 +15,7 @@ type Pestana = 'recibidos' | 'enviados';
 @Component({
   selector: 'app-mis-trueques',
   standalone: true,
-  imports: [BarraUsuarioComponent, FondoHomeComponent, CommonModule, RouterLink],
+  imports: [BarraUsuarioComponent, FondoHomeComponent, CommonModule, RouterLink, FormsModule],
   templateUrl: './mis_trueques.html',
   styleUrl: './mis_trueques.css',
 })
@@ -115,16 +116,56 @@ export class MisTruequesComponent implements OnInit {
     return this.srv.miCalificacion(t);
   }
 
-  // true si ya confirme mi parte y falta la contraparte
-  esperandoContraparte(t: TruequeVista): boolean {
-    const yo = this.srv.usuarioActualId();
-    if (t.estado !== 'aceptado') {
+  // el dueño de la publicacion es el que finaliza el trueque
+  soyDueno(t: TruequeVista): boolean {
+    return t.propietarioId === this.srv.usuarioActualId();
+  }
+
+  // si pasaron 7 dias y el dueño no finaliza, el otro puede avisar un problema
+  pasaronSieteDias(t: TruequeVista): boolean {
+    const inicio = new Date(t.fechaSolicitud).getTime();
+    const sieteDias = 7 * 24 * 60 * 60 * 1000;
+    return Date.now() - inicio >= sieteDias;
+  }
+
+  // el que propuso puede decir si salio bien o mal
+  puedeResponder(t: TruequeVista): boolean {
+    if (this.soyDueno(t) || t.confirmadoSolicitante) {
       return false;
     }
-    if (t.solicitanteId === yo) {
-      return t.confirmadoSolicitante;
+    if (t.estado === 'completado') {
+      return true;
     }
-    return t.confirmadoPropietario;
+    return t.estado === 'aceptado' && this.pasaronSieteDias(t);
+  }
+
+  // ventanita para contar el problema
+  problemaAbierto = signal<string | null>(null);
+  detalleProblema = '';
+  errorProblema = signal('');
+
+  abrirProblema(t: TruequeVista): void {
+    this.problemaAbierto.set(t.id);
+    this.detalleProblema = '';
+    this.errorProblema.set('');
+  }
+
+  cerrarProblema(): void {
+    this.problemaAbierto.set(null);
+  }
+
+  async enviarProblema(t: TruequeVista): Promise<void> {
+    if (this.detalleProblema.trim().length < 10) {
+      this.errorProblema.set('Cuéntale al moderador un poco más de lo que pasó.');
+      return;
+    }
+    const problema = await this.srv.reportarProblemaTrueque(t.id, this.detalleProblema);
+    if (problema) {
+      this.errorProblema.set(problema);
+      return;
+    }
+    this.problemaAbierto.set(null);
+    this.aviso.set('Le avisamos a un moderador. Va a revisar lo que pasó con este trueque.');
   }
 
   async contactar(t: TruequeVista): Promise<void> {
@@ -150,5 +191,10 @@ export class MisTruequesComponent implements OnInit {
       return 'chip chip--rechazado';
     }
     return 'chip chip--' + estado;
+  }
+
+  // con esto Angular no vuelve a dibujar todo cuando la lista se actualiza sola (evita el parpadeo)
+  trackPorId(_indice: number, item: any): string {
+    return item.id;
   }
 }

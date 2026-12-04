@@ -5,7 +5,7 @@
 
   <app-logo-xchango class="ac__marca" tamano="md" enlace="/login" *ngIf="!mostrarVerificacion()"></app-logo-xchango>
 
-  <form class="ac__card tarjeta-central" (ngSubmit)="entrar()" *ngIf="!mostrarVerificacion()">
+  <form class="ac__card tarjeta-central" [class.ac__card--suspendida]="suspendida()" (ngSubmit)="entrar()" *ngIf="!mostrarVerificacion()">
     <a class="enlace-volver" routerLink="/login"><span aria-hidden="true">&#8592;</span> Volver al inicio</a>
     <span class="ac__etiqueta"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M18 11V6a2 2 0 0 0-4 0v5"/><path d="M14 10V4a2 2 0 0 0-4 0v2"/><path d="M10 10.5V6a2 2 0 0 0-4 0v8"/><path d="M18 8a2 2 0 1 1 4 0v6a8 8 0 0 1-8 8h-2c-2.8 0-4.5-.86-5.99-2.34l-3.6-3.6a2 2 0 0 1 2.83-2.82L7 15"/></svg> Bienvenido de nuevo</span>
     <h1 class="ac__title">Entrar a XchanGo</h1>
@@ -13,11 +13,43 @@
 
     <label class="ac__label" for="ac-email">Correo</label>
     <input id="ac-email" class="ac__input" type="email" name="email"
-      placeholder="tucorreo@mail.com" [(ngModel)]="email" required />
+      placeholder="tucorreo@mail.com" [(ngModel)]="email" (ngModelChange)="cambioCorreo()" required />
+
+    <p class="ac__error" *ngIf="sacadoPorSuspension && !suspendida()">
+      Se cerró tu sesión porque tu cuenta fue suspendida. Escribe tu correo para hablar con un moderador.
+    </p>
 
     <p class="ac__error" *ngIf="error()">{{ error() }}</p>
 
-    <button class="ac__btn" type="submit">Continuar</button>
+    <!-- cuenta suspendida: puede explicarle a un moderador -->
+    <div class="ac__suspendida" *ngIf="suspendida()">
+      <p class="ac__suspendida-titulo">Tu cuenta está suspendida</p>
+      <p class="ac__suspendida-motivo" *ngIf="auth.motivoSuspension()">
+        <strong>Motivo:</strong> {{ auth.motivoSuspension() }}
+      </p>
+      <p class="ac__suspendida-texto">
+        No puedes entrar mientras esté suspendida. Si crees que es un error, cuéntale a un moderador qué pasó y revisará tu caso.
+      </p>
+
+      <ng-container *ngIf="!apelacionEnviada()">
+        <label class="ac__label" for="ac-explicacion">Hablar con un moderador</label>
+        <textarea id="ac-explicacion" class="ac__input ac__textarea" name="explicacion" rows="3" maxlength="150"
+          placeholder="Explica por qué deberían quitarte la suspensión" [(ngModel)]="explicacion"></textarea>
+        <small class="ac__contador">{{ explicacion.length }}/150</small>
+
+        <p class="ac__error" *ngIf="errorApelacion()">{{ errorApelacion() }}</p>
+
+        <button class="ac__btn" type="button" (click)="enviarApelacion()" [disabled]="enviandoApelacion()">
+          {{ enviandoApelacion() ? 'Enviando...' : 'Enviar al moderador' }}
+        </button>
+      </ng-container>
+
+      <p class="ac__ok" *ngIf="apelacionEnviada()">
+        Listo, tu explicación le llegó a un moderador. Si te quitan la suspensión te llegará un aviso y podrás entrar otra vez.
+      </p>
+    </div>
+
+    <button class="ac__btn" type="submit" *ngIf="!suspendida()">Continuar</button>
 
     <p class="ac__foot">
       ¿No tienes cuenta? <a routerLink="/formulario">Regístrate</a>

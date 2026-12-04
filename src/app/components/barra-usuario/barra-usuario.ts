@@ -25,6 +25,11 @@ export class BarraUsuarioComponent {
     return '/Logo-xchango/avatar-defecto.png';
   }
 
+  // true mientras se ve el aviso de una notificacion nueva
+  get hayNueva(): boolean {
+    return this.servicio.notificacionNueva() !== null;
+  }
+
   get notificaciones(): number {
     return this.servicio.notificacionesSinLeer();
   }

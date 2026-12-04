@@ -25,13 +25,6 @@ export class Administracion implements OnInit {
   resumen = this.metricasSrv.resumen;
   alertas = this.alertasSrv.alertas;
 
-  // usuarios "conectados": los activos con mayor nivel de actividad
-  conectados = computed(() =>
-    this.usuariosSrv.usuarios()
-      .filter(u => u.estado === 'activo' && u.nivelActividad !== 'bajo')
-      .slice(0, 6)
-  );
-
   publicacionesRecientes = computed(() => this.publicacionesSrv.reportadas().slice(0, 5));
   acciones = computed(() => this.historialSrv.recientes(6));
 
@@ -48,13 +41,6 @@ export class Administracion implements OnInit {
     }
     return { nivel: 'ok', texto: 'Operativo', detalle: 'Todos los servicios funcionan correctamente.' };
   });
-
-  servicios = [
-    { nombre: 'API de publicaciones', estado: 'activo', detalle: 'Latencia 82 ms' },
-    { nombre: 'Base de datos', estado: 'activo', detalle: 'Conexiones 24/100' },
-    { nombre: 'Servicio de imágenes', estado: 'activo', detalle: 'Almacenamiento 41%' },
-    { nombre: 'Notificaciones', estado: 'activo', detalle: 'Cola vacía' },
-  ];
 
   ngOnInit(): void {
     this.metricasSrv.cargar();

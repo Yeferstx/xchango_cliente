@@ -18,12 +18,30 @@ export class AuthPinService {
 
   segundosParaReenviar = signal(0);
 
+  // si la cuenta esta suspendida el MID manda el motivo
+  motivoSuspension = signal('');
+
   puedeReenviar = computed(() => this.segundosParaReenviar() === 0);
 
   private cuentaRegresiva: any = null;
 
   esCorreoValido(correo: string): boolean {
     return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(correo.trim());
+  }
+
+  // el usuario suspendido le explica a un moderador, devuelve null si salio bien
+  async enviarApelacion(correo: string, explicacion: string): Promise<string | null> {
+    try {
+      await firstValueFrom(
+        this.http.post(API_URL + '/auth/apelacion', {
+          correo: correo.trim().toLowerCase(),
+          explicacion: explicacion.trim(),
+        }),
+      );
+      return null;
+    } catch (e) {
+      return mensajeDeError(e);
+    }
   }
 
   // devuelve null si salio bien, o el mensaje de error
@@ -45,7 +63,11 @@ export class AuthPinService {
       this.requiereRegistro.set(respuesta.requiereRegistro);
       this.arrancarEspera();
       return null;
-    } catch (e) {
+    } catch (e: any) {
+      this.motivoSuspension.set('');
+      if (e && e.error && e.error.motivo) {
+        this.motivoSuspension.set(e.error.motivo);
+      }
       return mensajeDeError(e);
     }
   }

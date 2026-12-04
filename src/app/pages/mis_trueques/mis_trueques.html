@@ -72,7 +72,7 @@
 
     <!-- lista de trueques -->
     <ul class="mt__list">
-      <li *ngFor="let t of listado()"
+      <li *ngFor="let t of listado(); trackBy: trackPorId"
         [class]="'mt__card mt__card--' + t.estado"
         [class.mt__card--destacada]="destacado() === t.id" [attr.tabindex]="destacado() === t.id ? -1 : null">
 
@@ -105,14 +105,15 @@
           <!-- lo que se cambia por lo que -->
           <div class="mt__deal">
             <div class="mt__lado">
-              <small>Ofrece</small>
+              <!-- ofrece: el que propuso el trueque. busca: el dueño de la publicacion -->
+              <small>{{ t.solicitanteNombre }} ofrece</small>
               <strong>{{ t.ofrece }}</strong>
             </div>
             <span class="mt__cambio">
               <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 3 4 7l4 4"/><path d="M4 7h16"/><path d="m16 21 4-4-4-4"/><path d="M20 17H4"/></svg>
             </span>
             <div class="mt__lado">
-              <small>Busca</small>
+              <small>{{ t.propietarioNombre }} busca</small>
               <strong>{{ t.busca }}</strong>
             </div>
           </div>
@@ -143,18 +144,42 @@
               <button class="mt__btn mt__btn--wa" type="button" (click)="contactar(t)">
                 Negociar por WhatsApp
               </button>
-              <button
-                class="mt__btn mt__btn--oscuro"
-                type="button"
-                [disabled]="esperandoContraparte(t)"
-                (click)="confirmar(t)"
-              >
-                {{ esperandoContraparte(t) ? 'Esperando a la otra parte…' : 'Confirmar trueque' }}
+              <!-- solo el dueño de la publicacion finaliza el trueque -->
+              <button *ngIf="soyDueno(t)" class="mt__btn mt__btn--oscuro" type="button" (click)="confirmar(t)">
+                Finalizar trueque
               </button>
+              <span class="mt__note" *ngIf="!soyDueno(t)">
+                <span class="mt__reloj"></span> El dueño lo marca como finalizado cuando hagan el intercambio.
+              </span>
               <button class="mt__btn mt__btn--no" type="button" (click)="cancelar(t)">
                 Cancelar trueque
               </button>
             </ng-container>
+
+            <!-- el que propuso dice si todo salio bien -->
+            <div class="mt__respuesta" *ngIf="puedeResponder(t) && problemaAbierto() !== t.id">
+              <span class="mt__stars-label" *ngIf="t.estado === 'completado'">¿Todo salió bien?</span>
+              <span class="mt__stars-label" *ngIf="t.estado === 'aceptado'">Pasaron 7 días y el dueño no lo finaliza.</span>
+              <button *ngIf="t.estado === 'completado'" class="mt__btn mt__btn--ok" type="button" (click)="confirmar(t)">
+                Sí, todo bien
+              </button>
+              <button class="mt__btn mt__btn--no" type="button" (click)="abrirProblema(t)">
+                Tuve un problema
+              </button>
+            </div>
+
+            <div class="mt__problema" *ngIf="problemaAbierto() === t.id">
+              <label class="mt__stars-label" [for]="'problema-' + t.id">¿Qué pasó con el trueque?</label>
+              <textarea [id]="'problema-' + t.id" rows="3" maxlength="150"
+                placeholder="Ej: no llegó al encuentro o lo que me dio no era lo que publicó"
+                [(ngModel)]="detalleProblema"></textarea>
+              <small>{{ detalleProblema.length }}/150</small>
+              <p class="mt__error" *ngIf="errorProblema()">{{ errorProblema() }}</p>
+              <div class="mt__respuesta">
+                <button class="mt__btn mt__btn--oscuro" type="button" (click)="enviarProblema(t)">Enviar al moderador</button>
+                <button class="mt__btn" type="button" (click)="cerrarProblema()">Cancelar</button>
+              </div>
+            </div>
 
             <div class="mt__stars" *ngIf="t.estado === 'completado'">
               <span class="mt__stars-label">¿Cómo te fue? Califica:</span>

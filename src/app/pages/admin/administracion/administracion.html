@@ -43,7 +43,7 @@
       @if (alertas().length) {
         <ul class="lista">
           @for (a of alertas(); track a.id) {
-            <li class="fila" [class.alerta--leida]="a.leida">
+            <li class="fila" [class.alerta--leida]="a.leida" [class.alerta--suspension]="a.titulo === 'Pide que le quiten la suspensión' && !a.leida">
               <span [class]="'icono-caja icono-caja--' + a.prioridad">
                 <app-icon name="alert" [size]="16" />
               </span>

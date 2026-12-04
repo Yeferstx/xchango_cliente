@@ -575,7 +575,7 @@
 
         @for (
           producto of productosVisibles();
-          track producto.nombre
+          track producto.id
         ) {
 
           <article class="product-card">
@@ -584,19 +584,10 @@
 
               <img
                 [src]="producto.imagen"
-                [class.foto-vertical]="producto.fotoVertical"
                 loading="lazy"
                 decoding="async"
                 [alt]="producto.nombre"
               >
-
-              <!-- credito de la foto (la licencia CC BY-SA pide nombrar al autor) -->
-              @if (producto.fotoVertical) {
-                <small class="creditos-foto">
-                  <a href="https://commons.wikimedia.org/wiki/File:Bajaj_Pulsar_200_ns_grey_and_red.jpg">Sankar 1995</a>
-                  · <a href="https://creativecommons.org/licenses/by-sa/3.0/">CC BY-SA 3.0</a>
-                </small>
-              }
 
               <button
                 class="fav-btn"
@@ -663,6 +654,8 @@
 
           </article>
 
+        } @empty {
+          <p class="sin-productos">Todavía no hay publicaciones.</p>
         }
 
       </div>

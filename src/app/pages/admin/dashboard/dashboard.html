@@ -8,9 +8,9 @@
   <!-- Tarjetas resumen -->
   <section class="grid-stats">
     <app-stat-card etiqueta="Total de usuarios" [valor]="m.usuarios" icono="users" [variacion]="variacion('usuarios')" detalle="vs mes anterior" />
-    <app-stat-card etiqueta="Usuarios activos" [valor]="m.usuariosActivos" icono="activity" tono="ok" detalle="conectados este mes" />
-    <app-stat-card etiqueta="Publicaciones" [valor]="m.publicaciones" icono="package" [variacion]="variacion('publicaciones')" detalle="vs mes anterior" />
-    <app-stat-card etiqueta="Intercambios" [valor]="m.intercambios" icono="swap" [variacion]="variacion('intercambios')" detalle="vs mes anterior" />
+    <app-stat-card etiqueta="Usuarios activos" [valor]="m.usuariosActivos" icono="activity" tono="ok" detalle="con actividad este mes" />
+    <app-stat-card etiqueta="Publicaciones" [valor]="m.publicaciones" icono="package" [variacion]="variacion('publicaciones')" detalle="nuevas este mes vs el anterior" />
+    <app-stat-card etiqueta="Intercambios" [valor]="m.intercambios" icono="swap" [variacion]="variacion('intercambios')" detalle="este mes vs el anterior" />
     <app-stat-card etiqueta="Publicaciones reportadas" [valor]="m.publicacionesReportadas" icono="shield-alert" tono="warn" detalle="pendientes de revisión" />
     <app-stat-card etiqueta="Usuarios suspendidos" [valor]="m.usuariosSuspendidos" icono="ban" tono="danger" detalle="cuentas bloqueadas" />
   </section>
@@ -69,7 +69,7 @@
       @if (alertasActivas().length) {
         <ul class="lista">
           @for (a of alertasActivas(); track a.id) {
-            <li class="item">
+            <li class="item" [class.alerta--suspension]="a.titulo === 'Pide que le quiten la suspensión'">
               <span [class]="'item__icono item__icono--' + a.prioridad">
                 <app-icon name="alert" [size]="16" />
               </span>

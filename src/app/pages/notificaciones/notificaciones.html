@@ -24,7 +24,7 @@
   <ul class="nt__list">
     <li
       class="nt__item"
-      *ngFor="let n of notificaciones()"
+      *ngFor="let n of notificaciones(); trackBy: trackPorId"
       [class.nt__item--nueva]="!n.leida"
       (click)="abrir(n)"
     >

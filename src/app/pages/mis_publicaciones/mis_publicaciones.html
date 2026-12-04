@@ -54,7 +54,7 @@
 
             <!-- Grilla de publicaciones -->
             <div class="grilla" *ngIf="publicacionesFiltradas().length > 0">
-                <article class="pub" *ngFor="let p of publicacionesFiltradas()">
+                <article class="pub" *ngFor="let p of publicacionesFiltradas(); trackBy: trackPorId">
 
                     <div class="pub-imagen">
                         <img [src]="p.imagen" [alt]="p.titulo" loading="lazy" decoding="async" />

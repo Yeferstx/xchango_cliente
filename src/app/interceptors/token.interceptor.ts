@@ -7,6 +7,9 @@ import { API_URL, leerToken } from '../config/api';
 import { AdminsAdminService } from '../services/admin/admins-admin.service';
 import { TruequesService } from '../services/trueques';
 
+// el mismo texto que manda el MID cuando la cuenta esta suspendida
+export const CUENTA_SUSPENDIDA = 'Tu cuenta está suspendida.';
+
 // manda el token en cada peticion al MID y cierra la sesion si vence
 export const tokenInterceptor: HttpInterceptorFn = (req, next) => {
   if (!req.url.startsWith(API_URL)) {
@@ -37,6 +40,17 @@ export const tokenInterceptor: HttpInterceptorFn = (req, next) => {
         } else {
           trueques.cerrarSesion();
         }
+      }
+
+      // si lo suspendieron mientras estaba adentro se le cierra la sesion
+      // y se manda a entrar, donde puede hablar con un moderador
+      let mensaje = '';
+      if (error.error && error.error.mensaje) {
+        mensaje = error.error.mensaje;
+      }
+      if (error.status === 403 && mensaje === CUENTA_SUSPENDIDA && token && !esAdmin) {
+        trueques.cerrarSesion();
+        router.navigate(['/acceso'], { queryParams: { suspendida: 1 } });
       }
       return throwError(() => error);
     }),

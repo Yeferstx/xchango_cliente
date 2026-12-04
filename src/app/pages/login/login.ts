@@ -16,10 +16,10 @@ import { TruequesService } from '../../services/trueques';
 import { PublicacionVista } from '../../models/publicacion.model';
 
 export interface Producto {
+  id: string;
   imagen: string;
   nombre: string;
   ubicacion: string;
-  fotoVertical?: boolean;
 }
 
 @Component({
@@ -31,71 +31,20 @@ export interface Producto {
 })
 export class Login implements OnInit, OnDestroy {
 
-  // productos destacados
+  // productos destacados, son las ultimas publicaciones activas de la base
 
-  productos: Producto[] = [
-    {
-      imagen: 'https://upload.wikimedia.org/wikipedia/commons/thumb/4/4f/Bajaj_Pulsar_200_ns_grey_and_red.jpg/500px-Bajaj_Pulsar_200_ns_grey_and_red.jpg',
-      nombre: 'Bajaj Pulsar NS 200',
-      ubicacion: 'Maní',
-      fotoVertical: true
-    },
-    {
-      imagen: 'https://images.unsplash.com/photo-1516035069371-29a1b244cc32?auto=format&w=800&q=82',
-      nombre: 'Cámara réflex Canon',
-      ubicacion: 'Yopal'
-    },
-    {
-      imagen: 'https://images.unsplash.com/photo-1591342095434-162c707eb0ba?auto=format&w=800&q=82',
-      nombre: 'Guitarra acústica',
-      ubicacion: 'Yopal'
-    },
-    {
-      imagen: 'https://images.unsplash.com/photo-1505740420928-5e560c06d30e?auto=format&w=800&q=82',
-      nombre: 'Audífonos inalámbricos',
-      ubicacion: 'Aguazul'
-    },
-    {
-      imagen: 'https://images.unsplash.com/photo-1517336714731-489689fd1ca8?auto=format&w=800&q=82',
-      nombre: 'Portátil Apple MacBook',
-      ubicacion: 'Yopal'
-    },
-    {
-      imagen: 'https://images.unsplash.com/photo-1485965120184-e220f721d03e?auto=format&w=800&q=82',
-      nombre: 'Bicicleta urbana',
-      ubicacion: 'Maní'
-    },
-    {
-      imagen: 'https://images.unsplash.com/photo-1551028719-00167b16eac5?auto=format&w=800&q=82',
-      nombre: 'Chaqueta de cuero negra',
-      ubicacion: 'Yopal'
-    },
-    {
-      imagen: 'https://images.unsplash.com/photo-1493663284031-b7e3aefcae8e?auto=format&w=800&q=82',
-      nombre: 'Sofá de tela',
-      ubicacion: 'Yopal'
-    },
-    {
-      imagen: 'https://images.unsplash.com/photo-1606813907291-d86efa9b94db?auto=format&w=800&q=82',
-      nombre: 'PlayStation 5',
-      ubicacion: 'Villanueva'
-    },
-    {
-      imagen: 'https://images.unsplash.com/photo-1572635196237-14b3f281503f?auto=format&w=800&q=82',
-      nombre: 'Gafas de sol',
-      ubicacion: 'Aguazul'
-    },
-    {
-      imagen: 'https://images.unsplash.com/photo-1542272604-787c3835535d?auto=format&w=800&q=82',
-      nombre: 'Jean clásico',
-      ubicacion: 'Yopal'
-    },
-    {
-      imagen: 'https://images.unsplash.com/photo-1523381210434-271e8be1f52b?auto=format&w=800&q=82',
-      nombre: 'Camisetas casuales',
-      ubicacion: 'Yopal'
+  productos = computed<Producto[]>(() => {
+    const lista: Producto[] = [];
+    for (const p of this.servicio.publicaciones()) {
+      if (p.estado === 'activa') {
+        lista.push({ id: p.id, imagen: p.imagen, nombre: p.titulo, ubicacion: p.ciudad });
+      }
+      if (lista.length === 12) {
+        break;
+      }
     }
-  ];
+    return lista;
+  });
 
   // configuracion
 
@@ -211,11 +160,16 @@ export class Login implements OnInit, OnDestroy {
 
   productosVisibles = computed<Producto[]>(() => {
 
-    const lista = this.productos;
+    const lista = this.productos();
 
     const posicion = this.inicio();
 
     const resultado: Producto[] = [];
+
+    // si hay pocas publicaciones se muestran todas sin repetir
+    if (lista.length <= this.visibles) {
+      return lista;
+    }
 
     // siempre se muestran 4 productos, al llegar al final se vuelve al inicio
 
@@ -233,7 +187,7 @@ export class Login implements OnInit, OnDestroy {
 
   // punto del carrusel que se pinta (son 4 puntos)
   puntoActivo = computed(() => {
-    const productosPorPunto = Math.ceil(this.productos.length / 4);
+    const productosPorPunto = Math.ceil(this.productos().length / 4);
     let punto = Math.floor(this.inicio() / productosPorPunto);
     if (punto > 3) {
       punto = 3;
@@ -244,6 +198,8 @@ export class Login implements OnInit, OnDestroy {
   // ciclo de vida
 
   ngOnInit(): void {
+
+    this.servicio.cargar();
 
     this.iniciarCarrusel();
 
@@ -306,11 +262,12 @@ export class Login implements OnInit, OnDestroy {
 
   private iniciarCarrusel(): void {
 
-    if (this.productos.length <= this.visibles) {
-      return;
-    }
-
     this.timerCarrusel = setInterval(() => {
+
+      // las publicaciones llegan despues, si son pocas no se mueve
+      if (this.productos().length <= this.visibles) {
+        return;
+      }
 
       if (this.pausado() || this.cambiando()) {
         return;
@@ -336,7 +293,7 @@ export class Login implements OnInit, OnDestroy {
 
   private avanzar(paso: number = 1): void {
 
-    if (this.cambiando()) {
+    if (this.cambiando() || this.productos().length <= this.visibles) {
       return;
     }
 
@@ -350,7 +307,7 @@ export class Login implements OnInit, OnDestroy {
 
       // 2. se avanza un producto, al final vuelve al inicio
 
-      this.inicio.update(valor => (valor + paso + this.productos.length) % this.productos.length);
+      this.inicio.update(valor => (valor + paso + this.productos().length) % this.productos().length);
 
       // 3. vuelven a aparecer
 
