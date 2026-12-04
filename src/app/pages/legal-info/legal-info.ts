@@ -59,7 +59,7 @@ export class LegalInfo implements OnInit {
     {
       id: 'terminos',
       icono: 'doc',
-      etiqueta: 'Legal',
+      etiqueta: 'Términos',
       titulo: 'Términos y condiciones de uso',
       nota: 'Versión vigente: 4 de diciembre de 2026',
       bloques: [
@@ -137,7 +137,7 @@ export class LegalInfo implements OnInit {
     {
       id: 'ayuda',
       icono: 'help',
-      etiqueta: 'Soporte',
+      etiqueta: 'Ayuda',
       titulo: 'Centro de ayuda',
       bloques: [
         {
@@ -173,7 +173,7 @@ export class LegalInfo implements OnInit {
     {
       id: 'privacidad',
       icono: 'shield',
-      etiqueta: 'Confianza',
+      etiqueta: 'Privacidad',
       titulo: 'Política de privacidad y tratamiento de datos',
       bloques: [
         {
