@@ -1,0 +1,15 @@
+@if (servicio.notificacionNueva(); as n) {
+  <div class="aviso-noti" role="status">
+    <button class="aviso-noti__cuerpo" type="button" (click)="verNotificaciones()">
+      <span class="aviso-noti__campana" aria-hidden="true">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/></svg>
+      </span>
+      <span class="aviso-noti__textos">
+        <span class="aviso-noti__etiqueta">Nueva notificación</span>
+        <strong class="aviso-noti__titulo">{{ n.titulo }}</strong>
+        <span class="aviso-noti__mensaje">{{ n.mensaje }}</span>
+      </span>
+    </button>
+    <button class="aviso-noti__cerrar" type="button" aria-label="Cerrar" (click)="cerrar()">&#10005;</button>
+  </div>
+}

@@ -137,6 +137,8 @@ export class ModalDetalleTruequeComponent implements OnInit {
   // texto que el usuario ofrece a cambio (HU42)
   ofrezco = '';
   mensaje = '';
+  // true si el aviso es de que salio bien (verde), false si es un error (rojo)
+  mensajeOk = false;
 
   // con sesion pero sin verificar: no puede mandar solicitudes
   get sinVerificar(): boolean {
@@ -162,12 +164,18 @@ export class ModalDetalleTruequeComponent implements OnInit {
     if (!t) {
       return;
     }
+    this.mensajeOk = false;
+    if (this.ofrezco.trim().length < 3) {
+      this.mensaje = 'Escribe qué ofreces a cambio.';
+      return;
+    }
     const error = await this.truequesService.solicitarTrueque(t.id, this.ofrezco);
     if (error) {
       this.mensaje = error;
       return;
     }
 
+    this.mensajeOk = true;
     this.mensaje = 'Solicitud enviada. El dueño recibirá una notificación.';
     this.ofrezco = '';
   }
@@ -304,5 +312,10 @@ export class ModalDetalleTruequeComponent implements OnInit {
       return this.trueque.interesesCambio;
     }
     return ['Abierto a propuestas', 'Cuéntale qué tienes para ofrecer'];
+  }
+
+  // las fotos se siguen por su direccion, asi no se recargan cada vez que se actualizan los datos
+  trackPorTexto(_indice: number, texto: string): string {
+    return texto;
   }
 }

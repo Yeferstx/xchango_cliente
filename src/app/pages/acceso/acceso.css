@@ -187,42 +187,107 @@
   }
 }
 
-/* cuenta suspendida */
+/* cuenta suspendida: la tarjeta no crece, queda del mismo tamaño
+   y solo se mueve (scroll) la parte del aviso y el campo del moderador */
+.tarjeta-central.ac__card--suspendida {
+  height: 580px;
+  max-height: calc(100dvh - 48px);
+  justify-content: flex-start;
+}
+
+.ac__card--suspendida > * {
+  flex: none;
+}
+
+.ac__card--suspendida > .ac__suspendida {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  padding-right: 4px;
+}
+
 .ac__suspendida {
   display: flex;
   flex-direction: column;
-  margin-bottom: 6px;
 }
 
 .ac__suspendida-titulo {
+  display: flex;
+  align-items: center;
+  gap: 8px;
   margin: 0 0 4px;
-  font-weight: 700;
+  font-weight: 800;
   color: var(--color-error);
 }
 
+.ac__suspendida-titulo::before {
+  content: "!";
+  width: 20px;
+  height: 20px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: none;
+  border-radius: 50%;
+  background: var(--color-error);
+  color: #fff;
+  font-size: .75rem;
+}
+
 .ac__suspendida-texto {
-  margin: 0 0 14px;
-  font-size: .88rem;
+  margin: 0 0 12px;
+  font-size: .86rem;
+  line-height: 1.45;
   color: var(--ac-soft);
 }
 
-.ac__textarea {
+.ac__suspendida .ac__label {
+  margin-bottom: 8px;
+}
+
+/* el campo de varias lineas no va redondo como los de una sola linea */
+.tarjeta-central .ac__textarea {
+  flex: none;
+  min-height: 96px;
+  margin: 0;
+  padding: 12px 16px;
+  border-radius: 16px;
+  line-height: 1.45;
   resize: none;
   font: inherit;
 }
 
 .ac__contador {
   align-self: flex-end;
-  margin: 4px 0 12px;
+  margin: 4px 4px 10px;
   font-size: .78rem;
   color: var(--ac-soft);
 }
 
+.ac__suspendida .ac__error {
+  margin: 0 0 10px;
+}
+
+.ac__suspendida .ac__btn {
+  flex: none;
+}
+
 .ac__ok {
   margin: 0;
-  padding: 10px 12px;
+  padding: 12px 14px;
   border-radius: 14px;
   background: #e3f4e8;
   color: #1e7a3c;
   font-size: .88rem;
+  line-height: 1.45;
+}
+
+.ac__suspendida-motivo {
+  margin: 0 0 8px;
+  padding: 8px 12px;
+  border-radius: 12px;
+  background: var(--color-error-soft);
+  color: var(--color-error);
+  font-size: .86rem;
+  line-height: 1.4;
 }

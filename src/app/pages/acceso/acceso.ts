@@ -31,7 +31,7 @@ export class AccesoComponent implements OnInit {
   }
 
   private servicio = inject(TruequesService);
-  private auth = inject(AuthPinService);
+  auth = inject(AuthPinService);
   private router = inject(Router);
   private ruta = inject(ActivatedRoute);
 

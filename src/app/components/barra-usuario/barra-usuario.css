@@ -326,3 +326,14 @@
     line-height: 1;
   }
 }
+
+/* el numerito late cuando llega una notificacion nueva */
+.barra__punto--nueva {
+  animation: punto-latir 0.9s ease-in-out infinite;
+  box-shadow: 0 0 0 4px rgba(192, 57, 43, 0.25);
+}
+
+@keyframes punto-latir {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.3); }
+}

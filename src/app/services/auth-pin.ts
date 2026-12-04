@@ -18,6 +18,9 @@ export class AuthPinService {
 
   segundosParaReenviar = signal(0);
 
+  // si la cuenta esta suspendida el MID manda el motivo
+  motivoSuspension = signal('');
+
   puedeReenviar = computed(() => this.segundosParaReenviar() === 0);
 
   private cuentaRegresiva: any = null;
@@ -60,7 +63,11 @@ export class AuthPinService {
       this.requiereRegistro.set(respuesta.requiereRegistro);
       this.arrancarEspera();
       return null;
-    } catch (e) {
+    } catch (e: any) {
+      this.motivoSuspension.set('');
+      if (e && e.error && e.error.motivo) {
+        this.motivoSuspension.set(e.error.motivo);
+      }
       return mensajeDeError(e);
     }
   }

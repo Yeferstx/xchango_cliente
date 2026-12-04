@@ -137,24 +137,15 @@ export class HomeComponent implements OnInit, OnDestroy {
     return 'Invitado';
   }
 
-  // MINI MENU DE NOTIFICACIONES (header)
-  // la foto de perfil ya no abre menu, lleva directo a /perfil
-
-  notificacionesAbiertas = signal(false);
-
-  abrirNotificaciones(): void {
-    this.notificacionesAbiertas.update((v) => !v);
+  // la campana lleva directo a la pagina de notificaciones
+  // la foto de perfil tampoco abre menu, lleva directo a /perfil
+  irANotificaciones(): void {
+    this.router.navigate(['/notificaciones']);
   }
 
-  // ultimos avisos para el mini panel de la campana ("solo para ver")
-  get ultimasNotificaciones() {
-    return this.truequesService.notificaciones().slice(0, 4);
-  }
-
-  // cierra los menus del header y el de ubicacion al hacer clic en cualquier otro lugar
+  // cierra el menu de ubicacion al hacer clic en cualquier otro lugar
   @HostListener('document:click')
   cerrarMenusHeader(): void {
-    this.notificacionesAbiertas.set(false);
     this.cerrarUbicacion();
   }
 

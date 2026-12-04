@@ -3173,3 +3173,13 @@ a.perfil:hover {
     inset: -4px;
   }
 }
+
+/* el numerito de la campana late para que se note que hay notificaciones sin leer */
+.campana__punto {
+  animation: campana-punto-latir 1.6s ease-in-out infinite;
+}
+
+@keyframes campana-punto-latir {
+  0%, 100% { box-shadow: 0 0 0 0 rgba(192, 57, 43, .5); transform: scale(1); }
+  50% { box-shadow: 0 0 0 6px rgba(192, 57, 43, 0); transform: scale(1.15); }
+}

@@ -79,17 +79,26 @@
                         ></app-icono>
                     </div>
 
-                    <p class="perfil__rating-valor" *ngIf="muestraCalificacion">
-                        {{ calificacion | number: '1.0-1' }} de {{ calificacionMaxima }}
-                        <span>({{ totalCalificaciones }} calificaciones)</span>
+                    <!-- promedio de lo que le pusieron las personas que lo calificaron -->
+                    <p class="perfil__rating-valor" *ngIf="totalCalificaciones > 0">
+                        {{ calificacion | number: '1.1-1' }} de {{ calificacionMaxima }}
+                        <span>Promedio de {{ totalCalificaciones }} {{ totalCalificaciones === 1 ? 'calificación' : 'calificaciones' }}</span>
+                    </p>
+                    <p class="perfil__rating-valor" *ngIf="totalCalificaciones === 0">
+                        Sin calificaciones
+                        <span>Cuando termines un trueque te podrán calificar</span>
                     </p>
 
-                    <!-- barrita de cuantas calificaciones lleva (se necesitan 5 para mostrar el promedio) -->
-                    <div class="perfil__progreso" *ngIf="!muestraCalificacion">
-                        <div class="perfil__barra">
-                            <span [style.width.%]="porcentajeCalificaciones"></span>
+                    <!-- debajo de las estrellas: trueques hechos y personas que lo calificaron -->
+                    <div class="perfil__rating-datos">
+                        <div>
+                            <strong>{{ totalIntercambios }}</strong>
+                            <span>{{ totalIntercambios === 1 ? 'Trueque hecho' : 'Trueques hechos' }}</span>
                         </div>
-                        <small>{{ totalCalificaciones }} de {{ totalCalificacionesRequeridas }} para mostrar tu promedio</small>
+                        <div>
+                            <strong>{{ personasCalificaron }}</strong>
+                            <span>{{ personasCalificaron === 1 ? 'Persona te calificó' : 'Personas te calificaron' }}</span>
+                        </div>
                     </div>
 
                 </div>

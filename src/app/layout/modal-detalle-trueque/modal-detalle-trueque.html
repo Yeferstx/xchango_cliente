@@ -70,7 +70,7 @@
       <div class="modal__thumbs" *ngIf="imagenes.length > 1">
         <button
           type="button"
-          *ngFor="let img of imagenes; let i = index"
+          *ngFor="let img of imagenes; let i = index; trackBy: trackPorTexto"
           class="modal__thumb"
           [class.modal__thumb--active]="i === imagenActivaIndex"
           (click)="seleccionarImagen(i)"
@@ -157,7 +157,9 @@
           <input
             class="modal__input"
             type="text"
-            placeholder="¿Qué ofreces a cambio?"
+            placeholder="¿Qué ofreces a cambio? (obligatorio)"
+            maxlength="200"
+            required
             [(ngModel)]="ofrezco"
           />
           <button class="modal__cta" type="button" (click)="solicitarTrueque()">
@@ -167,14 +169,14 @@
         <button *ngIf="esMia" class="modal__cta" type="button" (click)="irAEditar()">
           Editar mi publicación
         </button>
-        <p class="modal__aviso" *ngIf="mensaje">{{ mensaje }}</p>
+        <p class="modal__aviso" [class.modal__aviso--ok]="mensajeOk" [class.modal__aviso--error]="!mensajeOk" *ngIf="mensaje" role="alert">{{ mensaje }}</p>
 
         <ng-container *ngIf="!esMia && !sinVerificar">
           <button class="modal__reportar" type="button" (click)="abrirReporte()">
             <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 22V4a1 1 0 0 1 .4-.8A6 6 0 0 1 8 2c3 0 5 2 7.33 2q2 0 3.67-.8a1 1 0 0 1 1.4.9v10a1 1 0 0 1-.4.8A6 6 0 0 1 16 16c-3 0-5-2-8-2a6 6 0 0 0-4 1.53"/></svg>
             Reportar publicación
           </button>
-          <p class="modal__aviso" *ngIf="mensajeReporte && !reportando">{{ mensajeReporte }}</p>
+          <p class="modal__aviso modal__aviso--ok" *ngIf="mensajeReporte && !reportando" role="alert">{{ mensajeReporte }}</p>
 
           <!-- ventanita para reportar, encima de todo para que no se corte -->
           <div class="reporte-fondo" *ngIf="reportando" (click)="abrirReporte()">

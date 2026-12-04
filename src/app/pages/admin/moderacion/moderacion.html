@@ -48,7 +48,7 @@
     </button>
   </div>
 
-  @if (cargando()) {
+  @if (cargando() && !listado().length) {
     <p class="vacio">Cargando publicaciones...</p>
   } @else if (listado().length) {
     <div class="reportes">

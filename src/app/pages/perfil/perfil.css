@@ -1315,3 +1315,31 @@ h3 {
     margin-bottom: 4px;
   }
 }
+
+/* trueques hechos y personas que lo calificaron, debajo de las estrellas */
+.perfil__rating-datos {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+  margin-top: 10px;
+}
+
+.perfil__rating-datos div {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 8px 6px;
+  border-radius: 12px;
+  background: #f6efe4;
+  text-align: center;
+}
+
+.perfil__rating-datos strong {
+  font-size: 1.1rem;
+  color: var(--xg-texto);
+}
+
+.perfil__rating-datos span {
+  font-size: 0.75rem;
+  color: var(--xg-texto-tenue);
+}

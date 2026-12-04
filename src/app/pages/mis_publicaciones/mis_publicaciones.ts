@@ -190,4 +190,8 @@ export class MisPublicacionesComponent implements OnInit {
         this.publicaciones().reduce((s, p) => s + p.propuestas, 0)
     );
 
+  // con esto Angular no vuelve a dibujar todo cuando la lista se actualiza sola (evita el parpadeo)
+  trackPorId(_indice: number, item: any): string {
+    return item.id;
+  }
 }

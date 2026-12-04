@@ -121,7 +121,7 @@
           class="campana"
           type="button"
           aria-label="Notificaciones"
-          (click)="abrirNotificaciones(); $event.stopPropagation()"
+          (click)="irANotificaciones()"
         >
 
           <svg viewBox="0 0 24 24">
@@ -137,28 +137,6 @@
           </span>
 
         </button>
-
-        <div class="mini-menu" *ngIf="notificacionesAbiertas()" (click)="$event.stopPropagation()">
-
-          <p class="mini-menu__titulo">Notificaciones</p>
-
-          <ng-container *ngIf="ultimasNotificaciones.length; else sinNotis">
-
-            <div class="mini-menu__item" *ngFor="let n of ultimasNotificaciones">
-              <strong>{{ n.titulo }}</strong>
-              <span>{{ n.mensaje }}</span>
-            </div>
-
-          </ng-container>
-
-          <ng-template #sinNotis>
-            <p class="mini-menu__vacio">No tienes notificaciones nuevas.</p>
-          </ng-template>
-
-          <a class="mini-menu__ver-todas" routerLink="/notificaciones">Ver todas</a>
-
-        </div>
-
       </div>
 
       <div style="position: relative;">
