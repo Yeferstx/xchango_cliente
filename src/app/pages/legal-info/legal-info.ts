@@ -83,7 +83,14 @@ export class LegalInfo implements OnInit {
         },
         {
           subtitulo: '4. Verificación de la cuenta',
-          texto: 'Puedes subir un documento de identidad para que un moderador lo revise. Si se aprueba, tu perfil muestra la insignia de "Verificado". Para enviar propuestas de trueque es necesario tener la cuenta verificada.',
+          lista: [
+            'Para enviar propuestas de trueque necesitas verificar tu cuenta con tu cédula de ciudadanía o cédula de extranjería.',
+            'Debes escribir el número del documento y subir una foto de cada lado. Las fotos deben verse claras y ser de tu propio documento.',
+            'Un moderador o administrador revisa el documento. Si lo aprueba, tu perfil muestra la insignia de "Verificado"; si lo rechaza, te llega una notificación y puedes volver a enviarlo.',
+            'Un mismo documento solo puede estar en una cuenta. No se acepta un documento que ya esté en otra cuenta ni uno que pertenezca a una cuenta suspendida.',
+            'Si te rechazan el documento 3 veces, ya no puedes volver a enviarlo y debes comunicarte con el equipo de XchanGo.',
+            'Usar un documento ajeno o falso es motivo de suspensión de la cuenta.',
+          ],
         },
         {
           subtitulo: '5. Publicaciones',
@@ -176,7 +183,7 @@ export class LegalInfo implements OnInit {
           subtitulo: 'Qué datos guardamos',
           lista: [
             'Datos de registro: nombre, correo, teléfono de WhatsApp, municipio y fecha de nacimiento.',
-            'Documento de identidad, solo si decides verificar tu cuenta.',
+            'Tu cédula (tipo, número y fotos de los dos lados), solo si verificas tu cuenta.',
             'Tus publicaciones, propuestas de trueque, calificaciones, favoritos y notificaciones.',
           ],
         },
@@ -186,7 +193,7 @@ export class LegalInfo implements OnInit {
             'Para que puedas entrar con el PIN y usar tu cuenta.',
             'Para mostrar tus publicaciones y tu perfil público (nombre, municipio, foto y calificaciones). Tu correo, dirección y fecha de nacimiento no se muestran.',
             'Tu número de WhatsApp no aparece escrito en la página, pero cuando publicas algo cualquier persona con sesión iniciada puede escribirte por WhatsApp desde tu publicación con el botón de contacto. Si un trueque es aceptado, las dos personas también pueden escribirse desde "Mis trueques". Si no quieres que te escriban, pausa o elimina tus publicaciones.',
-            'Tu documento solo lo ven los moderadores para verificar la cuenta.',
+            'Las fotos y el número de tu cédula solo los ven los moderadores y administradores para verificar tu cuenta. No se muestran en tu perfil ni a otros usuarios; en tu perfil solo aparece si estás verificado.',
             'Para revisar reportes y mantener la seguridad de la comunidad.',
           ],
         },
