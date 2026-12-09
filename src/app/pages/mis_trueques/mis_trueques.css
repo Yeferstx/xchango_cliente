@@ -334,24 +334,65 @@
 /* linea de lo que sigue en el trueque */
 .mt__siguiente {
   display: flex;
-  align-items: center;
-  gap: 8px;
+  align-items: flex-start;
+  gap: 9px;
   margin: 2px 0 0;
   font-size: .88rem;
   font-weight: 700;
+  line-height: 1.4;
   color: #5f574a;
 }
 
 .mt__siguiente-punto {
   flex: none;
-  width: 8px;
-  height: 8px;
+  width: 9px;
+  height: 9px;
+  margin-top: 5px;
   border-radius: 50%;
-  background: #9a8f7d;
+  background: #b5ab99;
 }
 
-.mt__siguiente--dorado { color: #9a5f12; }
-.mt__siguiente--dorado .mt__siguiente-punto { background: #e0a63a; animation: latido 1.4s ease-in-out infinite; }
+/* mismos colores de las etiquetas de estado */
+.mt__siguiente--ambar .mt__siguiente-punto { background: #e0a63a; }
 .mt__siguiente--verde .mt__siguiente-punto { background: #2e9e5b; }
-.mt__siguiente--azul .mt__siguiente-punto { background: #4d7cf0; }
+.mt__siguiente--rojo .mt__siguiente-punto { background: #c0392b; }
 .mt__siguiente--gris { color: #9a8f7d; }
+
+/* si te toca hacer algo, el texto se oscurece y el punto late */
+.mt__siguiente--turno { color: #1f1b16; }
+.mt__siguiente--turno .mt__siguiente-punto { animation: latido 1.4s ease-in-out infinite; }
+
+.mt__vence {
+  color: #9a5f12;
+  font-weight: 800;
+  white-space: nowrap;
+}
+
+/* el circulo de las flechas ya no es negro: va con los colores de la tarjeta */
+.mt__cambio {
+  background: #fff;
+  color: var(--mt-acc);
+  border: 1px solid rgba(162, 125, 87, .28);
+  box-shadow: 0 4px 12px rgba(96, 77, 51, .10);
+}
+
+/* boton de WhatsApp con su logo */
+.mt__btn--wa {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  /* verde oscuro de WhatsApp: con el claro el texto blanco no se lee bien */
+  background: #1f8a4c;
+  border-color: #1f8a4c;
+  color: #fff;
+}
+
+.mt__btn--wa:hover:not(:disabled) {
+  background: #197a42;
+}
+
+.mt__wa-logo {
+  width: 19px;
+  height: 19px;
+  flex: none;
+}

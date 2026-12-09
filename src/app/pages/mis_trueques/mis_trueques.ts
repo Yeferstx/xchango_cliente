@@ -41,12 +41,43 @@ export class MisTruequesComponent implements OnInit {
   recibidos = this.srv.truequesRecibidos;
   enviados = this.srv.truequesEnviados;
 
+  // los mas nuevos van arriba
   listado = computed(() => {
+    let lista = this.enviados();
     if (this.pestana() === 'recibidos') {
-      return this.recibidos();
+      lista = this.recibidos();
     }
-    return this.enviados();
+    return [...lista].sort((a, b) => {
+      const porFecha = b.fechaSolicitud.localeCompare(a.fechaSolicitud);
+      if (porFecha !== 0) {
+        return porFecha;
+      }
+      // mismo dia: el de numero mas alto (tr15 > tr9) es el mas nuevo
+      return this.numeroDe(b.id) - this.numeroDe(a.id);
+    });
   });
+
+  private numeroDe(id: string): number {
+    return Number(id.replace(/\D/g, '')) || 0;
+  }
+
+  // las propuestas sin respuesta se vencen a los 3 dias
+  diasParaVencer(t: TruequeVista): number {
+    const inicio = new Date(t.fechaSolicitud.substring(0, 10) + 'T00:00:00');
+    const pasados = Math.floor((Date.now() - inicio.getTime()) / 86400000);
+    return Math.max(0, 3 - pasados);
+  }
+
+  textoVence(t: TruequeVista): string {
+    const dias = this.diasParaVencer(t);
+    if (dias <= 0) {
+      return 'Vence hoy';
+    }
+    if (dias === 1) {
+      return 'Vence en 1 día';
+    }
+    return 'Vence en ' + dias + ' días';
+  }
 
   pendientes = this.srv.solicitudesPendientes;
 
@@ -125,6 +156,9 @@ export class MisTruequesComponent implements OnInit {
       if (dueno) {
         return 'Te hicieron una propuesta. Acéptala o recházala.';
       }
+      if (t.publicacionEnTrueque) {
+        return 'El dueño aceptó otra propuesta y ese trueque está en curso. Si no se hace, tu propuesta sigue en pie.';
+      }
       return 'Esperando que el dueño responda tu propuesta.';
     }
     if (t.estado === 'aceptado') {
@@ -148,22 +182,30 @@ export class MisTruequesComponent implements OnInit {
     return 'Este trueque se canceló.';
   }
 
-  // color del punto: dorado si te toca hacer algo, verde si ya termino, gris si se cerro
+  // el punto tiene el mismo color de la etiqueta del estado:
+  // amarillo pendiente, verde aceptado o terminado, rojo rechazado, gris cancelado
   colorSiguiente(t: TruequeVista): string {
-    if (t.estado === 'rechazado' || t.estado === 'cancelado') {
+    if (t.estado === 'rechazado') {
+      return 'rojo';
+    }
+    if (t.estado === 'cancelado' || t.publicacionEnTrueque) {
       return 'gris';
     }
-    if (t.estado === 'completado' && this.miCalificacion(t) > 0) {
-      return 'verde';
+    if (t.estado === 'pendiente') {
+      return 'ambar';
     }
-    const meToca =
-      (t.estado === 'pendiente' && this.soyDueno(t)) ||
-      (t.estado === 'aceptado' && this.soyDueno(t)) ||
-      (t.estado === 'completado' && this.miCalificacion(t) === 0);
-    if (meToca) {
-      return 'dorado';
+    if (t.estado === 'completado' && this.miCalificacion(t) === 0) {
+      return 'ambar';
     }
-    return 'azul';
+    return 'verde';
+  }
+
+  // el punto late solo cuando te toca hacer algo a ti
+  meToca(t: TruequeVista): boolean {
+    if (t.estado === 'pendiente' || t.estado === 'aceptado') {
+      return this.soyDueno(t);
+    }
+    return t.estado === 'completado' && this.miCalificacion(t) === 0;
   }
 
   confirmar(t: TruequeVista): void {

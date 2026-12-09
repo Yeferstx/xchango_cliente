@@ -23,6 +23,8 @@ export interface Trueque {
   fechaSolicitud: string;
   // fecha de cierre; null mientras el trueque siga abierto
   fechaCierre: string | null;
+  // true si el dueño ya acepto otra propuesta para esa publicacion (lo manda el MID)
+  publicacionEnTrueque?: boolean;
 
   // HU51: ambas partes deben confirmar para pasar a 'completado'
   confirmadoSolicitante: boolean;
