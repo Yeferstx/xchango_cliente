@@ -79,6 +79,26 @@ export class AlertasAdminService {
     });
   }
 
+  // cancela el trueque de una alerta "Problema con un trueque" y la deja como leida
+  // devuelve el mensaje que se le muestra al moderador
+  cancelarTruequeDeAlerta(alerta: Alerta, truequeId: string): Promise<string> {
+    return new Promise((resolver) => {
+      this.http.patch(API_URL + '/admin/trueques/' + truequeId + '/cancelar', {}).subscribe({
+        next: () => {
+          this.marcarLeida(alerta.id);
+          resolver('Trueque cancelado. A las dos personas les llegó el aviso.');
+        },
+        error: (e) => {
+          let mensaje = 'No se pudo cancelar el trueque.';
+          if (e.error && e.error.mensaje) {
+            mensaje = e.error.mensaje;
+          }
+          resolver(mensaje);
+        },
+      });
+    });
+  }
+
   marcarTodasLeidas(): void {
     const nuevaLista: Alerta[] = [];
     for (const a of this.listaAlertas()) {

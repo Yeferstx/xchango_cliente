@@ -134,6 +134,12 @@
             </li>
           </ol>
 
+          <!-- en una linea: que sigue en este trueque -->
+          <p [class]="'mt__siguiente mt__siguiente--' + colorSiguiente(t)">
+            <span class="mt__siguiente-punto"></span>
+            {{ textoSiguiente(t) }}
+          </p>
+
           <div class="mt__actions">
             <ng-container *ngIf="pestana() === 'recibidos' && t.estado === 'pendiente'">
               <button class="mt__btn mt__btn--ok" type="button" (click)="aceptar(t)">Aceptar</button>
@@ -148,9 +154,10 @@
               <button *ngIf="soyDueno(t)" class="mt__btn mt__btn--oscuro" type="button" (click)="confirmar(t)">
                 Finalizar trueque
               </button>
-              <span class="mt__note" *ngIf="!soyDueno(t)">
-                <span class="mt__reloj"></span> El dueño lo marca como finalizado cuando hagan el intercambio.
-              </span>
+              <!-- el otro no lo finaliza: le avisa al dueño para que lo haga -->
+              <button *ngIf="!soyDueno(t)" class="mt__btn mt__btn--oscuro" type="button" (click)="avisarFinalizado(t)">
+                Ya hicimos el trueque
+              </button>
               <button class="mt__btn mt__btn--no" type="button" (click)="cancelar(t)">
                 Cancelar trueque
               </button>

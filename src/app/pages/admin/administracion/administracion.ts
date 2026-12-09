@@ -1,4 +1,5 @@
-import { Component, OnInit, computed, inject } from '@angular/core';
+import { Component, OnInit, computed, inject, signal } from '@angular/core';
+import { Alerta } from '../../../models/admin/alerta';
 import { DatePipe } from '@angular/common';
 import { BadgeEstado } from '../../../components/admin/badge-estado/badge-estado';
 import { Icon } from '../../../components/admin/icon/icon';
@@ -52,5 +53,38 @@ export class Administracion implements OnInit {
 
   marcarLeida(id: string): void {
     this.alertasSrv.marcarLeida(id);
+  }
+
+  // mensaje despues de cancelar un trueque desde una alerta
+  avisoAlerta = signal('');
+
+  // las alertas de problema traen el id del trueque al inicio: "[tr12] ..."
+  esProblemaTrueque(a: Alerta): boolean {
+    return a.titulo === 'Problema con un trueque';
+  }
+
+  truequeDeAlerta(a: Alerta): string {
+    const resultado = a.mensaje.match(/^\[([^\]]+)\]/);
+    if (resultado) {
+      return resultado[1];
+    }
+    return '';
+  }
+
+  // el mensaje sin el [id] del inicio, para que se lea mejor
+  textoAlerta(a: Alerta): string {
+    return a.mensaje.replace(/^\[[^\]]+\]\s*/, '');
+  }
+
+  async cancelarTrueque(a: Alerta): Promise<void> {
+    const id = this.truequeDeAlerta(a);
+    if (!id) {
+      return;
+    }
+    if (!confirm('¿Cancelar este trueque? A las dos personas les llega un aviso y la publicación vuelve a estar activa.')) {
+      return;
+    }
+    const mensaje = await this.alertasSrv.cancelarTruequeDeAlerta(a, id);
+    this.avisoAlerta.set(mensaje);
   }
 }

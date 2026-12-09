@@ -234,3 +234,43 @@ h3 {
 .alerta--suspension .icono-caja {
   color: #c0392b;
 }
+
+
+/* botones de una alerta de problema con un trueque */
+.fila__acciones {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  justify-content: flex-end;
+}
+
+.btn-mini--peligro {
+  border-color: #f1c9c4;
+  background: #fdecea;
+  color: #b42318;
+}
+
+.btn-mini--peligro:hover {
+  background: #fbd8d3;
+}
+
+.aviso-alerta {
+  margin: 0 0 12px;
+  padding: 10px 14px;
+  border-left: 4px solid #2e9e5b;
+  border-radius: 10px;
+  background: #e7f6ec;
+  color: #1e7a3c;
+  font-size: 13px;
+  font-weight: 700;
+}
+
+@media (max-width: 640px) {
+  .fila {
+    flex-wrap: wrap;
+  }
+
+  .fila__acciones {
+    width: 100%;
+  }
+}

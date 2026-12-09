@@ -40,6 +40,10 @@
         </div>
       </div>
 
+      @if (avisoAlerta()) {
+        <p class="aviso-alerta">{{ avisoAlerta() }}</p>
+      }
+
       @if (alertas().length) {
         <ul class="lista">
           @for (a of alertas(); track a.id) {
@@ -49,10 +53,16 @@
               </span>
               <div class="fila__cuerpo">
                 <p class="fila__titulo">{{ a.titulo }}</p>
-                <p class="fila__texto">{{ a.mensaje }}</p>
+                <p class="fila__texto">{{ textoAlerta(a) }}</p>
                 <span class="fila__meta">{{ a.fecha | date: 'dd MMM yyyy, HH:mm' }}</span>
               </div>
-              @if (!a.leida) {
+              @if (!a.leida && esProblemaTrueque(a) && truequeDeAlerta(a)) {
+                <!-- el moderador decide: cancelar el trueque o darlo por resuelto -->
+                <div class="fila__acciones">
+                  <button type="button" class="btn-mini btn-mini--peligro" (click)="cancelarTrueque(a)">Cancelar trueque</button>
+                  <button type="button" class="btn-mini" (click)="marcarLeida(a.id)">Marcar resuelto</button>
+                </div>
+              } @else if (!a.leida) {
                 <button type="button" class="btn-mini" (click)="marcarLeida(a.id)">Marcar leída</button>
               }
             </li>

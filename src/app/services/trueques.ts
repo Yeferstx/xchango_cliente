@@ -815,6 +815,19 @@ export class TruequesService {
     }
   }
 
+  // el que propuso avisa que ya hicieron el trueque; al dueño le llega una notificacion
+  // devuelve el mensaje que se le muestra al usuario
+  async avisarFinalizado(truequeId: string): Promise<string> {
+    try {
+      const respuesta: any = await firstValueFrom(
+        this.http.patch(API_URL + '/trueques/' + truequeId + '/avisar-finalizado', {}),
+      );
+      return respuesta.mensaje;
+    } catch (e) {
+      return mensajeDeError(e);
+    }
+  }
+
   // cambia un trueque de la lista por el que mando el MID
   private cambiarTrueque(truequeId: string, actualizado: Trueque): void {
     const nuevaLista: Trueque[] = [];

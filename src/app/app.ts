@@ -3,10 +3,11 @@ import { RouterOutlet } from '@angular/router';
 import { AvisoCookiesComponent } from './components/aviso-cookies/aviso-cookies';
 import { TruequesService } from './services/trueques';
 import { AvisoNotificacionComponent } from './components/aviso-notificacion/aviso-notificacion';
+import { CalificarTruequeComponent } from './components/calificar-trueque/calificar-trueque';
 
 @Component({
   selector: 'app-root',
-  imports: [RouterOutlet, AvisoCookiesComponent, AvisoNotificacionComponent],
+  imports: [RouterOutlet, AvisoCookiesComponent, AvisoNotificacionComponent, CalificarTruequeComponent],
   templateUrl: './app.html',
   styleUrl: './app.css'
 })

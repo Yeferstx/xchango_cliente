@@ -1,5 +1,9 @@
-/* aviso flotante de notificacion nueva */
+/* aviso flotante de notificacion nueva
+   cada tipo tiene su color: --color fuerte y --suave para el fondo del icono */
 .aviso-noti {
+  --color: #a27d57;
+  --suave: #f6ede1;
+
   position: fixed;
   top: 84px;
   right: 20px;
@@ -7,19 +11,32 @@
   display: flex;
   align-items: flex-start;
   gap: 6px;
-  width: min(360px, calc(100vw - 32px));
-  padding: 14px 12px 14px 14px;
-  border-left: 5px solid #a27d57;
-  border-radius: 16px;
+  width: min(380px, calc(100vw - 32px));
+  padding: 16px 12px 18px 16px;
+  overflow: hidden;
+  border: 1px solid rgba(146, 116, 80, 0.16);
+  border-radius: 20px;
   background: #fffdf8;
-  box-shadow: 0 18px 40px rgba(60, 45, 26, 0.25);
-  animation: aviso-noti-entrar 0.35s ease;
+  box-shadow: 0 24px 50px rgba(60, 45, 26, 0.22), 0 4px 12px rgba(60, 45, 26, 0.08);
+  font-family: 'Nunito', 'Segoe UI', sans-serif;
+  animation: aviso-noti-entrar 0.4s cubic-bezier(0.2, 0.9, 0.3, 1.2);
+}
+
+.aviso-noti--ok { --color: #2e9e5b; --suave: #e7f6ec; }
+.aviso-noti--mal { --color: #c0392b; --suave: #fdecea; }
+.aviso-noti--alerta { --color: #c0392b; --suave: #fdecea; }
+.aviso-noti--cuenta { --color: #4d7cf0; --suave: #e8efff; }
+.aviso-noti--estrella { --color: #d48b22; --suave: #fdf1dc; }
+
+/* las advertencias se notan mas: borde de color */
+.aviso-noti--alerta {
+  border-color: #f1c9c4;
 }
 
 .aviso-noti__cuerpo {
   flex: 1;
   display: flex;
-  gap: 12px;
+  gap: 14px;
   padding: 0;
   border: 0;
   background: none;
@@ -29,74 +46,145 @@
   cursor: pointer;
 }
 
-.aviso-noti__campana {
+.aviso-noti__icono {
   flex: none;
-  width: 38px;
-  height: 38px;
+  width: 44px;
+  height: 44px;
   display: flex;
   align-items: center;
   justify-content: center;
-  border-radius: 50%;
-  background: #a27d57;
-  color: #fff;
-  animation: campana-mover 0.8s ease 0.3s 2;
+  border-radius: 14px;
+  background: var(--suave);
+  color: var(--color);
+  animation: aviso-noti-icono 0.6s ease 0.25s;
+}
+
+.aviso-noti__icono svg {
+  width: 22px;
+  height: 22px;
 }
 
 .aviso-noti__textos {
   display: flex;
   flex-direction: column;
-  gap: 2px;
+  gap: 3px;
   min-width: 0;
 }
 
 .aviso-noti__etiqueta {
-  font-size: 0.72rem;
-  font-weight: 700;
+  font-size: 11px;
+  font-weight: 800;
   text-transform: uppercase;
-  letter-spacing: 0.04em;
-  color: #a27d57;
+  letter-spacing: 0.08em;
+  color: var(--color);
 }
 
 .aviso-noti__titulo {
-  font-size: 0.95rem;
-  color: #111;
+  font-size: 15px;
+  line-height: 1.3;
+  color: #1f1b16;
 }
 
 .aviso-noti__mensaje {
-  font-size: 0.85rem;
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  font-size: 13.5px;
+  line-height: 1.45;
   color: #5f574a;
   overflow-wrap: anywhere;
 }
 
+.aviso-noti__ver {
+  margin-top: 4px;
+  font-size: 13px;
+  font-weight: 800;
+  color: #1f1b16;
+}
+
+.aviso-noti__cuerpo:hover .aviso-noti__ver {
+  color: var(--color);
+}
+
 .aviso-noti__cerrar {
   flex: none;
-  padding: 2px 6px;
+  width: 30px;
+  height: 30px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
   border: 0;
+  border-radius: 50%;
   background: none;
   color: #847a68;
-  font-size: 0.9rem;
   cursor: pointer;
 }
 
+.aviso-noti__cerrar svg {
+  width: 16px;
+  height: 16px;
+}
+
+.aviso-noti__cerrar:hover {
+  background: #f3ece1;
+  color: #1f1b16;
+}
+
+.aviso-noti__cuerpo:focus-visible,
+.aviso-noti__cerrar:focus-visible {
+  outline: 3px solid var(--color);
+  outline-offset: 3px;
+  border-radius: 12px;
+}
+
+/* barrita de abajo: se vacia en 8 segundos, lo mismo que dura el aviso */
+.aviso-noti__tiempo {
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  width: 100%;
+  height: 4px;
+  background: var(--color);
+  transform-origin: left;
+  animation: aviso-noti-tiempo 8s linear forwards;
+}
+
 @keyframes aviso-noti-entrar {
-  from { opacity: 0; transform: translateX(30px); }
-  to { opacity: 1; transform: translateX(0); }
+  from { opacity: 0; transform: translateX(40px) scale(0.96); }
+  to { opacity: 1; transform: none; }
 }
 
-@keyframes campana-mover {
-  0%, 100% { transform: rotate(0); }
-  20% { transform: rotate(18deg); }
-  40% { transform: rotate(-14deg); }
-  60% { transform: rotate(10deg); }
-  80% { transform: rotate(-6deg); }
+@keyframes aviso-noti-icono {
+  0%, 100% { transform: rotate(0) scale(1); }
+  30% { transform: rotate(-10deg) scale(1.12); }
+  60% { transform: rotate(8deg) scale(1.05); }
 }
 
-/* en el celular sale arriba en todo el ancho */
+@keyframes aviso-noti-tiempo {
+  from { transform: scaleX(1); }
+  to { transform: scaleX(0); }
+}
+
+/* en el celular sale arriba en todo el ancho, bajando desde el borde */
 @media (max-width: 640px) {
   .aviso-noti {
     top: max(12px, env(safe-area-inset-top));
-    right: 16px;
-    left: 16px;
+    right: 12px;
+    left: 12px;
     width: auto;
+    animation-name: aviso-noti-bajar;
+  }
+}
+
+@keyframes aviso-noti-bajar {
+  from { opacity: 0; transform: translateY(-30px); }
+  to { opacity: 1; transform: none; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .aviso-noti,
+  .aviso-noti__icono {
+    animation: none;
   }
 }

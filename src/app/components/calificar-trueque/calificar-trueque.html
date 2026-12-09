@@ -1,0 +1,56 @@
+@if (puedeSalir && pendiente(); as t) {
+  <div class="cal-fondo">
+    <section class="cal" role="dialog" aria-modal="true" aria-labelledby="cal-titulo">
+
+      @if (!gracias()) {
+        <div class="cal__avatar">
+          <img [src]="avatarOtro(t)" alt="" />
+          <span class="cal__check" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>
+          </span>
+        </div>
+
+        <p class="cal__etiqueta">Trueque finalizado</p>
+        <h2 class="cal__titulo" id="cal-titulo">¿Cómo te fue con {{ nombreOtro(t) }}?</h2>
+        <p class="cal__texto">Por el trueque de <strong>"{{ t.publicacionTitulo }}"</strong>. Tu calificación ayuda a que la comunidad sea más confiable.</p>
+
+        <div class="cal__estrellas" (mouseleave)="notaEncima.set(0)">
+          @for (e of estrellas; track e) {
+            <button
+              type="button"
+              class="cal__estrella"
+              [class.cal__estrella--llena]="pintada(e)"
+              [attr.aria-label]="e + ' de 5 estrellas'"
+              (mouseenter)="notaEncima.set(e)"
+              (click)="nota.set(e)"
+            >
+              <svg viewBox="0 0 24 24"><path d="M12 2.5l2.9 6 6.6.9-4.8 4.6 1.2 6.5L12 17.4l-5.9 3.1 1.2-6.5L2.5 9.4l6.6-.9z"/></svg>
+            </button>
+          }
+        </div>
+        <p class="cal__nota" [class.cal__nota--elegida]="nota() > 0 || notaEncima() > 0">{{ textoNota() }}</p>
+
+        <button type="button" class="cal__enviar" [disabled]="nota() === 0 || enviando()" (click)="calificar(t)">
+          {{ enviando() ? 'Enviando...' : 'Calificar' }}
+        </button>
+
+        <div class="cal__secundarios">
+          <button type="button" class="cal__link" (click)="masTarde(t)">Más tarde</button>
+          @if (!soyDueno(t)) {
+            <span class="cal__punto" aria-hidden="true">·</span>
+            <button type="button" class="cal__link cal__link--problema" (click)="tuveProblema(t)">Tuve un problema</button>
+          }
+        </div>
+      } @else {
+        <div class="cal__gracias">
+          <span class="cal__gracias-icono" aria-hidden="true">
+            <svg viewBox="0 0 24 24"><path d="M12 2.5l2.9 6 6.6.9-4.8 4.6 1.2 6.5L12 17.4l-5.9 3.1 1.2-6.5L2.5 9.4l6.6-.9z"/></svg>
+          </span>
+          <h2 class="cal__titulo">¡Gracias por calificar!</h2>
+          <p class="cal__texto">Tu opinión ya se ve en el perfil de {{ nombreOtro(t) }}.</p>
+        </div>
+      }
+
+    </section>
+  </div>
+}

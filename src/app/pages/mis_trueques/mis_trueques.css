@@ -329,3 +329,29 @@
 .mt__problema textarea:focus { outline: none; border-color: #a27d57; }
 .mt__problema small { align-self: flex-end; color: #847a68; }
 .mt__error { margin: 0; color: #c0392b; font-size: .85rem; }
+
+
+/* linea de lo que sigue en el trueque */
+.mt__siguiente {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 2px 0 0;
+  font-size: .88rem;
+  font-weight: 700;
+  color: #5f574a;
+}
+
+.mt__siguiente-punto {
+  flex: none;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #9a8f7d;
+}
+
+.mt__siguiente--dorado { color: #9a5f12; }
+.mt__siguiente--dorado .mt__siguiente-punto { background: #e0a63a; animation: latido 1.4s ease-in-out infinite; }
+.mt__siguiente--verde .mt__siguiente-punto { background: #2e9e5b; }
+.mt__siguiente--azul .mt__siguiente-punto { background: #4d7cf0; }
+.mt__siguiente--gris { color: #9a8f7d; }
