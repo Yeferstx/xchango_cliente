@@ -93,7 +93,6 @@
                   alt=""
                 />
                 {{ pestana() === 'recibidos' ? t.solicitanteNombre : t.propietarioNombre }}
-                <span class="verificado" *ngIf="(pestana() === 'recibidos' && t.solicitanteVerificado) || (pestana() === 'enviados' && t.propietarioVerificado)"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg> Verificado</span>
                 <span class="mt__punto">·</span>
                 <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="18" height="18" x="3" y="4" rx="2"/><path d="M16 2v4"/><path d="M8 2v4"/><path d="M3 10h18"/></svg>
                 {{ t.fechaSolicitud | date: 'd MMM y' }}
