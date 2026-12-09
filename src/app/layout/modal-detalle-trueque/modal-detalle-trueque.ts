@@ -137,6 +137,8 @@ export class ModalDetalleTruequeComponent implements OnInit {
   // texto que el usuario ofrece a cambio (HU42)
   ofrezco = '';
   mensaje = '';
+  // true si el aviso es de que salio bien (verde), false si es un error (rojo)
+  mensajeOk = false;
 
   // con sesion pero sin verificar: no puede mandar solicitudes
   get sinVerificar(): boolean {
@@ -162,12 +164,18 @@ export class ModalDetalleTruequeComponent implements OnInit {
     if (!t) {
       return;
     }
+    this.mensajeOk = false;
+    if (this.ofrezco.trim().length < 3) {
+      this.mensaje = 'Escribe qué ofreces a cambio.';
+      return;
+    }
     const error = await this.truequesService.solicitarTrueque(t.id, this.ofrezco);
     if (error) {
       this.mensaje = error;
       return;
     }
 
+    this.mensajeOk = true;
     this.mensaje = 'Solicitud enviada. El dueño recibirá una notificación.';
     this.ofrezco = '';
   }
@@ -182,6 +190,19 @@ export class ModalDetalleTruequeComponent implements OnInit {
   ];
   reportando = false;
   motivoReporte = '';
+  // lo que escribe si elige 'Otro motivo'
+  explicacionReporte = '';
+
+  // la misma gravedad que le pone el MID a cada motivo
+  gravedadMotivo(motivo: string): string {
+    if (motivo === 'Posible estafa' || motivo === 'Artículo prohibido' || motivo === 'Contenido inapropiado') {
+      return 'alta';
+    }
+    if (motivo === 'Publicación engañosa') {
+      return 'media';
+    }
+    return 'baja';
+  }
   mensajeReporte = '';
 
   abrirReporte(): void {
@@ -199,15 +220,27 @@ export class ModalDetalleTruequeComponent implements OnInit {
       return;
     }
 
-    const error = await this.truequesService.reportarPublicacion(t.id, this.motivoReporte);
+    // si es otro motivo tiene que explicar el porque
+    let motivo = this.motivoReporte;
+    if (this.motivoReporte === 'Otro motivo') {
+      const explicacion = this.explicacionReporte.trim();
+      if (explicacion.length < 5) {
+        this.mensajeReporte = 'Explica por qué reportas la publicación.';
+        return;
+      }
+      motivo = 'Otro motivo: ' + explicacion;
+    }
+
+    const error = await this.truequesService.reportarPublicacion(t.id, motivo);
     if (error) {
       this.mensajeReporte = error;
       return;
     }
 
-    this.mensajeReporte = 'Gracias, recibimos tu reporte. Un administrador lo va a revisar.';
+    this.mensajeReporte = 'Gracias, recibimos tu reporte con gravedad ' + this.gravedadMotivo(this.motivoReporte) + '. Un administrador lo va a revisar.';
     this.reportando = false;
     this.motivoReporte = '';
+    this.explicacionReporte = '';
   }
 
   irAEditar(): void {
@@ -279,5 +312,10 @@ export class ModalDetalleTruequeComponent implements OnInit {
       return this.trueque.interesesCambio;
     }
     return ['Abierto a propuestas', 'Cuéntale qué tienes para ofrecer'];
+  }
+
+  // las fotos se siguen por su direccion, asi no se recargan cada vez que se actualizan los datos
+  trackPorTexto(_indice: number, texto: string): string {
+    return texto;
   }
 }

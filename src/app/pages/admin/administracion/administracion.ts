@@ -1,4 +1,5 @@
-import { Component, OnInit, computed, inject } from '@angular/core';
+import { Component, OnInit, computed, inject, signal } from '@angular/core';
+import { Alerta } from '../../../models/admin/alerta';
 import { DatePipe } from '@angular/common';
 import { BadgeEstado } from '../../../components/admin/badge-estado/badge-estado';
 import { Icon } from '../../../components/admin/icon/icon';
@@ -25,13 +26,6 @@ export class Administracion implements OnInit {
   resumen = this.metricasSrv.resumen;
   alertas = this.alertasSrv.alertas;
 
-  // usuarios "conectados": los activos con mayor nivel de actividad
-  conectados = computed(() =>
-    this.usuariosSrv.usuarios()
-      .filter(u => u.estado === 'activo' && u.nivelActividad !== 'bajo')
-      .slice(0, 6)
-  );
-
   publicacionesRecientes = computed(() => this.publicacionesSrv.reportadas().slice(0, 5));
   acciones = computed(() => this.historialSrv.recientes(6));
 
@@ -49,13 +43,6 @@ export class Administracion implements OnInit {
     return { nivel: 'ok', texto: 'Operativo', detalle: 'Todos los servicios funcionan correctamente.' };
   });
 
-  servicios = [
-    { nombre: 'API de publicaciones', estado: 'activo', detalle: 'Latencia 82 ms' },
-    { nombre: 'Base de datos', estado: 'activo', detalle: 'Conexiones 24/100' },
-    { nombre: 'Servicio de imágenes', estado: 'activo', detalle: 'Almacenamiento 41%' },
-    { nombre: 'Notificaciones', estado: 'activo', detalle: 'Cola vacía' },
-  ];
-
   ngOnInit(): void {
     this.metricasSrv.cargar();
     this.usuariosSrv.cargar();
@@ -66,5 +53,38 @@ export class Administracion implements OnInit {
 
   marcarLeida(id: string): void {
     this.alertasSrv.marcarLeida(id);
+  }
+
+  // mensaje despues de cancelar un trueque desde una alerta
+  avisoAlerta = signal('');
+
+  // las alertas de problema traen el id del trueque al inicio: "[tr12] ..."
+  esProblemaTrueque(a: Alerta): boolean {
+    return a.titulo === 'Problema con un trueque';
+  }
+
+  truequeDeAlerta(a: Alerta): string {
+    const resultado = a.mensaje.match(/^\[([^\]]+)\]/);
+    if (resultado) {
+      return resultado[1];
+    }
+    return '';
+  }
+
+  // el mensaje sin el [id] del inicio, para que se lea mejor
+  textoAlerta(a: Alerta): string {
+    return a.mensaje.replace(/^\[[^\]]+\]\s*/, '');
+  }
+
+  async cancelarTrueque(a: Alerta): Promise<void> {
+    const id = this.truequeDeAlerta(a);
+    if (!id) {
+      return;
+    }
+    if (!confirm('¿Cancelar este trueque? A las dos personas les llega un aviso y la publicación vuelve a estar activa.')) {
+      return;
+    }
+    const mensaje = await this.alertasSrv.cancelarTruequeDeAlerta(a, id);
+    this.avisoAlerta.set(mensaje);
   }
 }

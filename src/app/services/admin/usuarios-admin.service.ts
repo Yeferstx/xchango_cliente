@@ -148,16 +148,17 @@ export class UsuariosAdminService {
 
   // cambios, se ven de una vez y se mandan al MID
 
-  suspender(id: string): void {
-    this.cambiarEstado(id, 'suspendido');
+  // el motivo le llega al usuario en la notificacion
+  suspender(id: string, motivo: string = ''): void {
+    this.cambiarEstado(id, 'suspendido', motivo);
   }
 
   activar(id: string): void {
-    this.cambiarEstado(id, 'activo');
+    this.cambiarEstado(id, 'activo', '');
   }
 
-  advertir(id: string): void {
-    this.cambiarEstado(id, 'advertido');
+  advertir(id: string, motivo: string = ''): void {
+    this.cambiarEstado(id, 'advertido', motivo);
   }
 
   editar(id: string, cambios: any): void {
@@ -176,7 +177,7 @@ export class UsuariosAdminService {
     });
   }
 
-  private cambiarEstado(id: string, estado: UsuarioPlataforma['estado']): void {
+  private cambiarEstado(id: string, estado: UsuarioPlataforma['estado'], motivo: string): void {
     const nuevaLista: UsuarioPlataforma[] = [];
     for (const u of this.listaUsuarios()) {
       const copia = Object.assign({}, u);
@@ -187,7 +188,7 @@ export class UsuariosAdminService {
     }
     this.listaUsuarios.set(nuevaLista);
 
-    this.http.patch(API_URL + '/admin/usuarios/' + id + '/estado', { estado: estado }).subscribe({
+    this.http.patch(API_URL + '/admin/usuarios/' + id + '/estado', { estado: estado, motivo: motivo }).subscribe({
       error: () => this.recargar(),
     });
   }

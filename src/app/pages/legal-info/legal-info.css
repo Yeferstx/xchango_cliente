@@ -297,3 +297,166 @@
     border-radius: 24px;
   }
 }
+
+
+/* ===== LECTURA Y RESPONSIVE ===== */
+
+/* las lineas no pasan de unos 70 caracteres, asi se lee mas comodo */
+.legal-panel__body {
+  max-width: 68ch;
+}
+
+/* cada punto de los terminos queda separado del anterior */
+.legal-block__heading {
+  margin-top: 6px;
+}
+
+/* se ve donde esta el foco cuando se usa el teclado */
+.legal-tab:focus-visible,
+.enlace-volver:focus-visible {
+  outline: 3px solid var(--gold-soft);
+  outline-offset: 2px;
+}
+
+.legal-panel:focus-visible {
+  outline: none;
+}
+
+/* tablet: el panel de adentro ya no lleva otra caja, solo el texto */
+@media (max-width: 900px) {
+  .legal-page {
+    margin: 20px 16px;
+    padding: 28px 24px 36px;
+  }
+
+  .legal-panel {
+    padding: 0;
+    border: 0;
+    background: none;
+    box-shadow: none;
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
+  }
+}
+
+/* celular: las pestañas van en dos columnas y con su nombre */
+@media (max-width: 640px) {
+  .legal-page {
+    margin: 10px 8px;
+    padding: 20px 16px 28px;
+    border-radius: 22px;
+  }
+
+  .legal-header {
+    margin-bottom: 20px;
+  }
+
+  .legal-tabs {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    width: 100%;
+  }
+
+  .legal-tab {
+    justify-content: center;
+    min-height: 44px;
+    padding: 0 10px;
+  }
+
+  .legal-tab__label {
+    display: inline;
+  }
+
+  .legal-tab:hover {
+    transform: none;
+  }
+
+  .legal-block__text,
+  .legal-block__list li {
+    font-size: 15px;
+    line-height: 1.6;
+  }
+
+  .legal-block__list {
+    padding-left: 16px;
+  }
+
+  .legal-block__list li::before {
+    left: -14px;
+    top: 9px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .legal-tab {
+    transition: none;
+  }
+}
+
+/* ===== CELULAR MAS LIMPIO ===== */
+/* en pantallas pequeñas se quita lo decorativo y queda solo lo que se lee */
+@media (max-width: 640px) {
+  /* sin fondo desenfocado detras: pesa y no se alcanza a ver */
+  app-fondo-login,
+  app-fondo-home {
+    display: none;
+  }
+
+  :host {
+    min-height: 100dvh;
+    background: var(--color-background) !important;
+  }
+
+  /* la pagina ocupa toda la pantalla, sin tarjeta flotante */
+  .legal-page {
+    margin: 0;
+    min-height: 100dvh;
+    padding: 16px 16px 32px;
+    border: 0;
+    border-radius: 0;
+    box-shadow: none;
+    background: var(--color-background);
+  }
+
+  /* encabezado corto: solo el titulo */
+  .eyebrow,
+  .subtext {
+    display: none;
+  }
+
+  .headline {
+    font-size: 26px;
+  }
+
+  .legal-header {
+    margin: 14px 0 16px;
+  }
+
+  /* las pestañas se quedan arriba al bajar, para cambiar sin subir todo */
+  .legal-tabs {
+    position: sticky;
+    top: 8px;
+    z-index: 5;
+    background: var(--color-surface);
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
+  }
+
+  /* el nombre de la seccion ya esta en la pestaña, no se repite */
+  .legal-panel__eyebrow {
+    display: none;
+  }
+
+  .legal-panel__title {
+    font-size: 21px;
+  }
+
+  .legal-panel__header {
+    padding-bottom: 12px;
+    margin-bottom: 12px;
+  }
+
+  .legal-panel__body {
+    gap: 14px;
+  }
+}

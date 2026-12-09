@@ -48,7 +48,7 @@
     </button>
   </div>
 
-  @if (cargando()) {
+  @if (cargando() && !listado().length) {
     <p class="vacio">Cargando publicaciones...</p>
   } @else if (listado().length) {
     <div class="reportes">
@@ -67,7 +67,7 @@
 
           <div class="reporte__motivo">
             <app-icon name="alert" [size]="15" />
-            <span><strong>Motivo:</strong> {{ p.motivo }}</span>
+            <span><strong>Motivo:</strong> {{ p.motivo }} · <strong>Reportado por:</strong> {{ p.reportanteNombre }}</span>
           </div>
 
           <div class="reporte__badges">

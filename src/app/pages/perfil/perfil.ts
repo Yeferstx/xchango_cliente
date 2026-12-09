@@ -19,8 +19,6 @@ export class PerfilComponent implements OnInit {
   private servicio = inject(TruequesService);
   private router = inject(Router);
 
-  // cuantas calificaciones hacen falta para mostrar el promedio
-  totalCalificacionesRequeridas = 5;
   calificacionMaxima = 5;
 
   // true cuando ya llegaron los datos, asi no se ve "Invitado" ni datos viejos
@@ -122,18 +120,16 @@ export class PerfilComponent implements OnInit {
     return this.servicio.notificacionesSinLeer();
   }
 
-  // true cuando ya tiene las calificaciones suficientes para mostrarlas
-  // cuanto se llena la barrita de calificaciones (de 0 a 100)
-  get porcentajeCalificaciones(): number {
-    let porcentaje = (this.totalCalificaciones * 100) / this.totalCalificacionesRequeridas;
-    if (porcentaje > 100) {
-      porcentaje = 100;
+  // personas distintas que lo calificaron (el promedio sale de lo que ellas le pusieron)
+  get personasCalificaron(): number {
+    if (this.usuario.personasCalificaron) {
+      return this.usuario.personasCalificaron;
     }
-    return porcentaje;
-  }
-
-    get muestraCalificacion(): boolean {
-    return this.totalCalificaciones >= this.totalCalificacionesRequeridas;
+    // si el MID todavia no manda este dato, por lo menos hay una persona por calificacion
+    if (this.totalCalificaciones > 0) {
+      return 1;
+    }
+    return 0;
   }
 
   // estrellas llenas y vacias segun el promedio

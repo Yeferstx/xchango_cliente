@@ -321,3 +321,78 @@
     min-height: 44px;
   }
 }
+
+/* el que propuso dice si el trueque salio bien o mal */
+.mt__respuesta { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+.mt__problema { display: flex; flex-direction: column; gap: 6px; width: 100%; }
+.mt__problema textarea { width: 100%; padding: 10px 12px; border: 1px solid #ded1b3; border-radius: 12px; font: inherit; resize: none; }
+.mt__problema textarea:focus { outline: none; border-color: #a27d57; }
+.mt__problema small { align-self: flex-end; color: #847a68; }
+.mt__error { margin: 0; color: #c0392b; font-size: .85rem; }
+
+
+/* linea de lo que sigue en el trueque */
+.mt__siguiente {
+  display: flex;
+  align-items: flex-start;
+  gap: 9px;
+  margin: 2px 0 0;
+  font-size: .88rem;
+  font-weight: 700;
+  line-height: 1.4;
+  color: #5f574a;
+}
+
+.mt__siguiente-punto {
+  flex: none;
+  width: 9px;
+  height: 9px;
+  margin-top: 5px;
+  border-radius: 50%;
+  background: #b5ab99;
+}
+
+/* mismos colores de las etiquetas de estado */
+.mt__siguiente--ambar .mt__siguiente-punto { background: #e0a63a; }
+.mt__siguiente--verde .mt__siguiente-punto { background: #2e9e5b; }
+.mt__siguiente--rojo .mt__siguiente-punto { background: #c0392b; }
+.mt__siguiente--gris { color: #9a8f7d; }
+
+/* si te toca hacer algo, el texto se oscurece y el punto late */
+.mt__siguiente--turno { color: #1f1b16; }
+.mt__siguiente--turno .mt__siguiente-punto { animation: latido 1.4s ease-in-out infinite; }
+
+.mt__vence {
+  color: #9a5f12;
+  font-weight: 800;
+  white-space: nowrap;
+}
+
+/* el circulo de las flechas ya no es negro: va con los colores de la tarjeta */
+.mt__cambio {
+  background: #fff;
+  color: var(--mt-acc);
+  border: 1px solid rgba(162, 125, 87, .28);
+  box-shadow: 0 4px 12px rgba(96, 77, 51, .10);
+}
+
+/* boton de WhatsApp con su logo */
+.mt__btn--wa {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  /* verde oscuro de WhatsApp: con el claro el texto blanco no se lee bien */
+  background: #1f8a4c;
+  border-color: #1f8a4c;
+  color: #fff;
+}
+
+.mt__btn--wa:hover:not(:disabled) {
+  background: #197a42;
+}
+
+.mt__wa-logo {
+  width: 19px;
+  height: 19px;
+  flex: none;
+}

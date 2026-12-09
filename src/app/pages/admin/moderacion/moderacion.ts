@@ -140,12 +140,12 @@ export class Moderacion implements OnInit {
         break;
 
       case 'advertir':
-        this.usuariosSrv.advertir(m.pub.usuarioId);
+        this.usuariosSrv.advertir(m.pub.usuarioId, motivo);
         this.registrar(m.pub, 'Advertencia', motivo, adminId);
         break;
 
       case 'suspender':
-        this.usuariosSrv.suspender(m.pub.usuarioId);
+        this.usuariosSrv.suspender(m.pub.usuarioId, motivo);
         this.registrar(m.pub, 'Suspensión', motivo, adminId);
         break;
     }

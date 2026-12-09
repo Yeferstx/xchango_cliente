@@ -8,6 +8,7 @@ import { ActivatedRoute, Router, RouterLink } from '@angular/router';
 import { TruequesService } from '../../services/trueques';
 import { AuthPinService } from '../../services/auth-pin';
 import { VerificarCodigoComponent } from '../../layout/verificar-codigo/verificar-codigo';
+import { CUENTA_SUSPENDIDA } from '../../interceptors/token.interceptor';
 
 // inicio de sesion solo con correo (sin contraseña). El MID manda un PIN
 // al correo y con ese PIN se entra
@@ -30,7 +31,7 @@ export class AccesoComponent implements OnInit {
   }
 
   private servicio = inject(TruequesService);
-  private auth = inject(AuthPinService);
+  auth = inject(AuthPinService);
   private router = inject(Router);
   private ruta = inject(ActivatedRoute);
 
@@ -38,6 +39,15 @@ export class AccesoComponent implements OnInit {
   error = signal('');
 
   mostrarVerificacion = signal(false);
+
+  // cuenta suspendida: se muestra el campo para hablar con un moderador
+  suspendida = signal(false);
+  // true si lo sacaron de la sesion porque lo suspendieron
+  sacadoPorSuspension = false;
+  explicacion = '';
+  errorApelacion = signal('');
+  apelacionEnviada = signal(false);
+  enviandoApelacion = signal(false);
 
   // a donde volver despues de entrar (lo pone el guard)
   private volverA = '/home';
@@ -49,6 +59,36 @@ export class AccesoComponent implements OnInit {
     if (destino && destino.startsWith('/') && !destino.startsWith('//')) {
       this.volverA = destino;
     }
+    if (this.ruta.snapshot.queryParamMap.get('suspendida') === '1') {
+      this.sacadoPorSuspension = true;
+    }
+  }
+
+  // si cambia el correo se esconde lo de la suspension
+  cambioCorreo(): void {
+    this.suspendida.set(false);
+    this.apelacionEnviada.set(false);
+    this.errorApelacion.set('');
+  }
+
+  async enviarApelacion(): Promise<void> {
+    this.errorApelacion.set('');
+    if (this.explicacion.trim().length < 10) {
+      this.errorApelacion.set('Cuéntale al moderador un poco más de lo que pasó.');
+      return;
+    }
+
+    this.enviandoApelacion.set(true);
+    const problema = await this.auth.enviarApelacion(this.email, this.explicacion);
+    this.enviandoApelacion.set(false);
+
+    if (problema) {
+      this.errorApelacion.set(problema);
+      return;
+    }
+
+    this.apelacionEnviada.set(true);
+    this.explicacion = '';
   }
 
   async entrar(): Promise<void> {
@@ -60,6 +100,10 @@ export class AccesoComponent implements OnInit {
     }
 
     const problema = await this.auth.enviarPin(this.email, 'entrar');
+    if (problema === CUENTA_SUSPENDIDA) {
+      this.suspendida.set(true);
+      return;
+    }
     if (problema) {
       this.error.set(problema);
       return;

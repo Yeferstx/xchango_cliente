@@ -3,7 +3,7 @@ import { CommonModule } from '@angular/common';
 import { MUNICIPIOS_CASANARE } from '../../shared/municipios-casanare';
 import { AvisoUbicacion } from '../../models/aviso-ubicacion.model';
 import { ModalDetalleTruequeComponent } from '../../layout/modal-detalle-trueque/modal-detalle-trueque';
-import { Component, OnInit, HostListener, Input, signal } from '@angular/core';
+import { Component, OnInit, OnDestroy, HostListener, Input, signal } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { ActivatedRoute, Router, RouterLink } from '@angular/router';
 import { Categoria } from '../../models/categoria.model';
@@ -27,7 +27,7 @@ const TIPO_POR_FILTRO: any = {
   templateUrl: './home.html',
   styleUrl: './home.css',
 })
-export class HomeComponent implements OnInit {
+export class HomeComponent implements OnInit, OnDestroy {
   busqueda = '';
   filtroActivo: FiltroTrueque = 'bienes';
   categoriaSeleccionada = 'todos';
@@ -94,7 +94,7 @@ export class HomeComponent implements OnInit {
     },
     {
       titulo: 'Comunidad activa',
-      descripcion: 'Miles de personas intercambiando cada día.',
+      descripcion: 'Personas de Casanare intercambiando lo que ya no usan.',
       icono: 'users',
     },
     {
@@ -103,8 +103,8 @@ export class HomeComponent implements OnInit {
       icono: 'bolt',
     },
     {
-      titulo: 'Atención 24/7',
-      descripcion: 'Estamos para ayudarte en todo momento.',
+      titulo: 'Reportes y moderación',
+      descripcion: 'Si algo no está bien, lo reportas y un moderador lo revisa.',
       icono: 'chat',
     },
   ];
@@ -137,24 +137,15 @@ export class HomeComponent implements OnInit {
     return 'Invitado';
   }
 
-  // MINI MENU DE NOTIFICACIONES (header)
-  // la foto de perfil ya no abre menu, lleva directo a /perfil
-
-  notificacionesAbiertas = signal(false);
-
-  abrirNotificaciones(): void {
-    this.notificacionesAbiertas.update((v) => !v);
+  // la campana lleva directo a la pagina de notificaciones
+  // la foto de perfil tampoco abre menu, lleva directo a /perfil
+  irANotificaciones(): void {
+    this.router.navigate(['/notificaciones']);
   }
 
-  // ultimos avisos para el mini panel de la campana ("solo para ver")
-  get ultimasNotificaciones() {
-    return this.truequesService.notificaciones().slice(0, 4);
-  }
-
-  // cierra los menus del header y el de ubicacion al hacer clic en cualquier otro lugar
+  // cierra el menu de ubicacion al hacer clic en cualquier otro lugar
   @HostListener('document:click')
   cerrarMenusHeader(): void {
-    this.notificacionesAbiertas.set(false);
     this.cerrarUbicacion();
   }
 
@@ -428,5 +419,13 @@ export class HomeComponent implements OnInit {
   cerrarDetalle(): void {
     this.detalleAbierto = null;
     document.body.style.overflow = '';
+  }
+
+  // si se va a otra pantalla con el detalle abierto (ej. verificar cuenta)
+  // se vuelve a dejar bajar, si no la otra pantalla queda sin scroll
+  ngOnDestroy(): void {
+    if (this.detalleAbierto) {
+      document.body.style.overflow = '';
+    }
   }
 }

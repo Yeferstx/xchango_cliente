@@ -147,7 +147,7 @@ export class Usuarios implements OnInit {
     let texto = motivo;
 
     if (m.tipo === 'suspender') {
-      this.usuariosSrv.suspender(m.usuario.id);
+      this.usuariosSrv.suspender(m.usuario.id, motivo);
       nombre = 'Suspensión';
       if (!texto) {
         texto = 'Cuenta suspendida por el administrador.';
@@ -157,7 +157,7 @@ export class Usuarios implements OnInit {
       nombre = 'Activación';
       texto = 'Cuenta reactivada por el administrador.';
     } else {
-      this.usuariosSrv.advertir(m.usuario.id);
+      this.usuariosSrv.advertir(m.usuario.id, motivo);
       nombre = 'Advertencia';
       if (!texto) {
         texto = 'Advertencia enviada por mal uso.';

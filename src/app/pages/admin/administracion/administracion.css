@@ -208,3 +208,69 @@ h2,
 h3 {
   font-family: 'Baloo 2', 'Nunito', sans-serif;
 }
+
+/* cuando un usuario suspendido pide que le quiten la suspension, la alerta sale en rojo */
+.alerta--suspension {
+  margin: 6px 0;
+  padding: 12px 14px;
+  border: 1px solid #f1c9c4;
+  border-left: 5px solid #c0392b;
+  border-radius: 12px;
+  background: #fdecea;
+}
+
+.alerta--suspension .item__titulo,
+.alerta--suspension .fila__titulo {
+  color: #b42318;
+  font-weight: 800;
+}
+
+.alerta--suspension .item__texto,
+.alerta--suspension .fila__texto {
+  color: #7a271a;
+}
+
+.alerta--suspension .item__icono,
+.alerta--suspension .icono-caja {
+  color: #c0392b;
+}
+
+
+/* botones de una alerta de problema con un trueque */
+.fila__acciones {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  justify-content: flex-end;
+}
+
+.btn-mini--peligro {
+  border-color: #f1c9c4;
+  background: #fdecea;
+  color: #b42318;
+}
+
+.btn-mini--peligro:hover {
+  background: #fbd8d3;
+}
+
+.aviso-alerta {
+  margin: 0 0 12px;
+  padding: 10px 14px;
+  border-left: 4px solid #2e9e5b;
+  border-radius: 10px;
+  background: #e7f6ec;
+  color: #1e7a3c;
+  font-size: 13px;
+  font-weight: 700;
+}
+
+@media (max-width: 640px) {
+  .fila {
+    flex-wrap: wrap;
+  }
+
+  .fila__acciones {
+    width: 100%;
+  }
+}

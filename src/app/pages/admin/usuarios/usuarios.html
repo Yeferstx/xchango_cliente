@@ -40,7 +40,7 @@
 <div class="tarjeta">
   @if (error()) {
     <p class="vacio">{{ error() }}</p>
-  } @else if (cargando()) {
+  } @else if (cargando() && !visibles().length) {
     <p class="vacio">Cargando usuarios...</p>
   } @else if (visibles().length) {
     <div class="tabla-scroll">

@@ -146,42 +146,52 @@ export class TruequesService {
       }),
     );
 
-    this.listaUsuarios.set(publicos.usuarios);
-    this.listaCategorias.set(publicos.categorias);
-    this.listaPublicaciones.set(publicos.publicaciones);
-    this.listaAvisos.set(publicos.avisos);
+    let usuarios: Usuario[] = publicos.usuarios;
+    let trueques: Trueque[] = [];
+    let notificaciones: Notificacion[] = [];
+    let favoritos: any = [];
 
-    if (!this.usuarioActualId()) {
-      this.listaTrueques.set([]);
-      this.listaNotificaciones.set([]);
-      this.favoritos.set([]);
-      return;
-    }
+    if (this.usuarioActualId()) {
+      // se pide todo junto, y mis datos completos (/auth/perfil) van en mi lugar de la lista
+      const privados: any = await firstValueFrom(
+        forkJoin({
+          trueques: this.http.get(API_URL + '/trueques'),
+          notificaciones: this.http.get(API_URL + '/notificaciones'),
+          favoritos: this.http.get(API_URL + '/favoritos'),
+          yo: this.http.get(API_URL + '/auth/perfil'),
+        }),
+      );
+      trueques = privados.trueques;
+      notificaciones = privados.notificaciones;
+      favoritos = privados.favoritos;
 
-    const privados: any = await firstValueFrom(
-      forkJoin({
-        trueques: this.http.get(API_URL + '/trueques'),
-        notificaciones: this.http.get(API_URL + '/notificaciones'),
-        favoritos: this.http.get(API_URL + '/favoritos'),
-      }),
-    );
-
-    this.listaTrueques.set(privados.trueques);
-    this.listaNotificaciones.set(privados.notificaciones);
-    this.favoritos.set(privados.favoritos);
-
-    // la lista de usuarios ahora es publica (sin correo, telefono, direccion...)
-    // mis propios datos completos se piden a /auth/perfil y se ponen en mi lugar de la lista
-    const yo: any = await firstValueFrom(this.http.get(API_URL + '/auth/perfil'));
-    const nuevaLista: Usuario[] = [];
-    for (const u of this.listaUsuarios()) {
-      if (u.id === yo.id) {
-        nuevaLista.push(yo);
-      } else {
-        nuevaLista.push(u);
+      const conMisDatos: Usuario[] = [];
+      for (const u of usuarios) {
+        if (u.id === privados.yo.id) {
+          conMisDatos.push(privados.yo);
+        } else {
+          conMisDatos.push(u);
+        }
       }
+      usuarios = conMisDatos;
     }
-    this.listaUsuarios.set(nuevaLista);
+
+    // todo se cambia de una vez cuando ya llego todo, y solo si cambio algo.
+    // si los datos son iguales no se toca nada, asi la pagina no parpadea al actualizarse sola
+    this.cambiarSiEsDistinto(this.listaUsuarios, usuarios);
+    this.cambiarSiEsDistinto(this.listaCategorias, publicos.categorias);
+    this.cambiarSiEsDistinto(this.listaPublicaciones, publicos.publicaciones);
+    this.cambiarSiEsDistinto(this.listaAvisos, publicos.avisos);
+    this.cambiarSiEsDistinto(this.listaTrueques, trueques);
+    this.ponerNotificaciones(notificaciones);
+    this.cambiarSiEsDistinto(this.favoritos, favoritos);
+  }
+
+  // pone los datos nuevos solo si son diferentes a los que ya habia
+  private cambiarSiEsDistinto(senal: any, nuevos: any): void {
+    if (JSON.stringify(senal()) !== JSON.stringify(nuevos)) {
+      senal.set(nuevos);
+    }
   }
 
   private leerSesion(): string | null {
@@ -304,7 +314,73 @@ export class TruequesService {
     }
   }
 
+  // se llama cada 20 segundos desde app.ts: vuelve a pedir todo sin mostrar el cargando,
+  // asi el inicio, mis trueques, favoritos y el perfil se actualizan sin recargar.
+  // si la pestaña no se esta viendo no se pide nada
+  actualizarSolo(): void {
+    if (document.hidden || !this.datosListos()) {
+      return;
+    }
+    this.refrescar();
+  }
+
+  // se llama cada 30 segundos desde app.ts
+  // si la cuenta fue suspendida el MID responde error y el interceptor cierra la sesion
+  revisarCuenta(): void {
+    if (!this.usuarioActualId()) {
+      return;
+    }
+    this.http.get(API_URL + '/auth/perfil').subscribe({ error: () => {} });
+  }
+
+  // la ultima notificacion que llego sin recargar (para el aviso flotante)
+  notificacionNueva = signal<Notificacion | null>(null);
+
+  // se llama cada 15 segundos desde app.ts
+  // trae las notificaciones y si hay alguna que no teniamos se muestra el aviso
+  revisarNotificaciones(): void {
+    if (!this.usuarioActualId() || !this.datosListos()) {
+      return;
+    }
+    this.http.get(API_URL + '/notificaciones').subscribe({
+      next: (datos: any) => this.ponerNotificaciones(datos),
+      error: () => {},
+    });
+  }
+
+  // pone la lista nueva de notificaciones; si llego alguna que no teniamos
+  // se muestra el aviso flotante y se refrescan los trueques
+  private ponerNotificaciones(lista: Notificacion[]): void {
+    let nueva: Notificacion | null = null;
+
+    // la primera vez que se cargan no se avisa nada
+    if (this.datosListos()) {
+      for (const n of lista) {
+        let laTeniamos = false;
+        for (const vieja of this.listaNotificaciones()) {
+          if (vieja.id === n.id) {
+            laTeniamos = true;
+          }
+        }
+        if (!laTeniamos && !n.leida) {
+          // se queda con la mas reciente
+          if (nueva === null || new Date(n.fecha).getTime() > new Date(nueva.fecha).getTime()) {
+            nueva = n;
+          }
+        }
+      }
+    }
+
+    this.cambiarSiEsDistinto(this.listaNotificaciones, lista);
+
+    if (nueva !== null) {
+      this.notificacionNueva.set(nueva);
+      this.refrescar();
+    }
+  }
+
   cerrarSesion(): void {
+    this.notificacionNueva.set(null);
     borrarToken();
     this.usuarioActualId.set(null);
     this.guardarSesion(null);
@@ -676,9 +752,10 @@ export class TruequesService {
       return 'Inicia sesión para proponer un trueque.';
     }
 
-    let texto = ofrece.trim();
-    if (!texto) {
-      texto = 'Propuesta por acordar';
+    // es obligatorio decir que ofrece a cambio
+    const texto = ofrece.trim();
+    if (texto.length < 3) {
+      return 'Escribe qué ofreces a cambio.';
     }
 
     try {
@@ -725,6 +802,32 @@ export class TruequesService {
     }
   }
 
+  // el que propuso avisa que algo salio mal, le llega a los moderadores
+  async reportarProblemaTrueque(truequeId: string, detalle: string): Promise<string | null> {
+    try {
+      const actualizado: any = await firstValueFrom(
+        this.http.patch(API_URL + '/trueques/' + truequeId + '/problema', { detalle: detalle.trim() }),
+      );
+      this.cambiarTrueque(truequeId, actualizado);
+      return null;
+    } catch (e) {
+      return mensajeDeError(e);
+    }
+  }
+
+  // el que propuso avisa que ya hicieron el trueque; al dueño le llega una notificacion
+  // devuelve el mensaje que se le muestra al usuario
+  async avisarFinalizado(truequeId: string): Promise<string> {
+    try {
+      const respuesta: any = await firstValueFrom(
+        this.http.patch(API_URL + '/trueques/' + truequeId + '/avisar-finalizado', {}),
+      );
+      return respuesta.mensaje;
+    } catch (e) {
+      return mensajeDeError(e);
+    }
+  }
+
   // cambia un trueque de la lista por el que mando el MID
   private cambiarTrueque(truequeId: string, actualizado: Trueque): void {
     const nuevaLista: Trueque[] = [];
@@ -742,7 +845,7 @@ export class TruequesService {
     await this.accionTrueque(truequeId, 'rechazar', {});
   }
 
-  // cada parte confirma, cuando confirman las dos queda completado
+  // el dueño finaliza el trueque, y el que propuso dice que todo salio bien
   async confirmarTrueque(truequeId: string): Promise<void> {
     const actualizado = await this.accionTrueque(truequeId, 'confirmar', {});
 

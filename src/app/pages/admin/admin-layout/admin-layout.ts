@@ -1,4 +1,5 @@
-import { Component, OnInit, computed, inject, signal } from '@angular/core';
+import { Component, OnDestroy, OnInit, computed, inject, signal } from '@angular/core';
+import { DocumentosAdminService } from '../../../services/admin/documentos-admin.service';
 import { NavigationEnd, Router, RouterOutlet } from '@angular/router';
 import { SidebarAdmin } from '../../../components/admin/sidebar-admin/sidebar-admin';
 import { HeaderAdmin } from '../../../components/admin/header-admin/header-admin';
@@ -28,7 +29,7 @@ const TITULOS: any = {
   templateUrl: './admin-layout.html',
   styleUrl: './admin-layout.css',
 })
-export class AdminLayout implements OnInit {
+export class AdminLayout implements OnInit, OnDestroy {
   private router = inject(Router);
   private auth = inject(AdminsAdminService);
   private usuarios = inject(UsuariosAdminService);
@@ -36,6 +37,10 @@ export class AdminLayout implements OnInit {
   private metricas = inject(MetricasAdminService);
   private alertas = inject(AlertasAdminService);
   private historial = inject(HistorialAdminService);
+  private documentos = inject(DocumentosAdminService);
+
+  // cada 20 segundos se vuelven a pedir los datos del panel, asi se ve lo nuevo sin recargar
+  private actualizacion = setInterval(() => this.actualizarSolo(), 20000);
 
   // menu lateral en pantallas pequeñas
   menuAbierto = signal(false);
@@ -86,6 +91,23 @@ export class AdminLayout implements OnInit {
     this.metricas.cargar();
     this.alertas.cargar();
     this.historial.cargar();
+  }
+
+  private actualizarSolo(): void {
+    // si la pestaña no se esta viendo no se pide nada
+    if (document.hidden) {
+      return;
+    }
+    this.usuarios.cargar();
+    this.publicaciones.cargar();
+    this.metricas.cargar();
+    this.alertas.cargar();
+    this.historial.cargar();
+    this.documentos.cargar();
+  }
+
+  ngOnDestroy(): void {
+    clearInterval(this.actualizacion);
   }
 
   // true mientras se muestra la ventana de "¿seguro que quieres cerrar sesion?"

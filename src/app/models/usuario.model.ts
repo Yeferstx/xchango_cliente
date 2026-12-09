@@ -33,6 +33,8 @@ export interface Usuario {
   // HU53: promedio de 1 a 5 recibido en trueques completados (0 si no tiene)
   calificacion: number;
   totalCalificaciones: number;
+  // cuantas personas distintas lo han calificado
+  personasCalificaron?: number;
 
   // contadores derivados de los demas JSON (alimentan ranking y metricas)
   publicaciones: number;

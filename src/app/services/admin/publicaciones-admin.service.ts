@@ -148,8 +148,13 @@ export class PublicacionesAdminService {
   motivos(): string[] {
     const lista: string[] = [];
     for (const r of this.listaReportes()) {
-      if (!lista.includes(r.motivo)) {
-        lista.push(r.motivo);
+      // los de 'Otro motivo: ...' salen juntos en una sola opcion
+      let motivo = r.motivo;
+      if (motivo.startsWith('Otro motivo')) {
+        motivo = 'Otro motivo';
+      }
+      if (!lista.includes(motivo)) {
+        lista.push(motivo);
       }
     }
     return lista.sort();
@@ -171,8 +176,14 @@ export class PublicacionesAdminService {
     for (const p of this.reportadas()) {
       let pasa = true;
 
-      if (f.motivo && f.motivo !== 'todos' && p.motivo !== f.motivo) {
-        pasa = false;
+      if (f.motivo && f.motivo !== 'todos') {
+        if (f.motivo === 'Otro motivo') {
+          if (!p.motivo.startsWith('Otro motivo')) {
+            pasa = false;
+          }
+        } else if (p.motivo !== f.motivo) {
+          pasa = false;
+        }
       }
       if (f.estado && f.estado !== 'todos' && p.estado !== f.estado) {
         pasa = false;

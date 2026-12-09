@@ -54,32 +54,83 @@ export class LegalInfo implements OnInit {
   // tab activo. Cambia el contenido sin navegar a otra ruta
   pestanaActiva = signal('terminos');
 
+  // los textos dicen solo lo que de verdad hace la plataforma
   secciones: SeccionLegal[] = [
     {
       id: 'terminos',
       icono: 'doc',
-      etiqueta: 'Legal',
-      titulo: 'Términos y condiciones de uso del sitio',
-      nota: 'Versión vigente: 20 de febrero, 2026',
+      etiqueta: 'Términos',
+      titulo: 'Términos y condiciones de uso',
+      nota: 'Versión vigente: 4 de diciembre de 2026',
       bloques: [
         {
-          subtitulo: 'Resumen de términos y condiciones',
-          texto: 'XchanGo es una plataforma diseñada para fomentar la economía circular a través del intercambio directo de bienes y servicios, eliminando la necesidad de transacciones monetarias.',
+          subtitulo: '1. Qué es XchanGo',
+          texto: 'XchanGo es una plataforma web para intercambiar bienes y servicios sin dinero entre personas de Casanare. XchanGo solo pone en contacto a las personas: no vende, no compra, no recibe pagos y no hace envíos. Cada trueque es un acuerdo directo entre quienes participan en él.',
         },
         {
-          subtitulo: 'Nuestro ecosistema de intercambio',
+          subtitulo: '2. Aceptación',
+          texto: 'Al crear una cuenta aceptas estos términos y la política de privacidad. Si no estás de acuerdo con alguno de ellos, no debes usar la plataforma. Cuando estos términos cambien se actualizará la fecha de la versión vigente.',
+        },
+        {
+          subtitulo: '3. Cuenta y acceso',
           lista: [
-            'El Marketplace de Trueque: es el espacio principal donde las personas usuarias publican lo que ya no necesitan y encuentran lo que buscan, gestionando propuestas de intercambio directo.',
-            'XchanGo Especializados (VIS): conectamos a personas interesadas en realizar permutas o intercambios de mayor envergadura, como vehículos, inmuebles o servicios profesionales.',
-            'Logística XchanGo: ponemos a disposición soluciones tecnológicas para que las personas usuarias puedan coordinar el envío y la recepción de los objetos intercambiados de forma eficiente.',
-            'XchanGo Ads & Comunidad: ofrecemos herramientas para destacar publicaciones y fortalecer la red de confianza entre usuarios, con el fin de democratizar el acceso a bienes y servicios sin depender del capital financiero.',
+            'Solo pueden registrarse personas mayores de 18 años.',
+            'Los datos del registro (nombre, correo, teléfono de WhatsApp, municipio y fecha de nacimiento) deben ser reales y estar actualizados.',
+            'Al publicar aceptas que las personas con sesión iniciada te escriban por WhatsApp al número de tu perfil para proponerte un trueque.',
+            'Para entrar no se usa contraseña: XchanGo envía un código PIN a tu correo. No compartas ese código con nadie; quien lo tenga puede entrar a tu cuenta.',
+            'Cada persona puede tener una sola cuenta y es responsable de lo que se haga con ella.',
           ],
         },
         {
-          subtitulo: 'Responsabilidades del usuario',
+          subtitulo: '4. Verificación de la cuenta',
           lista: [
-            'Registro y veracidad: para operar en la plataforma, cada persona usuaria debe aceptar estos términos, sus anexos y la Declaración de Privacidad. Es responsable de la veracidad de los datos brindados y de mantener su contraseña bajo estricto resguardo.',
-            'Descripción del bien: el usuario se obliga a describir con honestidad el estado real del objeto o servicio que ofrece para intercambio.',
+            'Para enviar propuestas de trueque necesitas verificar tu cuenta con tu cédula de ciudadanía o cédula de extranjería.',
+            'Debes escribir el número del documento y subir una foto de cada lado. Las fotos deben verse claras y ser de tu propio documento.',
+            'Un moderador o administrador revisa el documento. Si lo aprueba, tu perfil muestra la insignia de "Verificado"; si lo rechaza, te llega una notificación y puedes volver a enviarlo.',
+            'Un mismo documento solo puede estar en una cuenta. No se acepta un documento que ya esté en otra cuenta ni uno que pertenezca a una cuenta suspendida.',
+            'Si te rechazan el documento 3 veces, ya no puedes volver a enviarlo y debes comunicarte con el equipo de XchanGo.',
+            'Usar un documento ajeno o falso es motivo de suspensión de la cuenta.',
+          ],
+        },
+        {
+          subtitulo: '5. Publicaciones',
+          lista: [
+            'Puedes publicar bienes físicos, bienes digitales y servicios, con fotos y una descripción honesta del estado real de lo que ofreces.',
+            'Las fotos deben ser del objeto o servicio que ofreces y no pueden ser engañosas.',
+            'Puedes pausar, editar o eliminar tus publicaciones cuando quieras. Cuando un trueque se finaliza, la publicación deja de mostrarse.',
+          ],
+        },
+        {
+          subtitulo: '6. Lo que no está permitido publicar',
+          lista: [
+            'Armas, drogas, medicamentos con fórmula médica, animales y cualquier artículo cuya venta o intercambio esté prohibido por la ley colombiana.',
+            'Productos robados, falsificados o que no te pertenezcan.',
+            'Contenido sexual, violento, discriminatorio o que ofenda a otras personas.',
+            'Publicaciones que pidan dinero, porque XchanGo es solo para trueques.',
+            'Información falsa o engañosa sobre lo que se ofrece.',
+          ],
+        },
+        {
+          subtitulo: '7. Cómo funciona un trueque',
+          lista: [
+            'Quien está interesado envía una propuesta diciendo qué ofrece a cambio.',
+            'El dueño de la publicación acepta o rechaza la propuesta. Si la acepta, las dos personas siguen la negociación por WhatsApp.',
+            'El dueño de la publicación es quien marca el trueque como finalizado cuando el intercambio se hizo.',
+            'Si algo salió mal, la otra persona puede usar la opción "Tuve un problema" para que un moderador lo revise.',
+            'Si quien propuso ya hizo el intercambio, puede usar "Ya hicimos el trueque" para avisarle al dueño que lo finalice. Si pasan 3 días sin finalizarlo, XchanGo le recuerda al dueño.',
+            'Después de un trueque las dos personas pueden calificarse de 1 a 5 estrellas. El promedio se muestra en el perfil.',
+          ],
+        },
+        {
+          subtitulo: '8. Responsabilidad',
+          texto: 'XchanGo no es parte de los trueques y no garantiza el estado, la calidad ni la entrega de lo que se intercambia. Cada persona es responsable de revisar lo que recibe y de cumplir lo que acordó. Recomendamos verificar el perfil y las calificaciones de la otra persona y encontrarse en lugares públicos y de día.',
+        },
+        {
+          subtitulo: '9. Reportes, advertencias y suspensiones',
+          lista: [
+            'Cualquier persona puede reportar una publicación indicando el motivo. Cada reporte tiene una gravedad (baja, media o alta) y lo revisa un moderador.',
+            'Si se incumplen estos términos, el moderador puede eliminar la publicación, enviar una advertencia o suspender la cuenta. La persona recibe una notificación con el motivo.',
+            'Una cuenta suspendida no puede entrar a la plataforma. Desde la pantalla de acceso puede escribir a un moderador para explicar su caso y pedir que se revise la suspensión.',
           ],
         },
       ],
@@ -87,25 +138,36 @@ export class LegalInfo implements OnInit {
     {
       id: 'ayuda',
       icono: 'help',
-      etiqueta: 'Soporte',
-      titulo: 'Centro de ayuda al usuario de XchanGo',
+      etiqueta: 'Ayuda',
+      titulo: 'Centro de ayuda',
       bloques: [
         {
-          texto: 'En XchanGo queremos que tu experiencia de intercambio sea lo más fluida y sencilla posible. Si eres nuevo en la comunidad o tienes dudas técnicas sobre cómo funciona nuestra plataforma, aquí encontrarás los recursos necesarios para resolverlas.',
+          texto: 'Aquí encuentras cómo usar XchanGo paso a paso.',
         },
         {
-          subtitulo: 'Guías rápidas para el trueque',
+          subtitulo: 'Empezar',
           lista: [
-            '¿Cómo publicar mi primer objeto?: aprende a tomar fotos atractivas y a redactar descripciones honestas para que otros se interesen en tu intercambio.',
-            'Búsqueda de servicios: utiliza nuestros filtros avanzados para encontrar talentos locales, desde clases particulares hasta reparaciones técnicas.',
-            'Cómo proponer un trato: consejos sobre cómo redactar mensajes claros y justos al momento de acordar un intercambio equilibrado para ambas partes.',
+            'Crear la cuenta: regístrate con tus datos y entra con el PIN que llega a tu correo. Si no lo ves, revisa la carpeta de spam.',
+            'Verificar la cuenta: desde tu perfil, entra a "Verificar cuenta" y sube tu documento. Te llega una notificación cuando lo revisen.',
+            'Publicar: usa el botón de publicar, elige si es un bien físico, digital o un servicio, agrega fotos claras y describe bien el estado.',
           ],
         },
         {
-          subtitulo: 'Soporte técnico y resolución de problemas',
+          subtitulo: 'Hacer un trueque',
           lista: [
-            'Gestión de perfil: instrucciones paso a paso para actualizar tu información, cambiar tu contraseña o mejorar tu nivel de verificación.',
-            'Reportar un incidente: si un intercambio no salió como esperabas o detectas un comportamiento sospechoso, te enseñamos a usar nuestras herramientas de reporte.',
+            'Buscar: filtra por tipo, categoría y municipio, o guarda en favoritos lo que te interesa.',
+            'Proponer: abre la publicación y escribe qué ofreces a cambio. Es obligatorio ofrecer algo.',
+            'Seguir el trato: en "Mis trueques" ves si tu propuesta fue aceptada. Si la aceptan, sigue la conversación por WhatsApp.',
+            'Finalizar: el dueño de la publicación marca el trueque como finalizado. Después pueden calificarse.',
+          ],
+        },
+        {
+          subtitulo: 'Si algo sale mal',
+          lista: [
+            'Reportar una publicación: en el detalle de la publicación usa "Reportar" y elige el motivo.',
+            'Problema con un trueque: en "Mis trueques" usa "Tuve un problema" y cuenta qué pasó. Un moderador lo revisa.',
+            'Cuenta suspendida: al intentar entrar verás el motivo y un espacio para hablar con un moderador.',
+            'Avisos por correo: lo que te llega en notificaciones (propuestas, trueques aceptados o finalizados, verificación y avisos de tu cuenta) también te llega a tu correo.',
           ],
         },
       ],
@@ -113,21 +175,40 @@ export class LegalInfo implements OnInit {
     {
       id: 'privacidad',
       icono: 'shield',
-      etiqueta: 'Confianza',
-      titulo: 'Privacidad y verificación en XchanGo',
+      etiqueta: 'Privacidad',
+      titulo: 'Política de privacidad y tratamiento de datos',
       bloques: [
         {
-          texto: 'En XchanGo, la seguridad de nuestra comunidad es nuestra prioridad número uno. Entendemos que el intercambio de objetos y servicios requiere un entorno de confianza mutua, por lo que hemos implementado procesos estrictos para proteger tanto tus datos como tu integridad física y material.',
+          texto: 'XchanGo trata tus datos personales según la Ley 1581 de 2012 de protección de datos personales (Habeas Data) de Colombia. Al registrarte autorizas el uso de tus datos solo para lo que se explica aquí.',
         },
         {
-          subtitulo: 'Nuestros pilares de seguridad',
+          subtitulo: 'Qué datos guardamos',
           lista: [
-            'Protección de datos personales: implementamos protocolos de seguridad avanzados para asegurar que tu información de contacto y ubicación solo sea compartida con otros usuarios bajo tu autorización explícita durante un intercambio.',
-            'Verificación de identidad: para evitar perfiles falsos, cada miembro de XchanGo debe completar un proceso de verificación que incluye la validación de correo electrónico y, opcionalmente, documentos de identidad para obtener la insignia de "Usuario Verificado".',
-            'Sistema de reputación y reseñas: después de cada intercambio, ambas partes pueden calificarse. Este historial es público y permite a los nuevos usuarios verificar la fiabilidad de sus futuros compañeros de trueque.',
-            'Monitoreo de contenido: contamos con herramientas de moderación que analizan las publicaciones para asegurar que no se intercambien artículos prohibidos o servicios que no cumplan con nuestras normas comunitarias.',
-            'Transparencia en el trato: el contacto entre usuarios continúa por WhatsApp con el número registrado en el perfil. XchanGo no almacena conversaciones: conserva el historial de WhatsApp como respaldo de lo pactado.',
+            'Datos de registro: nombre, correo, teléfono de WhatsApp, municipio y fecha de nacimiento.',
+            'Tu cédula (tipo, número y fotos de los dos lados), solo si verificas tu cuenta.',
+            'Tus publicaciones, propuestas de trueque, calificaciones, favoritos y notificaciones.',
           ],
+        },
+        {
+          subtitulo: 'Para qué los usamos',
+          lista: [
+            'Para que puedas entrar con el PIN y usar tu cuenta.',
+            'Para mostrar tus publicaciones y tu perfil público (nombre, municipio, foto y calificaciones). Tu correo, dirección y fecha de nacimiento no se muestran.',
+            'Tu número de WhatsApp no aparece escrito en la página, pero cuando publicas algo cualquier persona con sesión iniciada puede escribirte por WhatsApp desde tu publicación con el botón de contacto. Si un trueque es aceptado, las dos personas también pueden escribirse desde "Mis trueques". Si no quieres que te escriban, pausa o elimina tus publicaciones.',
+            'Las fotos y el número de tu cédula solo los ven los moderadores y administradores para verificar tu cuenta. No se muestran en tu perfil ni a otros usuarios; en tu perfil solo aparece si estás verificado.',
+            'Para revisar reportes y mantener la seguridad de la comunidad.',
+          ],
+        },
+        {
+          subtitulo: 'Lo que no hacemos',
+          lista: [
+            'No vendemos ni compartimos tus datos con otras empresas.',
+            'No guardamos las conversaciones de WhatsApp: esas quedan solo en tu teléfono.',
+          ],
+        },
+        {
+          subtitulo: 'Tus derechos',
+          texto: 'Puedes conocer, actualizar y corregir tus datos desde tu perfil en cualquier momento. También puedes eliminar tu cuenta cuando quieras desde Perfil, en "Datos de tu cuenta".',
         },
       ],
     },
@@ -135,19 +216,22 @@ export class LegalInfo implements OnInit {
       id: 'contacto',
       icono: 'mail',
       etiqueta: 'Contacto',
-      titulo: 'Canales de contacto oficial de XchanGo',
+      titulo: 'Contacto',
       bloques: [
         {
-          texto: 'En XchanGo valoramos la comunicación abierta con nuestra comunidad. Ya sea que tengas una propuesta comercial, necesites asistencia técnica especializada o simplemente quieras darnos una sugerencia para mejorar el intercambio de objetos y servicios, ponemos a tu disposición nuestros canales oficiales de atención.',
+          texto: 'Estos son los canales para comunicarte con el equipo de XchanGo.',
         },
         {
-          subtitulo: 'Nuestras vías de comunicación',
+          subtitulo: 'Dentro de la plataforma',
           lista: [
-            'Soporte técnico: para reportar fallos en la plataforma o problemas con tu cuenta, escríbenos a soporte@xchango.com. Atendemos tus requerimientos en un plazo máximo de 24 horas hábiles.',
-            'Atención al cliente: si tienes dudas sobre un intercambio en curso o el sistema de reputación, nuestro equipo de conciliación está disponible en hola@xchango.com.',
-            'Alianzas y prensa: para propuestas de colaboración institucional o consultas de medios de comunicación, el contacto directo es prensa@xchango.com.',
-            'Redes sociales: encuéntranos como @XchanGoOficial en Instagram, Facebook y LinkedIn para estar al tanto de las novedades y los trueques más exitosos de la semana.',
+            'Reportar una publicación: desde el detalle de la publicación, con el botón "Reportar".',
+            'Problema con un trueque: desde "Mis trueques", con la opción "Tuve un problema".',
+            'Cuenta suspendida: desde la pantalla de acceso, con "Hablar con un moderador".',
           ],
+        },
+        {
+          subtitulo: 'Tiempos de respuesta',
+          texto: 'Los moderadores revisan los reportes, documentos y solicitudes en el orden en que llegan, empezando por los de gravedad alta. Te avisamos por medio de las notificaciones de tu cuenta.',
         },
       ],
     },

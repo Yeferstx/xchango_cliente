@@ -6,17 +6,41 @@
   --text-secondary: var(--color-text-muted);
   --border-soft: #DED1B3;
 
-  display: block;
-  min-height: 100vh;
+  /* la pantalla mide lo mismo que la ventana, asi la pagina no baja */
+  display: flex;
+  flex-direction: column;
+  height: 100vh;
+  height: 100dvh;
+  overflow: hidden;
   background: var(--bg-app);
   font-family: 'Nunito', 'Segoe UI', Roboto, Arial, sans-serif;
   color: var(--text-primary);
 }
 
 .verificar {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  width: 100%;
   max-width: 640px;
   margin: 0 auto;
-  padding: 24px 16px 48px;
+  padding: 24px 16px 0;
+}
+
+/* lo de abajo del titulo es lo unico que baja */
+.verificar__contenido {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  padding-bottom: 48px;
+}
+
+/* en el celular se le quita lo que ocupa el menu de abajo */
+@media (max-width: 640px) {
+  :host {
+    height: calc(100dvh - 96px - env(safe-area-inset-bottom));
+  }
 }
 
 .verificar__volver {
